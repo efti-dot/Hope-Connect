@@ -8,6 +8,7 @@ import 'package:hope_connect_ai_app/app/config/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/build_tag_icon.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/clippers/bottom_curve_clipper.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
+import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 class RegisterOtpView extends GetView {
   const RegisterOtpView({super.key});
@@ -152,5 +153,6 @@ class RegisterOtpView extends GetView {
   }
   void submitOtp(){
     print('the otp is : ');
+    Get.toNamed(Routes.REGPASS);
   }
 }

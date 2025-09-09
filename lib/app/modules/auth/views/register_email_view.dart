@@ -23,7 +23,7 @@ class RegisterEmailView extends GetView {
             children: [
               // Top section
               SizedBox(
-                height: 175.h, // scaled height
+                height: 200.h, // scaled height
                 child: Stack(
                   children: [
                     ClipPath(

@@ -37,6 +37,7 @@ dependencies:
   get: ^4.7.2
   google_fonts: ^6.3.1
   flutter_screenutil: ^5.9.3
+  flutter_otp_text_field: ^1.5.1+1
 
 dev_dependencies:
   flutter_test:

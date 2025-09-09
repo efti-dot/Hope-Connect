@@ -11,5 +11,5 @@ class ImagePath {
 
   // Images
   static const String homeImage = 'assets/images/home_image.png';
-  static const String successImage = 'assets/images/login_page.png';
+  static const String successImage = 'assets/images/sucess_image.png';
 }

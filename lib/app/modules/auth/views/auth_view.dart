@@ -85,7 +85,10 @@ class AuthView extends GetView<AuthController> {
 
           // Sign up text
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+
+              Get.toNamed(Routes.REGEMAIL);
+            },
             child: const Text(
               "Sign up with email",
               style: TextStyle(

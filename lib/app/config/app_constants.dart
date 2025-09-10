@@ -1,0 +1,29 @@
+class ImagePath {
+  // Private constructor → makes the class uninstantiable
+  ImagePath._();
+
+  // Icons
+  static const String msgIconPath = 'assets/icons/msg_icon.png';
+  static const String otpIconPath = 'assets/icons/otp_icon.png';
+  static const String appleIcon = 'assets/icons/apple.png';
+  static const String googleIcon = 'assets/icons/google.png';
+  static const String tickIcon = 'assets/icons/tick_icon.png';
+  static const String sendIcon = 'assets/icons/send_button_icon.png';
+
+  static const String bellIcon = 'assets/icons/bell_icon.png';
+  static const String chatBotIcon = 'assets/icons/chatbot_icon.png';
+  static const String dropdownIcon = 'assets/icons/dropdown_icon.png';
+  static const String locationIcon = 'assets/icons/location_icon.png';
+
+  // Images
+  static const String homeImage = 'assets/images/home_image.png';
+  static const String successImage = 'assets/images/sucess_image.png';
+  static const String onboardingImageOne = 'assets/images/onbording_image_one.png';
+  static const String onboardingImageTwo = 'assets/images/onbording_image_two.png';
+  static const String onboardingImageThree = 'assets/images/onbording_image_three.png';
+
+}
+enum MessageType {
+  text,
+  map,
+}

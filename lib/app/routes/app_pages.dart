@@ -1,7 +1,18 @@
 import 'package:get/get.dart';
 
+import '../modules/auth/bindings/auth_binding.dart';
+import '../modules/auth/views/auth_view.dart';
+import '../modules/auth/views/login_view.dart';
+import '../modules/auth/views/register_email_view.dart';
+import '../modules/auth/views/register_otp_view.dart';
+import '../modules/auth/views/register_pass_view.dart';
+import '../modules/auth/views/register_sucess_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/onboarding/bindings/onboarding_binding.dart';
+import '../modules/onboarding/views/onboarding_view.dart';
+import '../modules/splash_screen/bindings/splash_screen_binding.dart';
+import '../modules/splash_screen/views/splash_screen_view.dart';
 
 part 'app_routes.dart';
 
@@ -11,10 +22,52 @@ class AppPages {
   static const INITIAL = Routes.HOME;
 
   static final routes = [
+    //authentication section
+    GetPage(
+      name: _Paths.AUTH,
+      page: () => const AuthView(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOGIN,
+      page: () => const LoginView(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.REGEMAIL,
+      page: () => const RegisterEmailView(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.REGOTP,
+      page: () => const RegisterOtpView(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.REGPASS,
+      page: () => const RegisterPassView(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.REGSUCESS,
+      page: () => const RegisterSucessView(),
+      binding: AuthBinding(),
+    ),
+
     GetPage(
       name: _Paths.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.SPLASH_SCREEN,
+      page: () => const SplashScreenView(),
+      binding: SplashScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.ONBOARDING,
+      page: () => const OnboardingView(),
+      binding: OnboardingBinding(),
     ),
   ];
 }

@@ -1,23 +1,25 @@
 import 'package:get/get.dart';
-import 'package:hope_connect_ai_app/app/modules/auth/views/login_view.dart';
-import 'package:hope_connect_ai_app/app/modules/auth/views/register_email_view.dart';
-import 'package:hope_connect_ai_app/app/modules/auth/views/register_otp_view.dart';
-import 'package:hope_connect_ai_app/app/modules/auth/views/register_pass_view.dart';
-import 'package:hope_connect_ai_app/app/modules/auth/views/register_sucess_view.dart';
+
 import '../modules/auth/bindings/auth_binding.dart';
 import '../modules/auth/views/auth_view.dart';
+import '../modules/auth/views/login_view.dart';
+import '../modules/auth/views/register_email_view.dart';
+import '../modules/auth/views/register_otp_view.dart';
+import '../modules/auth/views/register_pass_view.dart';
+import '../modules/auth/views/register_sucess_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/splash_screen/bindings/splash_screen_binding.dart';
+import '../modules/splash_screen/views/splash_screen_view.dart';
 
 part 'app_routes.dart';
 
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.AUTH;
+  static const INITIAL = Routes.SPLASH_SCREEN;
 
   static final routes = [
-
     //authentication section
     GetPage(
       name: _Paths.AUTH,
@@ -50,11 +52,15 @@ class AppPages {
       binding: AuthBinding(),
     ),
 
-
     GetPage(
       name: _Paths.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.SPLASH_SCREEN,
+      page: () => const SplashScreenView(),
+      binding: SplashScreenBinding(),
     ),
   ];
 }

@@ -8,12 +8,17 @@ import 'app/routes/app_pages.dart';
 void main() {
   runApp(
     ScreenUtilInit(
-      designSize: Size(375, 812),
-      child: GetMaterialApp(
-        title: "Application",
-        initialRoute: AppPages.INITIAL,
-        getPages: AppPages.routes,
-      ),
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return GetMaterialApp(
+          title: "Application",
+          initialRoute: AppPages.INITIAL,
+          getPages: AppPages.routes,
+        );
+      },
     ),
   );
 }
+

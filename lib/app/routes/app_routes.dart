@@ -10,6 +10,7 @@ abstract class Routes {
   static const REGOTP = _Paths.REGOTP;
   static const REGPASS = _Paths.REGPASS;
   static const REGSUCESS = _Paths.REGSUCESS;
+  static const SPLASH_SCREEN = _Paths.SPLASH_SCREEN;
 }
 
 abstract class _Paths {
@@ -21,4 +22,5 @@ abstract class _Paths {
   static const REGOTP = '/register_otp';
   static const REGPASS = '/register_password';
   static const REGSUCESS = '/register_sucess';
+  static const SPLASH_SCREEN = '/splash-screen';
 }

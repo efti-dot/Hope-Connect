@@ -12,6 +12,7 @@ abstract class Routes {
   static const REGSUCESS = _Paths.REGSUCESS;
   static const SPLASH_SCREEN = _Paths.SPLASH_SCREEN;
   static const ONBOARDING = _Paths.ONBOARDING;
+  static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
 }
 
 abstract class _Paths {
@@ -25,4 +26,5 @@ abstract class _Paths {
   static const REGSUCESS = '/register_sucess';
   static const SPLASH_SCREEN = '/splash-screen';
   static const ONBOARDING = '/onboarding';
+  static const EDIT_PROFILE = '/edit-profile';
 }

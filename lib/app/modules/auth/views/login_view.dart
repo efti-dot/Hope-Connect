@@ -7,6 +7,7 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/clippers/bott
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_fild.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
+import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 class LoginView extends GetView {
   const LoginView({super.key});
@@ -62,7 +63,7 @@ class LoginView extends GetView {
                   padding: EdgeInsets.only(left: 24.w, right: 12.w),
                   child: Column(
                     children: [
-                      SizedBox(height: 72.h),
+                      Spacer(flex: 4,),
                       // login title text
                       Text(
                         'Login Your Account',
@@ -71,8 +72,7 @@ class LoginView extends GetView {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 20.h),
-
+                      Spacer(flex: 1,),
                       // TextFields
                       const CustomTextField(
                         label: 'Email',
@@ -84,8 +84,8 @@ class LoginView extends GetView {
                         hintText: '********',
                         obscureText: true,
                       ),
-                      Spacer(flex: 2),
 
+                      Spacer(flex: 1),
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
@@ -96,25 +96,30 @@ class LoginView extends GetView {
                           ),
                         ),
                       ),
-                      Spacer(flex: 2),
+                      Spacer(flex: 1),
 
-                      CustomButton(text: 'NEXT', onPressed: () {}),
-                      SizedBox(height: 20.h),
+                      CustomButton(text: 'NEXT', onPressed: () {
+                        Get.offAllNamed(Routes.HOME);
+                      }),
+
+                      Spacer(flex: 2,),
                       Text('Or', style: TextStyle(fontSize: 14.sp)),
-                      SizedBox(height: 30.h),
+                      Spacer(flex: 2,),
 
                       SocialLoginButton(
                         text: 'Continue with Apple',
                         assetPath: 'assets/icons/apple.png',
                         onPressed: () {},
                       ),
-                      SizedBox(height: 20.h),
+                      Spacer(flex: 1,),
+
                       SocialLoginButton(
                         text: 'Continue with Google',
                         assetPath: 'assets/icons/google.png',
                         onPressed: () {},
                       ),
-                      SizedBox(height: 28.h),
+                      Spacer(flex: 3,),
+
                     ],
                   ),
                 ),

@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+
+class ChatInputField extends StatelessWidget {
+  final TextEditingController controller;
+  final VoidCallback onSubmitted;
+
+  const ChatInputField({
+    super.key,
+    required this.controller,
+    required this.onSubmitted,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 10.h),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: 'Type your message...',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25.w),
+                  borderSide: BorderSide.none,
+                ),
+                filled: true,
+                fillColor: const Color(0xFFF5F4FF),
+                contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+              ),
+              onSubmitted: (_) => onSubmitted(),
+            ),
+          ),
+          SizedBox(width: 10.w),
+          InkWell(
+            onTap: onSubmitted,
+            child: Container(
+              width: 50.w,
+              height: 50.h,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFFF5F4FF),
+              ),
+              child: Image.asset(
+                ImagePath.sendIcon,
+                width: 24.w,
+                height: 24.h,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

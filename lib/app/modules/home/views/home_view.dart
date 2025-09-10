@@ -1,23 +1,153 @@
+// lib/app/modules/home/views/home_view.dart
+
 import 'package:flutter/material.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
-import '../controllers/home_controller.dart';
-
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/chat_bubble_view.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_view.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/widgets/chat_input_field.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer.dart';
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('HomeView'),
-        centerTitle: true,
-      ),
-      body: const Center(
-        child: Text(
-          'HomeView is working',
-          style: TextStyle(fontSize: 20),
-        ),
+      backgroundColor: Colors.white,
+      drawer: const CustomDrawer(),
+      body: Builder(
+        builder: (context) {
+          return Padding(
+            padding: EdgeInsets.only(
+              left: 25.w,
+              right: 25.w,
+              top: 36.h,
+              bottom: 6.h,
+            ),
+            child: Column(
+              children: [
+                // Title bar
+                SizedBox(
+                  height: 44.h,
+                  child: Row(
+                    children: [
+                      // This button will open the drawer
+                      InkWell(
+                        onTap: () {
+                          Scaffold.of(context).openDrawer();
+                        },
+                        child: Image.asset(ImagePath.dropdownIcon, width: 44.w, height: 44.h,),
+                      ),
+                      SizedBox(width: 24.w),
+                      Container(
+                        width: 44.w,
+                        height: 44.h,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFFF5F4FF),
+                        ),
+                        child: Image.asset(
+                          ImagePath.chatBotIcon,
+                          width: 24.w,
+                          height: 24.h,
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      // Title and active status
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'Connect AI',
+                            style: GoogleFonts.poppins(
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w600,
+                              height: 1.6,
+                              letterSpacing: 0,
+                              color: const Color(0xFF202325),
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFF7DDE86),
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              SizedBox(width: 4.w),
+                              Text(
+                                'Always active',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: 0,
+                                  color: const Color(0xFF72777A),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      // Notification and location permission buttons
+                      InkWell(
+                        onTap: () {},
+                        child: Image.asset(
+                          ImagePath.bellIcon,
+                          width: 30.w,
+                          height: 30.h,
+                          color: Colors.black,
+                        ),
+                      ),
+                      SizedBox(width: 4.w),
+                      InkWell(
+                        onTap: () {},
+                        child: Image.asset(
+                          ImagePath.locationIcon,
+                          width: 30.w,
+                          height: 30.h,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Body section
+                Expanded(
+                  child: Obx(() {
+                    if (controller.chatMessages.isEmpty) {
+                      return InitialChatOptionsView(
+                        onSelect: controller.handleInitialPrompt,
+                      );
+                    }
+                    return ListView.builder(
+                      controller: controller.scrollController,
+                      itemCount: controller.chatMessages.length,
+                      itemBuilder: (context, index) {
+                        final message = controller.chatMessages[index];
+                        return ChatBubbleView(message: message);
+                      },
+                    );
+                  }),
+                ),
+
+                // Input section
+                ChatInputField(
+                  controller: controller.textController,
+                  onSubmitted: controller.sendMessage,
+                ),
+              ],
+            ),
+          );
+        }
       ),
     );
   }

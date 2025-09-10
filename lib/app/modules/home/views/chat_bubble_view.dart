@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/modules/home/models/chat_message_model.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/map_message_view.dart';
+
+
+
+class ChatBubbleView extends StatelessWidget {
+  final ChatMessageModel message;
+
+  const ChatBubbleView({super.key, required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: message.isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        margin: EdgeInsets.only(
+          top: 10.h,
+          bottom: 10.h,
+          left: message.isUser ? 50.w : 0,
+          right: message.isUser ? 0 : 50.w,
+        ),
+        decoration: BoxDecoration(
+          color: message.isUser ? const Color(0xFFF5F4FF) : const Color(0xFFEDEDED),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(message.isUser ? 18.w : 0),
+            topRight: Radius.circular(18.w),
+            bottomLeft: Radius.circular(18.w),
+            bottomRight: Radius.circular(message.isUser ? 0 : 18.w),
+          ),
+        ),
+        child: _buildContent(),
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    switch (message.type) {
+      case MessageType.text:
+        return Text(
+          message.content,
+          style: GoogleFonts.poppins(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w400,
+            color: const Color(0xFF202325),
+          ),
+        );
+      case MessageType.map:
+        return MapMessageView();
+      }
+  }
+}

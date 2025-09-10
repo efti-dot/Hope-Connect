@@ -12,4 +12,7 @@ class ImagePath {
   // Images
   static const String homeImage = 'assets/images/home_image.png';
   static const String successImage = 'assets/images/sucess_image.png';
+  static const String onboardingImageOne = 'assets/images/onbording_image_one.png';
+  static const String onboardingImageTwo = 'assets/images/onbording_image_two.png';
+  static const String onboardingImageThree = 'assets/images/onbording_image_three.png';
 }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
+import 'package:hope_connect_ai_app/app/modules/onboarding/views/clippers/onboarding_clipper.dart';
 import '../controllers/onboarding_controller.dart';
 import '../modle/onboarding_model.dart';
 
@@ -11,46 +14,48 @@ class OnboardingView extends GetView<OnboardingController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: controller.pageController,
-                onPageChanged: controller.onPageChanged,
-                itemCount: controller.onboardingItems.length,
-                itemBuilder: (context, index) {
-                  final item = controller.onboardingItems[index];
-                  return OnboardingPage(item: item);
-                },
-              ),
+      body: Column(
+        children: [
+          Expanded(
+            child: PageView.builder(
+              controller: controller.pageController,
+              onPageChanged: controller.onPageChanged,
+              itemCount: controller.onboardingItems.length,
+              itemBuilder: (context, index) {
+                final item = controller.onboardingItems[index];
+                return OnboardingPage(item: item);
+              },
             ),
-            _buildIndicator(),
-            _buildContinueButton(),
-            const SizedBox(height: 20),
-          ],
-        ),
+          ),
+          _buildIndicator(),
+          _buildContinueButton(),
+          const SizedBox(height: 20),
+        ],
       ),
     );
   }
 
   Widget _buildIndicator() {
     return Obx(
-          () => Row(
+      () => Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(
           controller.onboardingItems.length,
-              (index) => Container(
-            width: 8,
+          (index) {
+            bool isCurrent = controller.currentPage.value == index;
+            return AnimatedContainer(
+              duration: Duration(microseconds: 600),
+            width: isCurrent?25:8,
             height: 8,
             margin: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: controller.currentPage.value == index
-                  ? Colors.blue
+              borderRadius: BorderRadius.circular(isCurrent?10.r:100.r),
+              color: isCurrent
+                  ? Color(0xFF0B054C)
                   : Colors.grey[300],
             ),
-          ),
+          );
+          },
         ),
       ),
     );
@@ -58,14 +63,19 @@ class OnboardingView extends GetView<OnboardingController> {
 
   Widget _buildContinueButton() {
     return Obx(
-          () => Container(
+      () => Container(
         margin: const EdgeInsets.all(20),
         width: double.infinity,
-        child: CustomButton(text: controller.currentPage.value == controller.onboardingItems.length - 1
-            ? "Get Started"
-            : "Continue", onPressed: controller.nextPage)
+        child: CustomButton(
+          text:
+              controller.currentPage.value ==
+                  controller.onboardingItems.length - 1
+              ? "Get Started"
+              : "Continue",
+          onPressed: controller.nextPage,
+        ),
 
-            /*ElevatedButton(
+        /*ElevatedButton(
           onPressed: controller.nextPage,
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.blue,
@@ -97,37 +107,59 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(24.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // You can add an image here if needed
-          // item.imagePath != null
-          //     ? Image.asset(item.imagePath!, height: 250)
-          //     : const SizedBox.shrink(),
-          const SizedBox(height: 40),
-          Text(
-            item.title,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ClipPath(
+              clipper: OnboardingClipper(),
+              child: Container(
+                width: double.infinity,
+                height: constraints.maxHeight * .6,
+                decoration: BoxDecoration(
+                  image: DecorationImage(image: AssetImage(item.imagePath), fit: BoxFit.fill),
+                ),
+              ),
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 20),
-          Text(
-            item.description,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Colors.black54,
-              height: 1.5,
+            Expanded(
+              child: Padding(
+                padding: EdgeInsetsGeometry.only(left: 26.w, right: 26.w, bottom: 14.h, top: 36.h),
+                child: Column(
+                  children: [
+                    Spacer(flex: 1,),
+                    Text(
+                      item.title,
+                      style:GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20.sp,
+                        letterSpacing: 0,
+                        color: Color(0xFF212121),
+                        height: 1.5,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: 16.h,),
+
+                    Text(
+                      item.description,
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 12.sp,
+                        letterSpacing: 0,
+                        color: Color(0xFF6C6C6C),
+                        height: 1.5,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    Spacer(flex: 1,),
+                  ],
+                ),
+              ),
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

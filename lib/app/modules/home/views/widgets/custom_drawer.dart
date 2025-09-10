@@ -107,6 +107,32 @@ class CustomDrawer extends GetView<HomeController> {
                 },
               )),
             ),
+            InkWell(
+              onTap: (){
+
+              },
+              child: SizedBox(
+                height: 50.h,
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 16.r,
+                      backgroundImage: 'driver?.profilePicture' != null
+                          ? NetworkImage('https://cdn-icons-png.flaticon.com/512/1077/1077114.png' ?? "")
+                          : const NetworkImage(
+                        'https://cdn-icons-png.flaticon.com/512/1077/1077114.png',
+                      )
+                      as ImageProvider,
+                    ),
+                    SizedBox(width: 10.w,),
+                    Text('Profile Name', style: GoogleFonts.inter(fontWeight: FontWeight.w500, fontSize: 16.sp, color: Color(0xFF0B054C), height: 1),),
+                    SizedBox(width: 12.w,),
+                    Icon(Icons.keyboard_arrow_down, color: Color(0xFF0B054C) ,)
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 26.h,),
           ],
         ),
       ),

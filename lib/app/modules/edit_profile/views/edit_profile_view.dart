@@ -1,9 +1,12 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_button.dart';
+import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_country_code_picker.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_text_field.dart';
 import '../controllers/edit_profile_controller.dart';
-
 
 class EditProfileView extends GetView<EditProfileController> {
   const EditProfileView({Key? key}) : super(key: key);
@@ -12,7 +15,9 @@ class EditProfileView extends GetView<EditProfileController> {
   Widget build(BuildContext context) {
     final nameController = TextEditingController(text: "Albert Flores");
     final dobController = TextEditingController(text: "01/01/1988");
-    final emailController = TextEditingController(text: "albertflores@mail.com");
+    final emailController = TextEditingController(
+      text: "albertflores@mail.com",
+    );
     final phoneController = TextEditingController(text: "(308) 555-0121");
 
     return Scaffold(
@@ -22,7 +27,7 @@ class EditProfileView extends GetView<EditProfileController> {
         elevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.only(left: 26.w, right: 26.w),
         child: Column(
           children: [
             // Profile Image
@@ -31,7 +36,9 @@ class EditProfileView extends GetView<EditProfileController> {
                 children: [
                   const CircleAvatar(
                     radius: 50,
-                    backgroundImage: AssetImage("assets/images/profile.jpg"), // replace with network if needed
+                    backgroundImage: AssetImage(
+                      "assets/images/profile.jpg",
+                    ), // replace with network if needed
                   ),
                   Positioned(
                     bottom: 0,
@@ -77,13 +84,12 @@ class EditProfileView extends GetView<EditProfileController> {
               children: [
                 Expanded(
                   flex: 2,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black26),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Text("+1 (US)"),
+                  child: CustomCountryPickerField(
+                    initialSelection: 'US',
+                    favorite: const ['+1', 'US'],
+                    onChanged: (country) {
+                      // handle changes
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -91,12 +97,13 @@ class EditProfileView extends GetView<EditProfileController> {
                   flex: 4,
                   child: CustomTextField(
                     hintText: "(308) 555-0121",
-                    prefixIcon: Icons.phone,
                     controller: phoneController,
                   ),
                 ),
               ],
             ),
+
+
             const SizedBox(height: 32),
 
             // Logout Button

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CustomTextField extends StatelessWidget {
   final String hintText;
-  final IconData prefixIcon;
+  final IconData? prefixIcon;
   final TextEditingController controller;
   final bool readOnly;
   final VoidCallback? onTap;
@@ -10,7 +12,7 @@ class CustomTextField extends StatelessWidget {
   const CustomTextField({
     Key? key,
     required this.hintText,
-    required this.prefixIcon,
+    this.prefixIcon,
     required this.controller,
     this.readOnly = false,
     this.onTap,
@@ -22,13 +24,18 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       readOnly: readOnly,
       onTap: onTap,
+      style: GoogleFonts.nunito(
+        fontWeight: FontWeight.w400,
+        fontSize: 16.sp,
+      ),
       decoration: InputDecoration(
         hintText: hintText,
-        prefixIcon: Icon(prefixIcon, color: Colors.black54),
+        prefixIcon: prefixIcon!=null?Icon(prefixIcon, color: Color(0xFF0B0B0B)):null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: Color(0x0B054C80))
         ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
       ),
     );
   }

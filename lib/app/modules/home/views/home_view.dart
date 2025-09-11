@@ -10,6 +10,7 @@ import 'package:hope_connect_ai_app/app/modules/home/views/chat_bubble_view.dart
 import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_view.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/chat_input_field.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer.dart';
+import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
@@ -98,7 +99,9 @@ class HomeView extends GetView<HomeController> {
                       const Spacer(),
                       // Notification and location permission buttons
                       InkWell(
-                        onTap: () {},
+                        onTap: () {
+                          Get.toNamed(Routes.NOTIFICATION);
+                        },
                         child: Image.asset(
                           ImagePath.bellIcon,
                           width: 30.w,

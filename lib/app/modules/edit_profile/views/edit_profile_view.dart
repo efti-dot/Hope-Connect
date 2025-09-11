@@ -1,11 +1,10 @@
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_country_code_picker.dart';
+import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_logout_button.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_text_field.dart';
+import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/logout_dialog.dart';
 import '../controllers/edit_profile_controller.dart';
 
 class EditProfileView extends GetView<EditProfileController> {
@@ -34,8 +33,8 @@ class EditProfileView extends GetView<EditProfileController> {
             Center(
               child: Stack(
                 children: [
-                  const CircleAvatar(
-                    radius: 50,
+                  CircleAvatar(
+                    radius: 50.r,
                     backgroundImage: AssetImage(
                       "assets/images/profile.jpg",
                     ), // replace with network if needed
@@ -52,33 +51,33 @@ class EditProfileView extends GetView<EditProfileController> {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20.h),
 
             // Fields
             CustomTextField(
               hintText: "Albert Flores",
-              prefixIcon: Icons.person,
+              prefixIcon: Icons.person_2_outlined,
               controller: nameController,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
 
             CustomTextField(
               hintText: "01/01/1988",
-              prefixIcon: Icons.calendar_today,
+              prefixIcon: Icons.calendar_month_outlined,
               controller: dobController,
               readOnly: true,
               onTap: () {
                 // show date picker logic
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
 
             CustomTextField(
               hintText: "albertflores@mail.com",
-              prefixIcon: Icons.email,
+              prefixIcon: Icons.email_outlined,
               controller: emailController,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
 
             Row(
               children: [
@@ -103,16 +102,14 @@ class EditProfileView extends GetView<EditProfileController> {
               ],
             ),
 
-
-            const SizedBox(height: 32),
-
+            SizedBox(height: 16.h),
             // Logout Button
-            CustomButton(
-              text: "Log Out",
-              color: Colors.red,
-              textColor: Colors.red,
-              icon: Icons.logout,
-              onTap: () => controller.logout(),
+            CustomLogoutButton(
+              onTap: () {
+                showLogoutDialog(context, () {
+                  controller.logout();
+                });
+              },
             ),
           ],
         ),

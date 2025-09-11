@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class CustomTextField extends StatelessWidget {
+  final String hintText;
+  final IconData? prefixIcon;
+  final TextEditingController controller;
+  final bool readOnly;
+  final VoidCallback? onTap;
+
+  const CustomTextField({
+    Key? key,
+    required this.hintText,
+    this.prefixIcon,
+    required this.controller,
+    this.readOnly = false,
+    this.onTap,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      readOnly: readOnly,
+      onTap: onTap,
+      style: GoogleFonts.nunito(
+        fontWeight: FontWeight.w400,
+        fontSize: 16.sp,
+      ),
+      decoration: InputDecoration(
+        hintText: hintText,
+        prefixIcon: prefixIcon!=null?Icon(prefixIcon, color: Color(0xFF0B0B0B)):null,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: Color(0x0B054C80))
+        ),
+        contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
+      ),
+    );
+  }
+}

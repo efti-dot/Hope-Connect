@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
+import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 class CustomDrawer extends GetView<HomeController> {
   const CustomDrawer({super.key});
@@ -109,7 +110,7 @@ class CustomDrawer extends GetView<HomeController> {
             ),
             InkWell(
               onTap: (){
-
+                Get.toNamed(Routes.EDIT_PROFILE);
               },
               child: SizedBox(
                 height: 50.h,

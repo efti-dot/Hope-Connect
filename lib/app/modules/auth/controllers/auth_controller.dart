@@ -2,30 +2,30 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
-
 import '../../../core/constants/api_class.dart';
 import '../../../core/http_client/client.dart';
 
 class AuthController extends GetxController {
   final regEmailController = TextEditingController();
-  final regOtpController = TextEditingController();
   final regPasswordController = TextEditingController();
   final regConfirmPasswordController = TextEditingController();
 
   final regEmailKey = GlobalKey<FormState>();
-  final regOtpKey = GlobalKey<FormState>();
   final regPasswordKey = GlobalKey<FormState>();
 
   final BaseApiClient client = BaseApiClient();
   final ApiService baseUrl = ApiService();
   var isLoading = false.obs;
 
+  var otpValue = '';
 
+  // Method for email signup request
   Future<void> signupEmail() async {
-    if (!regEmailKey.currentState!.validate()) return;
-    //7954
-    isLoading.value = true;
+    if (!regEmailKey.currentState!.validate()) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+
     try {
+      // Send request to API for OTP generation
       final response = await client.post(
         endPoint: ApiService.registerOtpRequest,
         data: {
@@ -33,29 +33,62 @@ class AuthController extends GetxController {
         },
       );
 
-      print("Login Success: $response");
+      print("Signup Success: $response");
 
       if (response["message"] != null) {
         AuthSnackbarUtils.showSuccess(
-          response['message'] ?? "Verify the otp send to your email",
+          response['message'] ?? "Verify the OTP sent to your email",
         );
-        Future.delayed(const Duration(milliseconds: 500), () {
-          Get.toNamed(Routes.REGOTP);
+        Future.delayed(const Duration(milliseconds: 200), () {
+          Get.toNamed(Routes.REGOTP);  // Navigate to OTP page
         });
       }
     } catch (e) {
-      print("Login Failed: $e");
+      print("Signup Failed: $e");
       Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
-      isLoading.value = false;
+      isLoading.value = false;  // End loading state
     }
   }
 
-  void guestMode() {
-    //Get.offAndToNamed(Routes.SEARCH_PARCEL);
+  // Method for submit otp request
+  Future<void> submitOtp() async {
+    if (otpValue.length!=4) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+
+    try {
+      // Send request to API for OTP generation
+      final response = await client.post(
+        endPoint: ApiService.registerOtpVerify,
+        data: {
+          "email": regEmailController.text,
+          "otp": otpValue,
+        },
+      );
+      print('response: ${response}');
+
+      if (response["message"] != null) {
+        AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Otp Verification Successful",
+        );
+        print('if is calling');
+        Future.delayed(const Duration(milliseconds: 200), () {
+          //Get.toNamed(Routes.REGPASS);  // Navigate to OTP page
+        });
+      }
+    } catch (e) {
+      //print("Signup Failed: $e");
+      print('calling exception');
+      Get.snackbar("Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
+    } finally {
+      isLoading.value = false;  // End loading state
+    }
   }
 
-
+  // Placeholder for guest mode functionality (if needed)
+  void guestMode() {
+    // Implement guest mode functionality if needed
+  }
 }
 
 class AuthSnackbarUtils {

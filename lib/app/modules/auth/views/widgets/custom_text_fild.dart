@@ -1,4 +1,3 @@
-// Custom text field widget
 import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -7,6 +6,8 @@ class CustomTextField extends StatelessWidget {
   final bool obscureText;
   final TextEditingController? controller;
   final Widget? suffixIcon;
+  final FormFieldValidator<String>? validator;
+  final TextInputAction textInputAction;
 
   const CustomTextField({
     Key? key,
@@ -15,6 +16,8 @@ class CustomTextField extends StatelessWidget {
     this.obscureText = false,
     this.controller,
     this.suffixIcon,
+    this.validator,
+    this.textInputAction = TextInputAction.done,
   }) : super(key: key);
 
   @override
@@ -29,12 +32,14 @@ class CustomTextField extends StatelessWidget {
             fontSize: 16,
           ),
         ),
-        SizedBox(height: 8,),
-        TextField(
+        const SizedBox(height: 8),
+        TextFormField(
           controller: controller,
           obscureText: obscureText,
+          validator: validator,
+          textInputAction: textInputAction,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w400,
             fontFamily: 'Inter',
             letterSpacing: 0,
@@ -68,9 +73,7 @@ class CustomTextField extends StatelessWidget {
             ),
             suffixIcon: suffixIcon,
           ),
-
-        )
-
+        ),
       ],
     );
   }

@@ -91,7 +91,7 @@ class RegisterEmailView extends GetView {
 
                       SocialLoginButton(
                         text: 'Continue with Apple',
-                        assetPath: 'assets/icons/apple.png',
+                        assetPath: 'assets/icons/google_icon_black.png',
                         onPressed: () {
 
                         },
@@ -99,7 +99,7 @@ class RegisterEmailView extends GetView {
                       SizedBox(height: 20.h),
                       SocialLoginButton(
                         text: 'Continue with Google',
-                        assetPath: 'assets/icons/google.png',
+                        assetPath: 'assets/icons/apple_icon.png',
                         onPressed: () {
 
                         },

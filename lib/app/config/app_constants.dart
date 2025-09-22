@@ -5,8 +5,8 @@ class ImagePath {
   // Icons
   static const String msgIconPath = 'assets/icons/msg_icon.png';
   static const String otpIconPath = 'assets/icons/otp_icon.png';
-  static const String appleIcon = 'assets/icons/apple.png';
-  static const String googleIcon = 'assets/icons/google.png';
+  static const String appleIcon = 'assets/icons/google_icon_black.png';
+  static const String googleIcon = 'assets/icons/apple_icon.png';
   static const String tickIcon = 'assets/icons/tick_icon.png';
   static const String sendIcon = 'assets/icons/send_button_icon.png';
 

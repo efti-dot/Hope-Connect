@@ -83,6 +83,7 @@ class LoginView extends GetView {
                         label: 'Password',
                         hintText: '********',
                         obscureText: true,
+                        suffixIcon: Icon(Icons.visibility_outlined, color: Color(0xFF0B054C),),
                       ),
 
                       Spacer(flex: 1),
@@ -92,7 +93,7 @@ class LoginView extends GetView {
                           onPressed: () {},
                           child: Text(
                             'Forgot Password ?',
-                            style: TextStyle(fontSize: 14.sp),
+                            style: TextStyle(fontSize: 14.sp, color: Color(0xFF0B054C)),
                           ),
                         ),
                       ),
@@ -108,14 +109,14 @@ class LoginView extends GetView {
 
                       SocialLoginButton(
                         text: 'Continue with Apple',
-                        assetPath: 'assets/icons/apple.png',
+                        assetPath: 'assets/icons/apple_icon.png',
                         onPressed: () {},
                       ),
                       Spacer(flex: 1,),
 
                       SocialLoginButton(
                         text: 'Continue with Google',
-                        assetPath: 'assets/icons/google.png',
+                        assetPath: 'assets/icons/google_icon_colored.png',
                         onPressed: () {},
                       ),
                       Spacer(flex: 3,),

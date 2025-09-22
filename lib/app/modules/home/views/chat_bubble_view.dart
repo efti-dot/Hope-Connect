@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_message_model.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/map_message_view.dart';
 

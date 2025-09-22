@@ -10,7 +10,7 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_f
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
-import '../../../config/app_constants.dart';
+import '../../../core/constants/app_constants.dart';
 
 class RegisterPassView extends GetView {
   const RegisterPassView({super.key});

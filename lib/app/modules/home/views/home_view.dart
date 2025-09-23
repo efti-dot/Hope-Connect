@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/chat_bubble_view.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_view.dart';

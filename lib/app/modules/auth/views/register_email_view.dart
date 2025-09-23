@@ -8,8 +8,11 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_fild.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+import 'package:hope_connect_ai_app/app/utils/validators.dart';
 
-class RegisterEmailView extends GetView {
+import '../controllers/auth_controller.dart';
+
+class RegisterEmailView extends GetView<AuthController> {
   const RegisterEmailView({super.key});
 
   @override
@@ -75,15 +78,31 @@ class RegisterEmailView extends GetView {
                       SizedBox(height: 20.h),
 
                       // TextFields
-                      const CustomTextField(
-                        label: 'Email',
-                        hintText: 'Enter your email',
+                      Form(
+                        key: controller.regEmailKey,
+                        child: CustomTextField(
+                          controller: controller.regEmailController,
+                          label: 'Email',
+                          validator: Validator.email(),
+                          hintText: 'Enter your email',
+                        ),
                       ),
 
 
                       Spacer(flex: 1),
                       CustomButton(text: 'NEXT', onPressed: () {
-                        Get.toNamed(Routes.REGOTP);
+
+                        /*// Trigger form validation
+                        if (controller.regEmailKey.currentState?.validate() ?? false) {
+
+                        } else {
+                          // If not valid, show error messages
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Invalid input')),
+                          );
+                        }*/
+                        controller.signupEmail();
+
                       }),
                       Spacer(flex: 2),
                       Text('Or', style: TextStyle(fontSize: 14.sp)),
@@ -91,7 +110,7 @@ class RegisterEmailView extends GetView {
 
                       SocialLoginButton(
                         text: 'Continue with Apple',
-                        assetPath: 'assets/icons/apple.png',
+                        assetPath: 'assets/icons/google_icon_black.png',
                         onPressed: () {
 
                         },
@@ -99,7 +118,7 @@ class RegisterEmailView extends GetView {
                       SizedBox(height: 20.h),
                       SocialLoginButton(
                         text: 'Continue with Google',
-                        assetPath: 'assets/icons/google.png',
+                        assetPath: 'assets/icons/apple_icon.png',
                         onPressed: () {
 
                         },

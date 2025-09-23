@@ -112,9 +112,9 @@ class AuthView extends GetView<AuthController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              buildSocialButton("assets/icons/google.png"),
+              buildSocialButton("assets/icons/apple_icon.png"),
               const SizedBox(width: 20),
-              buildSocialButton("assets/icons/apple.png"),
+              buildSocialButton("assets/icons/google_icon_black.png"),
             ],
           ),
         ],

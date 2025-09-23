@@ -19,12 +19,12 @@ class CustomButton extends StatelessWidget {
       height: 55,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: isFilled ? const Color(0xFF0A0047) : const Color(0xFFF8F7FF),
+          backgroundColor: isFilled ? const Color(0xFFE8B85C) : const Color(0xFFE8B85C),
           foregroundColor: isFilled ? Colors.white : const Color(0xFF0A0047),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(40),
             side: BorderSide(
-              color: const Color(0xFF0A0047),
+              color: const Color(0xFFE8B85C),
               width: isFilled ? 0 : 1,
             ),
           ),

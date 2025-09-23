@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_message_model.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_session_model.dart';
 

@@ -1,0 +1,29 @@
+class ApiService {
+
+  static String baseUrl = 'https://c19bc023edf7.ngrok-free.app';
+  static String token = 'access';
+  static String refreshToken = 'refresh';
+
+  static String loginEndpoint = '/api/accounts/login/';
+  static String logoutEndpoint = '/api/accounts/logout/';
+
+  static String registerOtpRequest = '/api/accounts/signup/request-otp/';
+  static String registerOtpVerify = '/api/accounts/signup/verify-otp/';
+  static String registerSetPassword = '/api/accounts/signup/set-password/';
+
+  static String userProfileEndpoint = '/api/accounts/profile/';
+  static String updateProfileEndpoint = '/api/accounts/profile/';
+
+  static String forgotPassOtpRequest = '/api/accounts/forgot-password/request-otp/';
+  static String forgotPassOtpVerify = '/api/accounts/forgot-password/verify-otp/';
+  static String resetPasswordEndpoint = '/api/accounts/forgot-password/reset/';
+
+  static String requestAlerts = '/api/alerts/';
+  static String alertDetails = '/api/alerts/';
+
+  static String chat = '/api/chatbot/chat/';
+  static String chatSessions = '/api/chatbot/sessions/';
+  static String specificChatSessions = '/api/chatbot/sessions/';
+  static String deleteChatSession = '/api/chatbot/sessions/';
+
+}

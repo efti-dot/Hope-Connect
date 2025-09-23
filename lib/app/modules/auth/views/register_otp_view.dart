@@ -4,13 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/build_tag_icon.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/clippers/bottom_curve_clipper.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
-class RegisterOtpView extends GetView {
+import '../controllers/auth_controller.dart';
+
+class RegisterOtpView extends GetView<AuthController> {
   const RegisterOtpView({super.key});
 
   @override
@@ -124,22 +126,29 @@ class RegisterOtpView extends GetView {
                           contentPadding: EdgeInsets.zero,
                           textStyle: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
-                            fontSize: 28.sp
+                            fontSize: 28,
                           ),
-
-                          //set to true to show as box or false to show as dash
                           showFieldAsBox: true,
-                          //runs when a code is typed in
+                          // Track the OTP as the user types
                           onCodeChanged: (String code) {
-                            //handle validation or checks here
+                            controller.otpValue = code;  // Directly set the value of the current field
+                            print('Current OTP value: ${controller.otpValue}');
+                            // Optionally, combine all values from the fields here
                           },
-                          //runs when every textfield is filled
-                          onSubmit: (_) =>submitOtp(), // end onSubmit
+                          // Once all fields are filled, combine the final OTP
+                          onSubmit: (String otp) {
+                            // otp contains the full OTP value when all fields are filled
+                            controller.otpValue = otp;  // Combined OTP
+                            print('Final OTP: ${controller.otpValue}');
+                            controller.submitOtp();  // Submit the OTP
+                          },
                         ),
+
+
 
                         SizedBox(height: 48.h),
                         //next button
-                        CustomButton(text: 'Next', onPressed:()=>submitOtp()),
+                        CustomButton(text: 'Next', onPressed:()=>controller.submitOtp()),
                       ],
                     ),
                   ),
@@ -151,8 +160,5 @@ class RegisterOtpView extends GetView {
       ),
     );
   }
-  void submitOtp(){
-    print('the otp is : ');
-    Get.toNamed(Routes.REGPASS);
-  }
+
 }

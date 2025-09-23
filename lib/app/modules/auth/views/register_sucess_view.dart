@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
@@ -45,7 +45,7 @@ class RegisterSucessView extends GetView {
               ),
               Spacer(),
               CustomButton(text: 'OK', onPressed: (){
-                Get.toNamed(Routes.HOME);
+                Get.offAndToNamed(Routes.LOGIN);
               }),
               SizedBox(height: 64.h,),
             ],

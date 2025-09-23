@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hope_connect_ai_app/app/config/app_constants.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 
+import '../../../routes/app_pages.dart';
 import '../modle/onboarding_model.dart';
 
 
@@ -35,7 +36,7 @@ class OnboardingController extends GetxController {
       );
     } else {
       // Navigate to next screen (e.g., login or home)
-      Get.offAllNamed('/login'); // Change to your desired route
+      Get.offAllNamed(Routes.AUTH); // Change to your desired route
     }
   }
 

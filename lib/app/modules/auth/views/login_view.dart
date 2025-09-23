@@ -80,6 +80,7 @@ class LoginView extends GetView {
                       ),
                       SizedBox(height: 10.h),
                       const CustomTextField(
+                        isPasswordField: true,
                         label: 'Password',
                         hintText: '********',
                         obscureText: true,
@@ -100,7 +101,8 @@ class LoginView extends GetView {
                       Spacer(flex: 1),
 
                       CustomButton(text: 'NEXT', onPressed: () {
-                        Get.offAllNamed(Routes.HOME);
+                        controller.signIn();
+                        //Get.offAllNamed(Routes.HOME);
                       }),
 
                       Spacer(flex: 2,),

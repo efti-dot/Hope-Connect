@@ -45,7 +45,7 @@ class RegisterSucessView extends GetView {
               ),
               Spacer(),
               CustomButton(text: 'OK', onPressed: (){
-                Get.toNamed(Routes.HOME);
+                Get.offAndToNamed(Routes.LOGIN);
               }),
               SizedBox(height: 64.h,),
             ],

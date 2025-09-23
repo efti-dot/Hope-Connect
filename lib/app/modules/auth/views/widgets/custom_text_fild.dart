@@ -8,12 +8,14 @@ class CustomTextField extends StatefulWidget {
   final Widget? suffixIcon;
   final FormFieldValidator<String>? validator;
   final TextInputAction textInputAction;
+  final bool isPasswordField; // Added flag to determine if it's a password field
 
   const CustomTextField({
     Key? key,
     required this.label,
     required this.hintText,
     this.obscureText = false,
+    this.isPasswordField = false, // Set this flag to true for password fields
     this.controller,
     this.suffixIcon,
     this.validator,
@@ -90,14 +92,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 width: 2.0,
               ),
             ),
-            // Use an icon to toggle the password visibility
-            suffixIcon: IconButton(
+            // Show the visibility icon only if it's a password field
+            suffixIcon: widget.isPasswordField
+                ? IconButton(
               icon: Icon(
                 _obscureText ? Icons.visibility_off : Icons.visibility,
                 color: Colors.grey,
               ),
               onPressed: _toggleObscureText,  // Toggle the obscureText state
-            ),
+            )
+                : null,  // Don't show the suffix icon for non-password fields
           ),
         ),
       ],

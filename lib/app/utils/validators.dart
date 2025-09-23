@@ -24,18 +24,23 @@ class Validator {
       if (value.length < minLength) {
         return "Password must be at least $minLength characters";
       }
-      // Optional: Add stronger password rules
-      final strongRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$');
+
+      // Simplified password regex: At least one lowercase, one uppercase, and one special character
+      final strongRegex = RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$');
       if (!strongRegex.hasMatch(value)) {
-        return "Password must contain letters, numbers, and at least one special character";
+        return "Password must contain at least one uppercase letter, one lowercase letter, and one special character";
       }
+
       return null;
     };
   }
 
+
   /// Confirm password (match check)
   static FormFieldValidator<String> confirmPassword(String? originalPassword) {
+
     return (String? value) {
+      print('valeu: $value, original: $originalPassword');
       if (value == null || value.isEmpty) {
         return "Confirm Password is required";
       }

@@ -9,10 +9,12 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_fild.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+import 'package:hope_connect_ai_app/app/utils/validators.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../controllers/auth_controller.dart';
 
-class RegisterPassView extends GetView {
+class RegisterPassView extends GetView<AuthController> {
   const RegisterPassView({super.key});
 
   @override
@@ -73,64 +75,72 @@ class RegisterPassView extends GetView {
                       right: 12.w,
                       top: 10.h,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        buildTagIcon(ImagePath.msgIconPath),
-                        //otp massage section
-                        RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                              color: Color(0xFF505050),
-                            ),
-                            children: [
-                              TextSpan(
-                                text: 'Create New Password\n',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 20.sp,
-                                  fontWeight: FontWeight.w600,
+                    child: Form(
+                      key: controller.regPasswordKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          buildTagIcon(ImagePath.msgIconPath),
+                          //otp massage section
+                          RichText(
+                            text: TextSpan(
+                              style: TextStyle(
+                                color: Color(0xFF505050),
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: 'Create New Password\n',
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 20.sp,
+                                    fontWeight: FontWeight.w600,
 
-                                  height: 2
-                                ),
-                              ),
-                              TextSpan(
-                                text:
-                                    'your new password  must be different\nto previously used Passwords.',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w400,
-                                  color: Color(0xFF505050),
                                     height: 2
+                                  ),
                                 ),
-                              ),
-                            ],
+                                TextSpan(
+                                  text:
+                                      'your new password  must be different\nto previously used Passwords.',
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: Color(0xFF505050),
+                                      height: 2
+                                  ),
+                                ),
+                              ],
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                        SizedBox(height: 40.h),
-                        // TextFields
-                        const CustomTextField(
-                          label: 'Create Password*',
-                          hintText: 'Enter a password',
-                          obscureText: true,
-                        ),
-                        SizedBox(height: 10.h),
-                        const CustomTextField(
-                          label: 'Confirm Password*',
-                          hintText: 'Repeat password',
-                          obscureText: true,
-                        ),
-                        SizedBox(height: 18.h,),
-                        buildRules('Must be at list 8 chractes'),
-                        SizedBox(height: 12.h,),
-                        buildRules('Must contain one special character'),
-                        SizedBox(height: 18.h,),
-                        //next button
-                        CustomButton(text: 'Submit', onPressed: () {
-                          Get.toNamed(Routes.REGSUCESS);
-                        }),
-                      ],
+                          SizedBox(height: 40.h),
+                          // TextFields
+                          CustomTextField(
+                            label: 'Create Password*',
+                            hintText: 'Enter a password',
+                            obscureText: true,
+                            controller: controller.regPasswordController,
+                            validator: Validator.password(),
+                          ),
+                          SizedBox(height: 10.h),
+                          CustomTextField(
+                            label: 'Confirm Password*',
+                            hintText: 'Repeat password',
+                            obscureText: true,
+                            controller: controller.regConfirmPasswordController,
+                            suffixIcon: Icon(Icons.visibility_sharp),
+                            validator: Validator.confirmPassword(controller.regPasswordController.text),
+                          ),
+                          SizedBox(height: 18.h,),
+                          buildRules('Must be at list 8 chractes'),
+                          SizedBox(height: 12.h,),
+                          buildRules('Must contain one special character'),
+                          SizedBox(height: 18.h,),
+                          //next button
+                          CustomButton(text: 'Submit', onPressed: () {
+                            controller.setupPassword();
+                          }),
+                        ],
+                      ),
                     ),
                   ),
                 ),

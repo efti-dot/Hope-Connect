@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class CustomTextField extends StatelessWidget {
+class CustomTextField extends StatefulWidget {
   final String label;
   final String hintText;
   final bool obscureText;
@@ -21,12 +21,31 @@ class CustomTextField extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  _CustomTextFieldState createState() => _CustomTextFieldState();
+}
+
+class _CustomTextFieldState extends State<CustomTextField> {
+  late bool _obscureText;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscureText = widget.obscureText;
+  }
+
+  void _toggleObscureText() {
+    setState(() {
+      _obscureText = !_obscureText;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          widget.label,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 16,
@@ -34,10 +53,10 @@ class CustomTextField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextFormField(
-          controller: controller,
-          obscureText: obscureText,
-          validator: validator,
-          textInputAction: textInputAction,
+          controller: widget.controller,
+          obscureText: _obscureText,  // Use the state variable for obscureText
+          validator: widget.validator,
+          textInputAction: widget.textInputAction,
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w400,
@@ -46,7 +65,7 @@ class CustomTextField extends StatelessWidget {
             height: 1.0, // 100% line height
           ),
           decoration: InputDecoration(
-            hintText: hintText,
+            hintText: widget.hintText,
             isDense: true, // reduces vertical space
             contentPadding: const EdgeInsets.symmetric(
               vertical: 14.0, // reduce vertical padding
@@ -71,7 +90,14 @@ class CustomTextField extends StatelessWidget {
                 width: 2.0,
               ),
             ),
-            suffixIcon: suffixIcon,
+            // Use an icon to toggle the password visibility
+            suffixIcon: IconButton(
+              icon: Icon(
+                _obscureText ? Icons.visibility_off : Icons.visibility,
+                color: Colors.grey,
+              ),
+              onPressed: _toggleObscureText,  // Toggle the obscureText state
+            ),
           ),
         ),
       ],

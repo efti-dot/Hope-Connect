@@ -73,13 +73,47 @@ class AuthController extends GetxController {
         );
         print('if is calling');
         Future.delayed(const Duration(milliseconds: 200), () {
-          //Get.toNamed(Routes.REGPASS);  // Navigate to OTP page
+          Get.toNamed(Routes.REGPASS);  // Navigate to OTP page
         });
       }
     } catch (e) {
       //print("Signup Failed: $e");
       print('calling exception');
       Get.snackbar("Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
+    } finally {
+      isLoading.value = false;  // End loading state
+    }
+  }
+
+  // Method for password signup request
+  Future<void> setupPassword() async {
+    if (!regPasswordKey.currentState!.validate()) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+
+    try {
+      // Send request to API for OTP generation
+      final response = await client.post(
+        endPoint: ApiService.registerOtpRequest,
+        data: {
+          "email": regEmailController.text.trim(),
+          "password": regPasswordController.text,
+          "confirm_password": regConfirmPasswordController.text,
+        },
+      );
+
+      print("Signup Success: $response");
+
+      if (response["message"] != null) {
+        /*AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Verify the OTP sent to your email",
+        );*/
+        Future.delayed(const Duration(milliseconds: 200), () {
+          Get.toNamed(Routes.REGSUCESS);
+        });
+      }
+    } catch (e) {
+      print("Password Setup Failed: $e");
+      Get.snackbar("Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
     }

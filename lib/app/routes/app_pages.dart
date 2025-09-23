@@ -90,5 +90,27 @@ class AppPages {
       page: () => const ForgotPassView(),
       binding: ForgotPassBinding(),
     ),
+
+
+    GetPage(
+      name: _Paths.PASSRESET_EMAIL,
+      page: () => const ForgotPassView(),
+      binding: ForgotPassBinding(),
+    ),
+    GetPage(
+      name: _Paths.PASSRESET_OTP,
+      page: () => const ForgotPassView(),
+      binding: ForgotPassBinding(),
+    ),GetPage(
+      name: _Paths.FORGOT_PASS,
+      page: () => const ForgotPassView(),
+      binding: ForgotPassBinding(),
+    ),
+    GetPage(
+      name: _Paths.FORGOT_PASS,
+      page: () => const ForgotPassView(),
+      binding: ForgotPassBinding(),
+    ),
+
   ];
 }

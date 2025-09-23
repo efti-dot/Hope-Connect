@@ -68,6 +68,7 @@ class AuthView extends GetView<AuthController> {
                 CustomButton(
                   text: "Try Now",
                   onPressed: () {
+                    Get.offAndToNamed(Routes.HOME);
 
                   },
                 ),

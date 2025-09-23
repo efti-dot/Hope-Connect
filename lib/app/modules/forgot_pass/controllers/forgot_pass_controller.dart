@@ -1,23 +1,119 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/api_class.dart';
+import '../../../core/http_client/client.dart';
+import '../../auth/controllers/auth_controller.dart';
 
 class ForgotPassController extends GetxController {
-  //TODO: Implement ForgotPassController
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
+  final passResetEmailController = TextEditingController();
+  final passResetPasswordController = TextEditingController();
+  final passResetConfirmPasswordController = TextEditingController();
+
+  final passResetEmailKey = GlobalKey<FormState>();
+  final passResetPasswordKey = GlobalKey<FormState>();
+
+  final BaseApiClient client = BaseApiClient();
+  final ApiService baseUrl = ApiService();
+  var isLoading = false.obs;
+
+  var otpValue = '';
+
+  // Method for email signup request
+  Future<void> passResetEmailConfirm() async {
+    if (!passResetEmailKey.currentState!.validate()) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+
+    try {
+      // Send request to API for OTP generation
+      final response = await client.post(
+        endPoint: ApiService.registerOtpRequest,
+        data: {
+          "email": passResetEmailController.text.trim(),
+        },
+      );
+
+      print("Signup Success: $response");
+
+      if (response["message"] != null) {
+        AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Verify the OTP sent to your email",
+        );
+        Future.delayed(const Duration(milliseconds: 200), () {
+          //Get.toNamed(Routes.REGOTP);  // Navigate to OTP page
+        });
+      }
+    } catch (e) {
+
+      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
+    } finally {
+      isLoading.value = false;  // End loading state
+    }
   }
 
-  @override
-  void onReady() {
-    super.onReady();
+  // Method for submit otp request
+  Future<void> passResetOtpConfirm() async {
+    if (otpValue.length!=4) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+
+    try {
+      // Send request to API for OTP generation
+      final response = await client.post(
+        endPoint: ApiService.registerOtpVerify,
+        data: {
+          "email": passResetEmailController.text,
+          "otp": otpValue,
+        },
+      );
+      print('response: ${response}');
+
+      if (response["message"] != null) {
+        AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Otp Verification Successful",
+        );
+        print('if is calling');
+        Future.delayed(const Duration(milliseconds: 200), () {
+          //Get.toNamed(Routes.REGPASS);  // Navigate to OTP page
+        });
+      }
+    } catch (e) {
+      Get.snackbar("Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
+    } finally {
+      isLoading.value = false;  // End loading state
+    }
   }
 
-  @override
-  void onClose() {
-    super.onClose();
+  // Method for password signup request
+  Future<void> passResetPasswordSetup() async {
+    if (!passResetPasswordKey.currentState!.validate()) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+
+    try {
+      // Send request to API for OTP generation
+      final response = await client.post(
+        endPoint: ApiService.registerOtpRequest,
+        data: {
+          "email": passResetEmailController.text.trim(),
+          "password": passResetPasswordController.text,
+          "confirm_password": passResetConfirmPasswordController.text,
+        },
+      );
+
+      if (response["message"] != null) {
+        /*AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Verify the OTP sent to your email",
+        );*/
+        Future.delayed(const Duration(milliseconds: 200), () {
+          //Get.toNamed(Routes.REGSUCESS);
+        });
+      }
+    } catch (e) {
+      Get.snackbar("Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
+    } finally {
+      isLoading.value = false;  // End loading state
+    }
   }
 
-  void increment() => count.value++;
+
+
 }

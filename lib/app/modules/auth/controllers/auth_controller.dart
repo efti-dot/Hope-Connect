@@ -10,8 +10,12 @@ class AuthController extends GetxController {
   final regPasswordController = TextEditingController();
   final regConfirmPasswordController = TextEditingController();
 
+  final loginEmailController = TextEditingController();
+  final loginPasswordController = TextEditingController();
+
   final regEmailKey = GlobalKey<FormState>();
   final regPasswordKey = GlobalKey<FormState>();
+  final signInKey = GlobalKey<FormState>();
 
   final BaseApiClient client = BaseApiClient();
   final ApiService baseUrl = ApiService();
@@ -114,6 +118,38 @@ class AuthController extends GetxController {
     } catch (e) {
       print("Password Setup Failed: $e");
       Get.snackbar("Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
+    } finally {
+      isLoading.value = false;  // End loading state
+    }
+  }
+
+  // Method for email signup request
+  Future<void> signInWithEmail() async {
+    Get.toNamed(Routes.HOME);
+    if (!signInKey.currentState!.validate()) return;  // Form validation
+    isLoading.value = true;  // Start loading state
+    try {
+      // Send request to API for OTP generation
+      final response = await client.post(
+        endPoint: ApiService.loginEndpoint,
+        data: {
+          "email": loginEmailController.text.trim(),
+          "password": loginPasswordController.text.trim(),
+        },
+      );
+      print("Signin Success: $response");
+
+      if (response["message"] != null) {
+        AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Sign In Failed",
+        );
+        Future.delayed(const Duration(milliseconds: 200), () {
+          Get.toNamed(Routes.HOME);  // Navigate to OTP page
+        });
+      }
+    } catch (e) {
+      print("Sign In Failed: $e");
+      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
     }

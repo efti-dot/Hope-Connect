@@ -8,8 +8,11 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_fild.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+import 'package:hope_connect_ai_app/app/utils/validators.dart';
 
-class LoginView extends GetView {
+import '../controllers/auth_controller.dart';
+
+class LoginView extends GetView<AuthController> {
   const LoginView({super.key});
 
   @override
@@ -61,69 +64,76 @@ class LoginView extends GetView {
               Expanded(
                 child: Padding(
                   padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                  child: Column(
-                    children: [
-                      Spacer(flex: 4,),
-                      // login title text
-                      Text(
-                        'Login Your Account',
-                        style: TextStyle(
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Spacer(flex: 1,),
-                      // TextFields
-                      const CustomTextField(
-                        label: 'Email',
-                        hintText: 'Enter your email',
-                      ),
-                      SizedBox(height: 10.h),
-                      const CustomTextField(
-                        isPasswordField: true,
-                        label: 'Password',
-                        hintText: '********',
-                        obscureText: true,
-                        suffixIcon: Icon(Icons.visibility_outlined, color: Color(0xFF0B054C),),
-                      ),
-
-                      Spacer(flex: 1),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: () {},
-                          child: Text(
-                            'Forgot Password ?',
-                            style: TextStyle(fontSize: 14.sp, color: Color(0xFF0B054C)),
+                  child: Form(
+                    key: controller.signInKey,
+                    child: Column(
+                      children: [
+                        Spacer(flex: 4,),
+                        // login title text
+                        Text(
+                          'Login Your Account',
+                          style: TextStyle(
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
-                      Spacer(flex: 1),
+                        Spacer(flex: 1,),
+                        // TextFields
+                        CustomTextField(
+                          label: 'Email',
+                          hintText: 'Enter your email',
+                          controller: controller.loginEmailController,
+                          validator: Validator.email(),
+                        ),
+                        SizedBox(height: 10.h),
+                        CustomTextField(
+                          isPasswordField: true,
+                          controller: controller.loginPasswordController,
+                          label: 'Password',
+                          hintText: '********',
+                          obscureText: true,
+                          validator: Validator.password(),
+                          suffixIcon: Icon(Icons.visibility_outlined, color: Color(0xFF0B054C),),
+                        ),
 
-                      CustomButton(text: 'NEXT', onPressed: () {
-                        controller.signIn();
-                        //Get.offAllNamed(Routes.HOME);
-                      }),
+                        Spacer(flex: 1),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () {},
+                            child: Text(
+                              'Forgot Password ?',
+                              style: TextStyle(fontSize: 14.sp, color: Color(0xFF0B054C)),
+                            ),
+                          ),
+                        ),
+                        Spacer(flex: 1),
 
-                      Spacer(flex: 2,),
-                      Text('Or', style: TextStyle(fontSize: 14.sp)),
-                      Spacer(flex: 2,),
+                        CustomButton(text: 'NEXT', onPressed: () {
+                          controller.signInWithEmail();
+                          //Get.offAllNamed(Routes.HOME);
+                        }),
 
-                      SocialLoginButton(
-                        text: 'Continue with Apple',
-                        assetPath: 'assets/icons/apple_icon.png',
-                        onPressed: () {},
-                      ),
-                      Spacer(flex: 1,),
+                        Spacer(flex: 2,),
+                        Text('Or', style: TextStyle(fontSize: 14.sp)),
+                        Spacer(flex: 2,),
 
-                      SocialLoginButton(
-                        text: 'Continue with Google',
-                        assetPath: 'assets/icons/google_icon_colored.png',
-                        onPressed: () {},
-                      ),
-                      Spacer(flex: 3,),
+                        SocialLoginButton(
+                          text: 'Continue with Apple',
+                          assetPath: 'assets/icons/apple_icon.png',
+                          onPressed: () {},
+                        ),
+                        Spacer(flex: 1,),
 
-                    ],
+                        SocialLoginButton(
+                          text: 'Continue with Google',
+                          assetPath: 'assets/icons/google_icon_colored.png',
+                          onPressed: () {},
+                        ),
+                        Spacer(flex: 3,),
+
+                      ],
+                    ),
                   ),
                 ),
               ),

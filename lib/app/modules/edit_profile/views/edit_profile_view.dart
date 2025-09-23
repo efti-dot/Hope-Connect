@@ -107,7 +107,7 @@ class EditProfileView extends GetView<EditProfileController> {
             CustomLogoutButton(
               onTap: () {
                 showLogoutDialog(context, () {
-                  controller.logout();
+                  controller.logOut();
                 });
               },
             ),

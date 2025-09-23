@@ -7,6 +7,8 @@ import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class RegisterSucessView extends GetView {
   const RegisterSucessView({super.key});
 
@@ -17,6 +19,7 @@ class RegisterSucessView extends GetView {
         title: const Text('RegisterSucessViewView'),
         centerTitle: true,
       ),
+      backgroundColor: AppColors.background,
       body: Padding(
         padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
         child: Center(

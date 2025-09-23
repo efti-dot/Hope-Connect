@@ -10,6 +10,7 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/clippers/bott
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controllers/auth_controller.dart';
 
 class RegisterOtpView extends GetView<AuthController> {
@@ -18,6 +19,7 @@ class RegisterOtpView extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       //resizeToAvoidBottomInset: true,
       body: LayoutBuilder(
         builder: (context, constraints) {

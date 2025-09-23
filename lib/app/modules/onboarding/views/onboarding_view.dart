@@ -52,7 +52,7 @@ class OnboardingView extends GetView<OnboardingController> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(isCurrent?10.r:100.r),
               color: isCurrent
-                  ? Color(0xFF0B054C)
+                  ? AppColors.buttonColor
                   : Colors.grey[300],
             ),
           );

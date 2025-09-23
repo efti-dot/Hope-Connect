@@ -14,6 +14,7 @@ abstract class Routes {
   static const ONBOARDING = _Paths.ONBOARDING;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const NOTIFICATION = _Paths.NOTIFICATION;
+  static const FORGOT_PASS = _Paths.FORGOT_PASS;
 }
 
 abstract class _Paths {
@@ -29,4 +30,5 @@ abstract class _Paths {
   static const ONBOARDING = '/onboarding';
   static const EDIT_PROFILE = '/edit-profile';
   static const NOTIFICATION = '/notification';
+  static const FORGOT_PASS = '/forgot-pass';
 }

@@ -9,6 +9,8 @@ import '../modules/auth/views/register_pass_view.dart';
 import '../modules/auth/views/register_sucess_view.dart';
 import '../modules/edit_profile/bindings/edit_profile_binding.dart';
 import '../modules/edit_profile/views/edit_profile_view.dart';
+import '../modules/forgot_pass/bindings/forgot_pass_binding.dart';
+import '../modules/forgot_pass/views/forgot_pass_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
@@ -82,6 +84,11 @@ class AppPages {
       name: _Paths.NOTIFICATION,
       page: () => const NotificationView(),
       binding: NotificationBinding(),
+    ),
+    GetPage(
+      name: _Paths.FORGOT_PASS,
+      page: () => const ForgotPassView(),
+      binding: ForgotPassBinding(),
     ),
   ];
 }

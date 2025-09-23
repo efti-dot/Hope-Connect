@@ -23,7 +23,6 @@ class LoginView extends GetView<AuthController> {
       resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}');
           return Column(
             children: [
               // Top section
@@ -102,10 +101,18 @@ class LoginView extends GetView<AuthController> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Get.toNamed(Routes.FORGOT_PASS);
+                            },
                             child: Text(
                               'Forgot Password ?',
-                              style: TextStyle(fontSize: 14.sp, color: Color(0xFF0B054C)),
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16.sp,
+                                height: 1.6,
+                                letterSpacing: 0,
+                                color: Color(0xFF3B2E2A)
+                              ),
                             ),
                           ),
                         ),

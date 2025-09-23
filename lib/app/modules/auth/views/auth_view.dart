@@ -67,13 +67,13 @@ class AuthView extends GetView<AuthController> {
               children: [
                 CustomButton(
                   text: "Try Now",
-                  isFilled: false,
-                  onPressed: () {},
+                  onPressed: () {
+
+                  },
                 ),
                 const SizedBox(height: 15),
                 CustomButton(
                   text: "Log In",
-                  isFilled: true,
                   onPressed: () {
                     Get.toNamed(Routes.LOGIN);
                   },

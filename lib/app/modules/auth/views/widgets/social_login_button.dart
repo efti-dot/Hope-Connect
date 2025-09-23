@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_colors.dart';
+
 class SocialLoginButton extends StatelessWidget {
   final String text;
   final String assetPath; // icon image
@@ -19,7 +21,7 @@ class SocialLoginButton extends StatelessWidget {
       height: 55,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.background,
           foregroundColor: const Color(0xFF0A0047),
           side: const BorderSide(color: Color(0xFF0A0047), width: 1),
           shape: RoundedRectangleBorder(

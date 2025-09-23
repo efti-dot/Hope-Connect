@@ -6,4 +6,8 @@ class AppColors {
   static const secondary = Color(0xFF03DAC6);
   static const background = Color(0xFFFAF4EB);
   static const text = Color(0xFF000000);
+
+
+  static const buttonColor = Color(0xFFE8B85C);
+  static const textFieldBorder = Color(0xFF1C355E);
 }

@@ -27,6 +27,8 @@ class CustomTextField extends StatelessWidget {
       style: GoogleFonts.nunito(
         fontWeight: FontWeight.w400,
         fontSize: 16.sp,
+        height: 1.6,
+        color: Color(0xFF3B2E2A)
       ),
       decoration: InputDecoration(
         hintText: hintText,

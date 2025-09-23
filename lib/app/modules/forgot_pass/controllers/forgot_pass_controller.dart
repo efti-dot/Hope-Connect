@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/api_class.dart';
 import '../../../core/http_client/client.dart';
+import '../../../routes/app_pages.dart';
 import '../../auth/controllers/auth_controller.dart';
 
 class ForgotPassController extends GetxController {
@@ -18,6 +19,15 @@ class ForgotPassController extends GetxController {
   var isLoading = false.obs;
 
   var otpValue = '';
+
+  @override
+  void onClose() {
+    // Dispose the controllers when the controller is disposed
+    passResetEmailController.dispose();
+    passResetPasswordController.dispose();
+    passResetConfirmPasswordController.dispose();
+    super.onClose();
+  }
 
   // Method for email signup request
   Future<void> passResetEmailConfirm() async {
@@ -40,7 +50,8 @@ class ForgotPassController extends GetxController {
           response['message'] ?? "Verify the OTP sent to your email",
         );
         Future.delayed(const Duration(milliseconds: 200), () {
-          //Get.toNamed(Routes.REGOTP);  // Navigate to OTP page
+          print('navigating to page pass reset otp');
+          Get.toNamed(Routes.PASSRESET_OTP);  // Navigate to OTP page
         });
       }
     } catch (e) {
@@ -73,7 +84,7 @@ class ForgotPassController extends GetxController {
         );
         print('if is calling');
         Future.delayed(const Duration(milliseconds: 200), () {
-          //Get.toNamed(Routes.REGPASS);  // Navigate to OTP page
+          Get.toNamed(Routes.PASSRESET_PASSWORD);  // Navigate to OTP page
         });
       }
     } catch (e) {
@@ -104,7 +115,7 @@ class ForgotPassController extends GetxController {
           response['message'] ?? "Verify the OTP sent to your email",
         );*/
         Future.delayed(const Duration(milliseconds: 200), () {
-          //Get.toNamed(Routes.REGSUCESS);
+          Get.toNamed(Routes.PASS_RESET_SUCESS);
         });
       }
     } catch (e) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 
 class ChatInputField extends StatelessWidget {
@@ -26,7 +27,7 @@ class ChatInputField extends StatelessWidget {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25.w),
                   borderSide: BorderSide(
-                    color: Color(0xFF0B054C),
+                    color: AppColors.buttonColor,
                     width: 1.5.sp,
                   ),
                 ),
@@ -46,9 +47,9 @@ class ChatInputField extends StatelessWidget {
             child: Container(
               width: 50.w,
               height: 50.h,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFFF5F4FF),
+                color: AppColors.background
               ),
               child: Image.asset(ImagePath.sendIcon, width: 24.w, height: 24.h),
             ),

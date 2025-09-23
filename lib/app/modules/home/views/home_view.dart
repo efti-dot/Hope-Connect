@@ -50,7 +50,6 @@ class HomeView extends GetView<HomeController> {
                         height: 44.h,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Color(0xFFF5F4FF),
                         ),
                         child: Image.asset(
                           ImagePath.chatBotIcon,

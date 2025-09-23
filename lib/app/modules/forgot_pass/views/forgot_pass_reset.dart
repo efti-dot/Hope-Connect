@@ -22,7 +22,7 @@ class ForgotPassResetView extends GetView<ForgotPassController> {
       //resizeToAvoidBottomInset: true,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}');
+          //print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}');
           return Column(
             children: [
               // Top section

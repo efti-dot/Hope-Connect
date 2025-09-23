@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 
-class SucessView extends StatelessWidget {
-  const SucessView({super.key});
+class ForgotPassSuccess extends StatelessWidget {
+  const ForgotPassSuccess({super.key});
 
   @override
   Widget build(BuildContext context) {

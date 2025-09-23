@@ -51,8 +51,7 @@ class RegisterEmailView extends GetView<AuthController> {
                               height: 32.h / 22.sp,
                             ),
                             children: const [
-                              TextSpan(text: 'NHA Mobile Connect\n'),
-                              TextSpan(text: 'App'),
+                              TextSpan(text: 'NHA Mobile Connect\n')
                             ],
                           ),
                         ),

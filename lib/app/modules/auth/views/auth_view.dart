@@ -51,7 +51,7 @@ class AuthView extends GetView<AuthController> {
 
           const SizedBox(height: 8),
           const Text(
-            "NHA Mobile Connect App",
+            "NHA Mobile Connect",
             style: TextStyle(
               fontSize: 16,
               color: Colors.black54,

@@ -26,7 +26,8 @@ class Validator {
       }
 
       // Simplified password regex: At least one lowercase, one uppercase, and one special character
-      final strongRegex = RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$');
+      final strongRegex = RegExp(r'^(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$');
+
       if (!strongRegex.hasMatch(value)) {
         return "Password must contain at least one uppercase letter, one lowercase letter, and one special character";
       }

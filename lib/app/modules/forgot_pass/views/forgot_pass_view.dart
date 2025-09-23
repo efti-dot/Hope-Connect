@@ -49,8 +49,7 @@ class ForgotPassView extends GetView<ForgotPassController> {
                               height: 32.h / 22.sp,
                             ),
                             children: const [
-                              TextSpan(text: 'NHA Mobile Connect\n'),
-                              TextSpan(text: 'App'),
+                              TextSpan(text: 'NHA Mobile Connect'),
                             ],
                           ),
                         ),
@@ -69,7 +68,7 @@ class ForgotPassView extends GetView<ForgotPassController> {
                       SizedBox(height: 72.h),
                       // login title text
                       Text(
-                        'Sign Up',
+                        'Enter your email ',
                         style: TextStyle(
                           fontSize: 24.sp,
                           fontWeight: FontWeight.bold,

@@ -12,8 +12,8 @@ import '../../auth/views/widgets/custom_button.dart';
 import '../controllers/forgot_pass_controller.dart';
 
 
-class ForotPassOtpView extends GetView<ForgotPassController> {
-  const ForotPassOtpView({super.key});
+class ForgotPassOtpView extends GetView<ForgotPassController> {
+  const ForgotPassOtpView({super.key});
 
   @override
   Widget build(BuildContext context) {

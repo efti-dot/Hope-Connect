@@ -158,7 +158,10 @@ class EditProfileController extends GetxController {
       if (response["message"] != null) {
         AuthSnackbarUtils.showSuccess(response['message'] ?? "Signed Out");
         Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.AUTH);
+          box.remove('refresh');
+          box.remove('access');
+
+          Get.offAndToNamed(Routes.AUTH);
         });
       }
     } catch (e) {

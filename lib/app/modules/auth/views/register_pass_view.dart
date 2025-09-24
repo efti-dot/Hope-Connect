@@ -131,7 +131,7 @@ class RegisterPassView extends GetView<AuthController> {
                             isPasswordField: true,
                             controller: controller.regConfirmPasswordController,
                             suffixIcon: Icon(Icons.visibility_sharp),
-                            validator: Validator.confirmPassword(controller.regPasswordController.text),
+                            //validator: Validator.confirmPassword(controller.regPasswordController.text),
                           ),
                           SizedBox(height: 18.h,),
                           buildRules('Must be at list 8 chractes'),

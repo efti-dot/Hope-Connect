@@ -51,7 +51,6 @@ class ForgotPassResetView extends GetView<ForgotPassController> {
                             ),
                             children: const [
                               TextSpan(text: 'NHA Mobile Connect\n'),
-                              TextSpan(text: 'App'),
                             ],
                           ),
                         ),

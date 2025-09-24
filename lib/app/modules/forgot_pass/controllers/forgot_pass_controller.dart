@@ -37,7 +37,7 @@ class ForgotPassController extends GetxController {
     try {
       // Send request to API for OTP generation
       final response = await client.post(
-        endPoint: ApiService.registerOtpRequest,
+        endPoint: ApiService.forgotPassOtpRequest,
         data: {
           "email": passResetEmailController.text.trim(),
         },
@@ -70,7 +70,7 @@ class ForgotPassController extends GetxController {
     try {
       // Send request to API for OTP generation
       final response = await client.post(
-        endPoint: ApiService.registerOtpVerify,
+        endPoint: ApiService.forgotPassOtpVerify,
         data: {
           "email": passResetEmailController.text,
           "otp": otpValue,
@@ -102,7 +102,7 @@ class ForgotPassController extends GetxController {
     try {
       // Send request to API for OTP generation
       final response = await client.post(
-        endPoint: ApiService.registerOtpRequest,
+        endPoint: ApiService.resetPasswordEndpoint,
         data: {
           "email": passResetEmailController.text.trim(),
           "password": passResetPasswordController.text,

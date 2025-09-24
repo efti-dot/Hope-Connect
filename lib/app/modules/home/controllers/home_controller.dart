@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 // lib/app/modules/home/controllers/home_controller.dart
 
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_session_model.dart';
@@ -30,7 +30,7 @@ class HomeController extends GetxController {
   var userProfileResponse = Rxn<UserProfile>();
   http.Client? _httpClient;
   String userAddress = 'no address found';
-  var isLoggedIn = false.obs;  // Reactive login state
+  var isLoggedIn = false.obs; // Reactive login state
 
   @override
   void onInit() async {
@@ -44,9 +44,7 @@ class HomeController extends GetxController {
       startNewSession(); // Start new session on app launch
       userAddress = await fetchUserAddress(); // Fetch user address if logged in
       print('User Address is: $userAddress');
-
     }
-
   }
 
   @override
@@ -155,7 +153,7 @@ class HomeController extends GetxController {
         headers: await setHeader(),
         body: jsonEncode({
           "message": messageContent,
-          "location": "6114 W. Charleston Blvd. Las Vegas, NV 89146",
+          "location": "6050 W Craig Rd, Las Vegas, NV 89130, United States",
         }),
       );
 

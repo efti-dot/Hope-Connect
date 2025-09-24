@@ -13,7 +13,6 @@ import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/chat_input_field.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
-import 'package:hope_connect_ai_app/app/utils/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -109,13 +108,14 @@ class HomeView extends GetView<HomeController> {
                       const Spacer(),
                       // Notification and location permission buttons
                       InkWell(
-                        onTap: () async{
-                          if(controller.isLoggedIn.value){
+                        onTap: () async {
+                          if (controller.isLoggedIn.value) {
                             Get.toNamed(Routes.NOTIFICATION);
-                          }else{
-                            AuthSnackbarUtils.showError('Create an account to get notifications');
+                          } else {
+                            AuthSnackbarUtils.showError(
+                              'Create an account to get notifications',
+                            );
                           }
-
                         },
                         child: Image.asset(
                           ImagePath.bellIcon,
@@ -126,7 +126,7 @@ class HomeView extends GetView<HomeController> {
                       ),
                       SizedBox(width: 4.w),
                       InkWell(
-                        onTap: () async{
+                        onTap: () async {
                           controller.userAddress = await fetchUserAddress();
                         },
                         child: Image.asset(
@@ -172,6 +172,4 @@ class HomeView extends GetView<HomeController> {
       ),
     );
   }
-
-
 }

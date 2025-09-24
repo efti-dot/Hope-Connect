@@ -1,15 +1,15 @@
-// lib/app/modules/home/controllers/home_controller.dart
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_message_model.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_session_model.dart';
+import 'package:hope_connect_ai_app/app/utils/utils.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/constants/api_class.dart';
 import '../../../core/http_client/client.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
+import '../utils/address_utils.dart';
 
 class HomeController extends GetxController {
   final chatSessions = <ChatSessionModel>[].obs;
@@ -22,51 +22,58 @@ class HomeController extends GetxController {
   final BaseApiClient client = BaseApiClient();
   final ApiService baseUrl = ApiService();
   var userProfileResponse = Rxn<UserProfile>();
+  String userAddress = 'no address found';
+  var isLoggedIn = false.obs;  // Reactive login state
 
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
-    _profileResponse();
-    _fetchPreviousSessions();
-    startNewSession();
+    // Initialize login status on app startup
+    isLoggedIn.value = await Utils.isLogin();
+
+    if (isLoggedIn.value) {
+      await _profileResponse(); // Fetch profile data if logged in
+      _fetchPreviousSessions(); // Fetch chat sessions
+      startNewSession(); // Start new session on app launch
+      userAddress = await fetchUserAddress(); // Fetch user address if logged in
+      print('User Address is: $userAddress');
+
+    }
+
   }
 
   @override
   void onClose() {
     textController.dispose();
     scrollController.dispose();
+    isLoggedIn.value = false;
+    chatSessions.clear();
     super.onClose();
   }
 
+  // Fetch chat sessions from the server
   void _fetchPreviousSessions() async {
-    isLoading.value = true;  // Show loading indicator
-
+    isLoading.value = true;
     try {
-      // Fetching the chat sessions from the server
       final response = await client.get(endPoint: ApiService.chatSessions);
 
-      // If response is successful, process it
       if (response is List && response.isNotEmpty) {
-        // Mapping the response to the ChatSessionModel
         final fetchedSessions = response.map<ChatSessionModel>((json) {
           return ChatSessionModel.fromJson(json);
         }).toList();
-
-        // Assign the fetched sessions to the chatSessions observable
         chatSessions.assignAll(fetchedSessions);
       } else {
         Get.snackbar("Error", "No chat sessions found.", snackPosition: SnackPosition.TOP);
       }
     } catch (e) {
-      // Handle exceptions and display error messages
       print("Error fetching chat sessions: $e");
       Get.snackbar("Error", "Failed to fetch chat sessions: $e", snackPosition: SnackPosition.TOP);
     } finally {
-      isLoading.value = false; // End loading state
+      isLoading.value = false;
     }
   }
 
-// Fetch profile details from the server
+  // Fetch user profile details from the server
   Future<void> _profileResponse() async {
     isLoading.value = true;
     try {
@@ -86,23 +93,24 @@ class HomeController extends GetxController {
     }
   }
 
+  // Handle new session creation
   void startNewSession() {
     chatMessages.clear();
-    // Add a new session and prepend it to the list
-    //chatSessions.insert(0, ChatSessionModel(id: UniqueKey().toString(), title: 'New Chat', createdAt: DateTime.now()));
   }
 
+  // Select a chat session from the list
   void onSelectSession(ChatSessionModel session) {
-    // Logic to load chat history for the selected session
     chatMessages.clear();
     Get.back(); // Close the drawer
   }
 
+  // Handle initial prompt from the user
   void handleInitialPrompt(String prompt) {
     textController.text = prompt;
     sendMessage();
   }
 
+  // Send a message to the chat
   void sendMessage() async {
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
@@ -129,6 +137,7 @@ class HomeController extends GetxController {
     _scrollToBottom();
   }
 
+  // Scroll to the bottom of the chat window
   void _scrollToBottom() {
     if (scrollController.hasClients) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

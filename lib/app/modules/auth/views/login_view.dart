@@ -10,6 +10,7 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 import 'package:hope_connect_ai_app/app/utils/validators.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controllers/auth_controller.dart';
 
 class LoginView extends GetView<AuthController> {
@@ -18,10 +19,10 @@ class LoginView extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}');
           return Column(
             children: [
               // Top section
@@ -49,8 +50,7 @@ class LoginView extends GetView<AuthController> {
                               height: 32.h / 22.sp,
                             ),
                             children: const [
-                              TextSpan(text: 'NHA Mobile Connect\n'),
-                              TextSpan(text: 'App'),
+                              TextSpan(text: 'NHA Mobile Connect')
                             ],
                           ),
                         ),
@@ -100,10 +100,18 @@ class LoginView extends GetView<AuthController> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Get.toNamed(Routes.FORGOT_PASS);
+                            },
                             child: Text(
                               'Forgot Password ?',
-                              style: TextStyle(fontSize: 14.sp, color: Color(0xFF0B054C)),
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16.sp,
+                                height: 1.6,
+                                letterSpacing: 0,
+                                color: Color(0xFF3B2E2A)
+                              ),
                             ),
                           ),
                         ),

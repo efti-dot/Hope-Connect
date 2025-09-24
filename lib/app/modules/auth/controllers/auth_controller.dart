@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 import '../../../core/constants/api_class.dart';
 import '../../../core/http_client/client.dart';
@@ -22,6 +23,15 @@ class AuthController extends GetxController {
   var isLoading = false.obs;
 
   var otpValue = '';
+
+  @override
+  void onClose() {
+    // Dispose the controllers when the controller is disposed
+    regEmailController.dispose();
+    regPasswordController.dispose();
+    regConfirmPasswordController.dispose();
+    super.onClose();
+  }
 
   // Method for email signup request
   Future<void> signupEmail() async {
@@ -125,9 +135,9 @@ class AuthController extends GetxController {
 
   // Method for email signup request
   Future<void> signInWithEmail() async {
-    Get.toNamed(Routes.HOME);
-    if (!signInKey.currentState!.validate()) return;  // Form validation
-    isLoading.value = true;  // Start loading state
+    // Get.toNamed(Routes.HOME);
+    if (!signInKey.currentState!.validate()) return; // Form validation
+    isLoading.value = true; // Start loading state
     try {
       // Send request to API for OTP generation
       final response = await client.post(
@@ -137,23 +147,57 @@ class AuthController extends GetxController {
           "password": loginPasswordController.text.trim(),
         },
       );
-      print("Signin Success: $response");
 
-      if (response["message"] != null) {
-        AuthSnackbarUtils.showSuccess(
-          response['message'] ?? "Sign In Failed",
-        );
-        Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.HOME);  // Navigate to OTP page
-        });
+      // Check if the response is successful
+      if (response["success"] == true && response["data"] != null) {
+        final box = GetStorage();
+        final data = response["data"]; // Get the nested 'data' map
+        print('the response is sucess');
+
+        // Access tokens from the 'data' map
+        final String? accessToken = data["access"];
+        final String? refreshToken = data["refresh"];
+
+        if (accessToken != null && refreshToken != null) {
+          // Save tokens in local storage
+          await box.write("access", accessToken);
+          await box.write("refresh", refreshToken);
+
+          print("Saved token: ${box.read('access')} && ${box.read('refresh')}");
+
+          // Show success message
+          Get.snackbar(
+            "Success",
+            "✅ Login successful",
+            snackPosition: SnackPosition.TOP,
+          );
+
+          // Navigate to the home page
+          Get.offAndToNamed(Routes.HOME);
+          // Get.offAndToNamed(Routes.BOTTOM_NAVBAR);
+        } else {
+          // Handle case where tokens are missing from the 'data' map
+          print("Login Failed: Tokens not found in response data.");
+          Get.snackbar(
+            "Error",
+            "Authentication failed. Tokens not provided.",
+            snackPosition: SnackPosition.TOP,
+          );
+        }
+      } else {
+        // Handle cases where login status is not 'success'
+        final String message = response["message"] ?? "Unknown login error.";
+        print("Login Failed: $message");
+        Get.snackbar("Error", message, snackPosition: SnackPosition.TOP);
       }
     } catch (e) {
       print("Sign In Failed: $e");
       Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
-      isLoading.value = false;  // End loading state
+      isLoading.value = false; // End loading state
     }
   }
+
 
   // Placeholder for guest mode functionality (if needed)
   void guestMode() {

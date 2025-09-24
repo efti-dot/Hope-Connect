@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 
 class CustomTextField extends StatefulWidget {
   final String label;
@@ -48,10 +51,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
       children: [
         Text(
           widget.label,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
+          style: GoogleFonts.poppins(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w500,
+            height: 1.6,
+            color: Color(0xFF6C6C6C),
+          )
         ),
         const SizedBox(height: 8),
         TextFormField(
@@ -59,12 +64,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
           obscureText: _obscureText,  // Use the state variable for obscureText
           validator: widget.validator,
           textInputAction: widget.textInputAction,
-          style: const TextStyle(
-            fontSize: 14,
+          style: GoogleFonts.inter(
             fontWeight: FontWeight.w400,
-            fontFamily: 'Inter',
-            letterSpacing: 0,
-            height: 1.0, // 100% line height
+            fontSize: 12.sp,
+            color: Color(0xFF686F80)
           ),
           decoration: InputDecoration(
             hintText: widget.hintText,
@@ -76,19 +79,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                color: Color(0xFFC0C0C0),
+                color: AppColors.textFieldBorder
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                color: Color(0xFFC0C0C0),
+                color: AppColors.textFieldBorder
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                color: Color(0xFF1A237E),
+                color: AppColors.textFieldBorder,
                 width: 2.0,
               ),
             ),

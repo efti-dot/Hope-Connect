@@ -9,12 +9,12 @@ class CustomLogoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color logoutColor = Color(0xFFFF3B30);
+    const Color logoutColor = Color(0xFF7A2E2E);
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
         decoration: BoxDecoration(
           color: Color(0xFFFAFAFA),
           borderRadius: BorderRadius.circular(20),

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/onboarding/views/clippers/onboarding_clipper.dart';
+import '../../../core/constants/app_colors.dart';
 import '../controllers/onboarding_controller.dart';
 import '../modle/onboarding_model.dart';
 
@@ -13,7 +14,7 @@ class OnboardingView extends GetView<OnboardingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: Column(
         children: [
           Expanded(
@@ -51,7 +52,7 @@ class OnboardingView extends GetView<OnboardingController> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(isCurrent?10.r:100.r),
               color: isCurrent
-                  ? Color(0xFF0B054C)
+                  ? AppColors.buttonColor
                   : Colors.grey[300],
             ),
           );

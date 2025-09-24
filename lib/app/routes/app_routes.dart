@@ -14,6 +14,12 @@ abstract class Routes {
   static const ONBOARDING = _Paths.ONBOARDING;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const NOTIFICATION = _Paths.NOTIFICATION;
+  static const FORGOT_PASS = _Paths.FORGOT_PASS;
+
+  static const PASSRESET_EMAIL = _Paths.PASSRESET_EMAIL;
+  static const PASSRESET_OTP = _Paths.PASSRESET_OTP;
+  static const PASSRESET_PASSWORD = _Paths.PASSRESET_PASSWORD;
+  static const PASS_RESET_SUCESS = _Paths.PASS_RESET_SUCESS;
 }
 
 abstract class _Paths {
@@ -29,4 +35,10 @@ abstract class _Paths {
   static const ONBOARDING = '/onboarding';
   static const EDIT_PROFILE = '/edit-profile';
   static const NOTIFICATION = '/notification';
+  static const FORGOT_PASS = '/forgot-pass';
+
+  static const PASSRESET_EMAIL = '/forgot-pass-email';
+  static const PASSRESET_OTP = '/forgot-pass-otp';
+  static const PASSRESET_PASSWORD = '/forgot-pass-password';
+  static const PASS_RESET_SUCESS = '/forgot-pass-sucess';
 }

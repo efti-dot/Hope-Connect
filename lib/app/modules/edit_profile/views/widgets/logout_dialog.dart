@@ -60,9 +60,9 @@ Future<void> showLogoutDialog(BuildContext context, VoidCallback onLogout) async
                         onLogout(); // perform logout
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF3B30),
+                        backgroundColor: const Color(0xFF7A2E2E),
                         elevation: 6, // shadow depth
-                        shadowColor: const Color(0x80FF3B30), // red glow
+                        shadowColor: const Color(0x80BCBCBC), // red glow
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),

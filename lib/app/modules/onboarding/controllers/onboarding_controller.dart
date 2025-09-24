@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 
 import '../../../routes/app_pages.dart';
@@ -9,6 +10,9 @@ import '../modle/onboarding_model.dart';
 class OnboardingController extends GetxController {
   final RxInt currentPage = 0.obs;
   final PageController pageController = PageController();
+
+
+
 
   final List<OnboardingItem> onboardingItems = [
     OnboardingItem(

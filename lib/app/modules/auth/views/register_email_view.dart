@@ -10,6 +10,7 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 import 'package:hope_connect_ai_app/app/utils/validators.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controllers/auth_controller.dart';
 
 class RegisterEmailView extends GetView<AuthController> {
@@ -18,6 +19,7 @@ class RegisterEmailView extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -49,8 +51,7 @@ class RegisterEmailView extends GetView<AuthController> {
                               height: 32.h / 22.sp,
                             ),
                             children: const [
-                              TextSpan(text: 'NHA Mobile Connect\n'),
-                              TextSpan(text: 'App'),
+                              TextSpan(text: 'NHA Mobile Connect\n')
                             ],
                           ),
                         ),

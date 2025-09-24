@@ -5,7 +5,7 @@ Widget buildSocialButton(String assetPath) {
   return Container(
     padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: Color(0xFFECECEC),
       borderRadius: BorderRadius.circular(20),
       boxShadow: [
         BoxShadow(

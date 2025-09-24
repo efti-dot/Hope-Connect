@@ -11,13 +11,15 @@ import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/chat_input_field.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+
+import '../../../core/constants/app_colors.dart';
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       drawer: const CustomDrawer(),
       body: Builder(
         builder: (context) {
@@ -48,7 +50,6 @@ class HomeView extends GetView<HomeController> {
                         height: 44.h,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Color(0xFFF5F4FF),
                         ),
                         child: Image.asset(
                           ImagePath.chatBotIcon,

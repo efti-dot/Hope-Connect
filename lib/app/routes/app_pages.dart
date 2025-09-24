@@ -9,6 +9,11 @@ import '../modules/auth/views/register_pass_view.dart';
 import '../modules/auth/views/register_sucess_view.dart';
 import '../modules/edit_profile/bindings/edit_profile_binding.dart';
 import '../modules/edit_profile/views/edit_profile_view.dart';
+import '../modules/forgot_pass/bindings/forgot_pass_binding.dart';
+import '../modules/forgot_pass/views/forgot_pass_reset.dart';
+import '../modules/forgot_pass/views/forgot_pass_view.dart';
+import '../modules/forgot_pass/views/forot_pass_otp.dart';
+import '../modules/forgot_pass/views/sucess.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
@@ -24,6 +29,7 @@ class AppPages {
   AppPages._();
 
   static const INITIAL = Routes.ONBOARDING;
+  static const HOMEPAGE = Routes.HOME;
 
   static final routes = [
     //authentication section
@@ -83,5 +89,26 @@ class AppPages {
       page: () => const NotificationView(),
       binding: NotificationBinding(),
     ),
+    GetPage(
+      name: _Paths.FORGOT_PASS,
+      page: () => const ForgotPassView(),
+      binding: ForgotPassBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.PASSRESET_OTP,
+      page: () => const ForgotPassOtpView(),
+      binding: ForgotPassBinding(),
+    ),GetPage(
+      name: _Paths.PASSRESET_PASSWORD,
+      page: () => const ForgotPassResetView(),
+      binding: ForgotPassBinding(),
+    ),
+    GetPage(
+      name: _Paths.PASS_RESET_SUCESS,
+      page: () => const ForgotPassSuccess(),
+      binding: ForgotPassBinding(),
+    ),
+
   ];
 }

@@ -180,9 +180,9 @@ class CustomDrawer extends GetView<HomeController> {
                 );
               } else {
                 return CustomButton(
-                  text: 'Login',
+                  text: 'Create Account',
                   onPressed: () {
-                    Get.offAllNamed(Routes.LOGIN);
+                    Get.offAllNamed(Routes.AUTH);
                   },
                 );
               }

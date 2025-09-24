@@ -6,7 +6,6 @@ import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
-import 'package:hope_connect_ai_app/app/utils/utils.dart';
 
 class CustomDrawer extends GetView<HomeController> {
   const CustomDrawer({super.key});
@@ -91,50 +90,53 @@ class CustomDrawer extends GetView<HomeController> {
             ),
             //SizedBox(height: 10.h),
             Expanded(
-              child: Obx(() => ListView.builder(
-                shrinkWrap: true,
-                itemCount: controller.chatSessions.length,
-                itemBuilder: (context, index) {
-                  final session = controller.chatSessions[index];
-                  return InkWell(
-                    onTap: () {
-                      controller.onSelectSession(session);
-                      Get.back();
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 20.sp,
-                            height: 20.sp,
-                            child: Image.asset(ImagePath.msgIcon),
-                          ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            session.title.length > 15
-                                ? '${session.title.substring(0, 15)}...'
-                                : session.title, // Limit to first 20 characters,
-                            maxLines: 1, // Limit the text to 1 line
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w400,
-                              color: const Color(0xFF202325),
+              child: Obx(
+                () => ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: controller.chatSessions.length,
+                  itemBuilder: (context, index) {
+                    final session = controller.chatSessions[index];
+                    return InkWell(
+                      onTap: () {
+                        controller.onSelectSession(session.id);
+                        Get.back();
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 20.sp,
+                              height: 20.sp,
+                              child: Image.asset(ImagePath.msgIcon),
                             ),
-                          ),
-                          Spacer(),
-                          SizedBox(
-                            width: 20.sp,
-                            height: 20.sp,
-                            child: Icon(Icons.navigate_next),
-                          ),
-                        ],
+                            SizedBox(width: 5.w),
+                            Text(
+                              session.title.length > 15
+                                  ? '${session.title.substring(0, 15)}...'
+                                  : session
+                                        .title, // Limit to first 20 characters,
+                              maxLines: 1, // Limit the text to 1 line
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.poppins(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w400,
+                                color: const Color(0xFF202325),
+                              ),
+                            ),
+                            Spacer(),
+                            SizedBox(
+                              width: 20.sp,
+                              height: 20.sp,
+                              child: Icon(Icons.navigate_next),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
-              )),
+                    );
+                  },
+                ),
+              ),
             ),
             // Display the user profile or login button dynamically
             Obx(() {
@@ -154,14 +156,25 @@ class CustomDrawer extends GetView<HomeController> {
                             radius: 42.r,
                             backgroundColor: Colors.grey[300],
                             backgroundImage:
-                            (controller.userProfileResponse.value?.profilePicture != null
-                                ? NetworkImage(controller.userProfileResponse.value!.profilePicture!)
-                                : AssetImage(ImagePath.placeHolder)) as ImageProvider,
+                                (controller
+                                                .userProfileResponse
+                                                .value
+                                                ?.profilePicture !=
+                                            null
+                                        ? NetworkImage(
+                                            controller
+                                                .userProfileResponse
+                                                .value!
+                                                .profilePicture!,
+                                          )
+                                        : AssetImage(ImagePath.placeHolder))
+                                    as ImageProvider,
                           ),
                         ),
                         SizedBox(width: 10.w),
                         Text(
-                          controller.userProfileResponse.value?.fullName ?? 'Guest',
+                          controller.userProfileResponse.value?.fullName ??
+                              'Guest',
                           style: GoogleFonts.inter(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,

@@ -1,131 +1,92 @@
 import 'package:get/get.dart';
-
+import 'package:hope_connect_ai_app/app/core/http_client/client.dart';
 import '../../../core/constants/api_class.dart';
-import '../../../core/http_client/client.dart';
+import 'package:intl/intl.dart';
 
 class NotificationController extends GetxController {
-  final isLoading = false.obs; // Loading state
-  final BaseApiClient client = BaseApiClient();
-  final ApiService baseUrl = ApiService();
-  var notifications = <Event>[].obs; // A list to hold the notifications
+  final isLoading = false.obs;
+  final client = BaseApiClient();
+  var notifications = <Event>[].obs;
+  var groupedNotifications = <String, List<Event>>{}.obs; // To hold grouped notifications
 
   @override
   void onInit() {
     super.onInit();
-    fetchNotifications(); // Fetch notifications when the controller is initialized
+    fetchNotifications();
   }
 
-  // Fetch notifications
   Future<void> fetchNotifications() async {
     isLoading.value = true;
     try {
       final response = await client.get(endPoint: ApiService.requestAlerts);
-      print('result: ${response['results']}');
-      print(response['results'][0]['id']);
-
-      // Check if the response is successful and contains the results
-      if (/*response['success'] == true && */response['results'] != null) {
-        print('inside if condition');
-
+      if (response['results'] != null) {
         final eventResponse = EventResponse.fromJson(response);
-        print('event response: ${eventResponse.results}');
-        notifications.value = eventResponse.results; // Update the notifications list
+        notifications.value = eventResponse.results;
+        groupNotificationsByDate(); // Group notifications by date
       } else {
         Get.snackbar("Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
       }
     } catch (e) {
-      // Handle errors and display a message
-      print("Error fetching notifications: $e");
       Get.snackbar("Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
     } finally {
-      isLoading.value = false; // End the loading state
+      isLoading.value = false;
+    }
+  }
+
+  // Group notifications by date
+  void groupNotificationsByDate() {
+    Map<String, List<Event>> grouped = {};
+
+    for (var notification in notifications) {
+      String dateCategory = getDateCategory(notification.createdAt);
+      if (grouped.containsKey(dateCategory)) {
+        grouped[dateCategory]?.add(notification);
+      } else {
+        grouped[dateCategory] = [notification];
+      }
+    }
+
+    groupedNotifications.value = grouped; // Update grouped notifications
+  }
+
+  // Function to categorize dates
+  String getDateCategory(DateTime createdAt) {
+    final now = DateTime.now();
+    final difference = now.difference(createdAt);
+    if (difference.inDays == 0) {
+      return 'Today';
+    } else if (difference.inDays == 1) {
+      return 'Yesterday';
+    } else {
+      return DateFormat('MMM dd, yyyy').format(createdAt); // e.g., Sep 23, 2025
     }
   }
 }
 
 class EventResponse {
-  final int count;
-  final int totalPages;
-  final int currentPage;
-  final int pageSize;
   final List<Event> results;
 
-  EventResponse({
-    required this.count,
-    required this.totalPages,
-    required this.currentPage,
-    required this.pageSize,
-    required this.results,
-  });
+  EventResponse({required this.results});
 
   factory EventResponse.fromJson(Map<String, dynamic> json) {
     return EventResponse(
-      count: json['count'],
-      totalPages: json['total_pages'],
-      currentPage: json['current_page'],
-      pageSize: json['page_size'],
       results: List<Event>.from(json['results'].map((x) => Event.fromJson(x))),
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'count': count,
-      'total_pages': totalPages,
-      'current_page': currentPage,
-      'page_size': pageSize,
-      'results': List<dynamic>.from(results.map((x) => x.toJson())),
-    };
   }
 }
 
 class Event {
-  final String id;
-  final String sourceId;
-  final String event;
   final String headline;
   final String description;
-  final String severity;
-  final String area;
   final DateTime createdAt;
 
-  Event({
-    required this.id,
-    required this.sourceId,
-    required this.event,
-    required this.headline,
-    required this.description,
-    required this.severity,
-    required this.area,
-    required this.createdAt,
-  });
+  Event({required this.headline, required this.description, required this.createdAt});
 
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(
-      id: json['id'],
-      sourceId: json['source_id'],
-      event: json['event'],
       headline: json['headline'],
       description: json['description'],
-      severity: json['severity'],
-      area: json['area'],
       createdAt: DateTime.parse(json['created_at']),
     );
   }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'source_id': sourceId,
-      'event': event,
-      'headline': headline,
-      'description': description,
-      'severity': severity,
-      'area': area,
-      'created_at': createdAt.toIso8601String(),
-    };
-  }
 }
-
-
-

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
@@ -41,33 +42,43 @@ class CustomDrawer extends GetView<HomeController> {
             ),
             SizedBox(height: 20.h),
             // New Chat Button
-            InkWell(
-              onTap: () {
-                controller.startNewSession();
-                Get.back();
-              },
-              child: Container(
-                padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF5F4FF),
-                  borderRadius: BorderRadius.circular(12.w),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.add, color: Color(0xFF2E8B57)),
-                    SizedBox(width: 12.w),
-                    Text(
-                      'New Chat',
-                      style: GoogleFonts.poppins(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF2E8B57),
-                      ),
+          InkWell(
+            onTap: () {
+              controller.startNewSession();
+              Get.back();
+            },
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 10.h),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 20.sp,
+                    height: 20.sp,
+                    child: Image.asset(ImagePath.msgIcon),
+                  ),
+                  SizedBox(width: 5.w,),
+                  Text(
+                    'New Chat',  // Limit to first 20 characters,
+                    maxLines: 1,  // Limit the text to 1 line
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.poppins(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w400,
+                      color: const Color(0xFF202325),
                     ),
-                  ],
-                ),
+                  ),
+                  Spacer(),
+                  SizedBox(
+                    width: 20.sp,
+                    height: 20.sp,
+                    child: Icon(Icons.navigate_next),
+                  ),
+
+
+                ],
               ),
             ),
+          ),
             SizedBox(height: 20.h),
             const Divider(height: 1, color: Color(0xFFE0E0E0)),
             SizedBox(height: 20.h),
@@ -80,7 +91,7 @@ class CustomDrawer extends GetView<HomeController> {
                 color: const Color(0xFF72777A),
               ),
             ),
-            SizedBox(height: 10.h),
+            //SizedBox(height: 10.h),
             Expanded(
               child: Obx(() => ListView.builder(
                 shrinkWrap: true,
@@ -94,14 +105,43 @@ class CustomDrawer extends GetView<HomeController> {
                     },
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 10.h),
-                      child: Text(
-                        session.title,
-                        style: GoogleFonts.poppins(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w400,
-                          color: const Color(0xFF202325),
-                        ),
-                        overflow: TextOverflow.ellipsis,
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 20.sp,
+                            height: 20.sp,
+                            child: Image.asset(ImagePath.msgIcon),
+                          ),
+                          SizedBox(width: 5.w,),
+                          Text(
+                            session.title.length > 15 ? '${session.title.substring(0, 15)}...' : session.title,  // Limit to first 20 characters,
+                            maxLines: 1,  // Limit the text to 1 line
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w400,
+                              color: const Color(0xFF202325),
+                            ),
+                          ),
+                          Spacer(),
+                          SizedBox(
+                            width: 20.sp,
+                            height: 20.sp,
+                            child: Icon(Icons.navigate_next),
+                          ),
+                          InkWell(
+                            onTap: (){
+
+                            },
+
+                            child: SizedBox(
+                              width: 20.sp,
+                              height: 20.sp,
+                              child: Icon(Icons.more_vert_outlined),
+                            ),
+                          ),
+
+                        ],
                       ),
                     ),
                   );
@@ -116,17 +156,26 @@ class CustomDrawer extends GetView<HomeController> {
                 height: 50.h,
                 child: Row(
                   children: [
-                    CircleAvatar(
-                      radius: 16.r,
-                      backgroundImage: 'driver?.profilePicture' != null
-                          ? NetworkImage('https://cdn-icons-png.flaticon.com/512/1077/1077114.png' ?? "")
-                          : const NetworkImage(
-                        'https://cdn-icons-png.flaticon.com/512/1077/1077114.png',
-                      )
-                      as ImageProvider,
+                    SizedBox(height: 26.sp, width: 26.sp,
+                      child: CircleAvatar(
+                        radius: 42.r,
+                        backgroundColor: Colors.grey[300],
+                        backgroundImage: (controller
+                            .userProfileResponse
+                            .value
+                            ?.profilePicture !=
+                            null
+                            ? NetworkImage(
+                          controller
+                              .userProfileResponse
+                              .value!
+                              .profilePicture!,
+                        )
+                            : AssetImage(ImagePath.placeHolder)),
+                      ),
                     ),
                     SizedBox(width: 10.w,),
-                    Text('Profile Name', style: GoogleFonts.inter(fontWeight: FontWeight.w500, fontSize: 16.sp, color: Color(0xFF0B054C), height: 1),),
+                    Text(controller.userProfileResponse.value?.fullName??'Guest', style: GoogleFonts.inter(fontWeight: FontWeight.w500, fontSize: 16.sp, color: Color(0xFF0B054C), height: 1),),
                     SizedBox(width: 12.w,),
                     Icon(Icons.keyboard_arrow_down, color: Color(0xFF0B054C) ,)
                   ],

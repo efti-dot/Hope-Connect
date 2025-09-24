@@ -2,8 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
@@ -13,7 +11,6 @@ import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/chat_input_field.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../auth/controllers/auth_controller.dart';
@@ -47,6 +44,7 @@ class HomeView extends GetView<HomeController> {
                       InkWell(
                         onTap: () {
                           Scaffold.of(context).openDrawer();
+                          controller.fetchPreviousSessions();
                         },
                         child: Image.asset(
                           ImagePath.dropdownIcon,
@@ -143,6 +141,10 @@ class HomeView extends GetView<HomeController> {
                 // Body section
                 Expanded(
                   child: Obx(() {
+                    if (controller.isLoading.value) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+
                     if (controller.chatMessages.isEmpty) {
                       return InitialChatOptionsView(
                         onSelect: controller.handleInitialPrompt,

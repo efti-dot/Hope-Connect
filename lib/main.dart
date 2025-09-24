@@ -32,10 +32,10 @@ void main() async {
   String? token_firebase = await messaging.getToken();
   final response = await http.post(
     Uri.parse(
-      "https://c19bc023edf7.ngrok-free.app/api/accounts/test-notification/",
+      "https://c19bc023edf7.ngrok-free.app/api/accounts/firebase-token/",
     ),
     headers: {"Authorization": "Bearer $token"},
-    body: {"token": token_firebase},
+    body: {"firebase_token": token_firebase},
   );
 
   // Print response

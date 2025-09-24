@@ -15,6 +15,7 @@ import '../../../core/http_client/client.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
+import '../models/specific_session_response.dart';
 import '../utils/address_utils.dart';
 
 class HomeController extends GetxController {
@@ -22,6 +23,8 @@ class HomeController extends GetxController {
   final chatMessages = <ChatMessageModel>[].obs;
   final TextEditingController textController = TextEditingController();
   final ScrollController scrollController = ScrollController();
+
+  final chatSpecificSessions = <ChatSession>[].obs;
 
   var pickedImage = Rx<XFile?>(null); // For profile image
   final isLoading = false.obs; // Loading state
@@ -40,7 +43,7 @@ class HomeController extends GetxController {
 
     if (isLoggedIn.value) {
       await _profileResponse(); // Fetch profile data if logged in
-      _fetchPreviousSessions(); // Fetch chat sessions
+      fetchPreviousSessions(); // Fetch chat sessions
       startNewSession(); // Start new session on app launch
       userAddress = await fetchUserAddress(); // Fetch user address if logged in
       print('User Address is: $userAddress');
@@ -57,7 +60,7 @@ class HomeController extends GetxController {
   }
 
   // Fetch chat sessions from the server
-  void _fetchPreviousSessions() async {
+  void fetchPreviousSessions() async {
     isLoading.value = true; // Show loading indicator
 
     try {
@@ -120,9 +123,48 @@ class HomeController extends GetxController {
   }
 
   // Select a chat session from the list
-  void onSelectSession(ChatSessionModel session) {
+  Future<void> onSelectSession(String sessionId) async {
     chatMessages.clear();
-    Get.back(); // Close the drawer
+    isLoading.value = true;
+    try {
+      // If your ApiClient already decodes JSON, just call it directly
+      final response = await client.get(
+        endPoint: "${ApiService.specificChatSessions}$sessionId",
+      );
+
+      if (response != null && response['messages'] != null) {
+        final messages = response['messages'] as List;
+
+        chatMessages.assignAll(
+          messages.map(
+            (m) => ChatMessageModel(
+              content: m['content'] ?? '',
+              isUser: m['role'] == 'user',
+              type: _detectMessageType(m['content'] ?? ''),
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      print("❌ Error loading session: $e");
+      isLoading.value = false;
+    } finally {
+      isLoading.value = false;
+      _scrollToBottom();
+    }
+  }
+
+  MessageType _detectMessageType(String content) {
+    final urlRegex = RegExp(r'https?://[^\s]+');
+    final mapRegex = RegExp(r'https:\/\/www\.google\.com\/maps');
+
+    if (mapRegex.hasMatch(content)) {
+      return MessageType.map;
+    } else if (urlRegex.hasMatch(content)) {
+      return MessageType.map; // or create another type if you want
+    } else {
+      return MessageType.text;
+    }
   }
 
   // Handle initial prompt from the user

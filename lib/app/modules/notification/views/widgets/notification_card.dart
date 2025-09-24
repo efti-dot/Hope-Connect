@@ -1,11 +1,9 @@
-// lib/app/modules/home/widgets/notification_card.dart
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class NotificationCard extends StatelessWidget {
-  final Widget image; // New parameter for the icon
+  final String image; // ImageProvider to handle the image dynamically
   final String title;
   final String body;
   final String time;
@@ -22,9 +20,10 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 1.sw,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
       decoration: BoxDecoration(
         color: Colors.white,
+        border: Border.all(color: Color(0xFF1C355E)),
         borderRadius: BorderRadius.circular(20.w),
         boxShadow: [
           BoxShadow(
@@ -38,14 +37,15 @@ class NotificationCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(height: 20.h,),
           // Icon with a light blue background
-          Container(
-            width: 44.w,
-            height: 44.h,
-            child: image,
+          SizedBox(
+            width: 40.w,
+            height: 40.h,
+            child: Image.asset(image, fit: BoxFit.fill,),
           ),
+
           SizedBox(width: 16.w),
-          // Main content column
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +60,8 @@ class NotificationCard extends StatelessWidget {
                         title,
                         style: GoogleFonts.poppins(
                           fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
+                          height: 1.8,
                           color: const Color(0xFF202325),
                         ),
                       ),
@@ -73,6 +74,7 @@ class NotificationCard extends StatelessWidget {
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w400,
                         color: const Color(0xFF72777A),
+                        height: 1.8
                       ),
                     ),
                   ],
@@ -91,6 +93,9 @@ class NotificationCard extends StatelessWidget {
               ],
             ),
           ),
+
+          SizedBox(height: 20.h,),
+
         ],
       ),
     );

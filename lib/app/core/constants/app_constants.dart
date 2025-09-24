@@ -22,6 +22,8 @@ class ImagePath {
   static const String onboardingImageTwo = 'assets/images/onbording_image_two.png';
   static const String onboardingImageThree = 'assets/images/onbording_image_three.png';
   static const String profileAvatar = 'assets/images/profile_avatar.png';
+  static const String msgIcon = 'assets/icons/msg_icon.png';
+  static const String placeHolder = 'assets/icons/person_placeholser.png';
 
 }
 enum MessageType {

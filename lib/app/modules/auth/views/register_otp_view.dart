@@ -106,7 +106,7 @@ class RegisterOtpView extends GetView<AuthController> {
                                 ),
                               ),
                               TextSpan(
-                                text: 'yourname@gmail.com',
+                                text: controller.regEmailController.text,
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,

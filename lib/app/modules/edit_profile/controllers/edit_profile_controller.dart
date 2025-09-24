@@ -161,7 +161,7 @@ class EditProfileController extends GetxController {
           box.remove('refresh');
           box.remove('access');
 
-          Get.offAndToNamed(Routes.AUTH);
+          Get.offAllNamed(Routes.AUTH);
         });
       }
     } catch (e) {

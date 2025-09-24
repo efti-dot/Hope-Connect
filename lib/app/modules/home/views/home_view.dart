@@ -2,6 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
@@ -11,8 +13,12 @@ import 'package:hope_connect_ai_app/app/modules/home/views/initial_chat_options_
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/chat_input_field.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+import 'package:hope_connect_ai_app/app/utils/utils.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../auth/controllers/auth_controller.dart';
+import '../utils/address_utils.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -103,8 +109,13 @@ class HomeView extends GetView<HomeController> {
                       const Spacer(),
                       // Notification and location permission buttons
                       InkWell(
-                        onTap: () {
-                          Get.toNamed(Routes.NOTIFICATION);
+                        onTap: () async{
+                          if(controller.isLoggedIn.value){
+                            Get.toNamed(Routes.NOTIFICATION);
+                          }else{
+                            AuthSnackbarUtils.showError('Create an account to get notifications');
+                          }
+
                         },
                         child: Image.asset(
                           ImagePath.bellIcon,
@@ -115,7 +126,9 @@ class HomeView extends GetView<HomeController> {
                       ),
                       SizedBox(width: 4.w),
                       InkWell(
-                        onTap: () {},
+                        onTap: () async{
+                          controller.userAddress = await fetchUserAddress();
+                        },
                         child: Image.asset(
                           ImagePath.locationIcon,
                           width: 30.w,
@@ -159,4 +172,6 @@ class HomeView extends GetView<HomeController> {
       ),
     );
   }
+
+
 }

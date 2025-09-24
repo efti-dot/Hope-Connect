@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "903899457208",
+    "project_id": "hope-connect-alert-app",
+    "storage_bucket": "hope-connect-alert-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:903899457208:android:e3b7e7eb26822e07e2764d",
+        "android_client_info": {
+          "package_name": "com.example.hope_connect_ai_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSQKaPdjwouufzdM7UTzLYbqYqUhrwp7Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

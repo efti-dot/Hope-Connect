@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
-import 'package:hope_connect_ai_app/app/modules/home/models/chat_message_model.dart';
+import 'package:hope_connect_ai_app/app/modules/home/models/chat_model_response.dart'
+    as chat_model;
 import 'package:hope_connect_ai_app/app/modules/home/views/map_message_view.dart';
 
 class ChatBubbleView extends StatelessWidget {
-  final ChatMessageModel message;
+  final chat_model.ChatMessageModel message;
 
   const ChatBubbleView({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment:
-      message.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+      mainAxisAlignment: message.isUser
+          ? MainAxisAlignment.end
+          : MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!message.isUser) ...[
@@ -22,7 +24,10 @@ class ChatBubbleView extends StatelessWidget {
           Container(
             width: 32.w,
             height: 32.h,
-            margin: EdgeInsets.only(right: 8.w, top: 12.h), // spacing from bubble
+            margin: EdgeInsets.only(
+              right: 8.w,
+              top: 12.h,
+            ), // spacing from bubble
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
               color: Color(0xFFF5F4FF),
@@ -65,7 +70,7 @@ class ChatBubbleView extends StatelessWidget {
 
   Widget _buildContent(bool isUser) {
     switch (message.type) {
-      case MessageType.text:
+      case chat_model.MessageType.text:
         return Text(
           message.content,
           style: GoogleFonts.poppins(
@@ -74,8 +79,10 @@ class ChatBubbleView extends StatelessWidget {
             color: isUser ? Colors.white : const Color(0xFF202325),
           ),
         );
-      case MessageType.map:
+      case chat_model.MessageType.map:
         return const MapMessageView();
+      default:
+        return const SizedBox.shrink();
     }
   }
 }

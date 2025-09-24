@@ -13,6 +13,7 @@ import 'package:hope_connect_ai_app/app/modules/home/views/widgets/custom_drawer
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 import '../../../core/constants/app_colors.dart';
+
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
@@ -42,15 +43,17 @@ class HomeView extends GetView<HomeController> {
                         onTap: () {
                           Scaffold.of(context).openDrawer();
                         },
-                        child: Image.asset(ImagePath.dropdownIcon, width: 44.w, height: 44.h,),
+                        child: Image.asset(
+                          ImagePath.dropdownIcon,
+                          width: 44.w,
+                          height: 44.h,
+                        ),
                       ),
                       SizedBox(width: 24.w),
                       Container(
                         width: 44.w,
                         height: 44.h,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                        ),
+                        decoration: const BoxDecoration(shape: BoxShape.circle),
                         child: Image.asset(
                           ImagePath.chatBotIcon,
                           width: 24.w,
@@ -132,6 +135,7 @@ class HomeView extends GetView<HomeController> {
                         onSelect: controller.handleInitialPrompt,
                       );
                     }
+                    print(controller.chatMessages);
                     return ListView.builder(
                       controller: controller.scrollController,
                       itemCount: controller.chatMessages.length,
@@ -151,7 +155,7 @@ class HomeView extends GetView<HomeController> {
               ],
             ),
           );
-        }
+        },
       ),
     );
   }

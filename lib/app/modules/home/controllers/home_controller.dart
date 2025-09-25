@@ -42,7 +42,7 @@ class HomeController extends GetxController {
     isLoggedIn.value = await Utils.isLogin();
 
     if (isLoggedIn.value) {
-      await _profileResponse(); // Fetch profile data if logged in
+      await profileResponse(); // Fetch profile data if logged in
       fetchPreviousSessions(); // Fetch chat sessions
       startNewSession(); // Start new session on app launch
       userAddress = await fetchUserAddress(); // Fetch user address if logged in
@@ -72,19 +72,19 @@ class HomeController extends GetxController {
         }).toList();
         chatSessions.assignAll(fetchedSessions);
       } else {
-        Get.snackbar(
+        /*Get.snackbar(
           "Error",
           "No chat sessions found.",
           snackPosition: SnackPosition.TOP,
-        );
+        );*/
       }
     } catch (e) {
       print("Error fetching chat sessions: $e");
-      Get.snackbar(
+      /*Get.snackbar(
         "Error",
         "Failed to fetch chat sessions: $e",
         snackPosition: SnackPosition.TOP,
-      );
+      );*/
     } finally {
       isLoading.value = false;
     }
@@ -92,7 +92,7 @@ class HomeController extends GetxController {
 
   // Fetch user profile details from the server
   // Fetch profile details from the server
-  Future<void> _profileResponse() async {
+  Future<void> profileResponse() async {
     isLoading.value = true;
     try {
       final response = await client.get(

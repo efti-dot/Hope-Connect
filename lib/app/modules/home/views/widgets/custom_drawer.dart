@@ -143,6 +143,7 @@ class CustomDrawer extends GetView<HomeController> {
               if (controller.isLoggedIn.value) {
                 return InkWell(
                   onTap: () {
+                    Scaffold.of(context).closeDrawer();
                     Get.toNamed(Routes.EDIT_PROFILE);
                   },
                   child: SizedBox(
@@ -150,8 +151,8 @@ class CustomDrawer extends GetView<HomeController> {
                     child: Row(
                       children: [
                         SizedBox(
-                          height: 26.sp,
-                          width: 26.sp,
+                          height: 35.sp,
+                          width: 35.sp,
                           child: CircleAvatar(
                             radius: 42.r,
                             backgroundColor: Colors.grey[300],
@@ -162,10 +163,10 @@ class CustomDrawer extends GetView<HomeController> {
                                                 ?.profilePicture !=
                                             null
                                         ? NetworkImage(
-                                            controller
-                                                .userProfileResponse
-                                                .value!
-                                                .profilePicture!,
+                                  'http://86.38.204.185${controller
+                                      .userProfileResponse
+                                      .value!
+                                      .profilePicture!}',
                                           )
                                         : AssetImage(ImagePath.placeHolder))
                                     as ImageProvider,
@@ -173,8 +174,9 @@ class CustomDrawer extends GetView<HomeController> {
                         ),
                         SizedBox(width: 10.w),
                         Text(
+                          controller.isLoggedIn.value?
                           controller.userProfileResponse.value?.fullName ??
-                              'Guest',
+                              controller.userProfileResponse.value?.email??'':"Guest",
                           style: GoogleFonts.inter(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,

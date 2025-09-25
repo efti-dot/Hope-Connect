@@ -22,8 +22,8 @@ class NotificationCard extends StatelessWidget {
       width: 1.sw,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Color(0xFF1C355E)),
+        color: Color(0xFFECECEC).withOpacity(.5),
+        border: Border.all(color: Color(0xFF436191)),
         borderRadius: BorderRadius.circular(20.w),
         boxShadow: [
           BoxShadow(

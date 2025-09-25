@@ -62,38 +62,40 @@ class RegisterEmailView extends GetView<AuthController> {
               ),
 
               // Form & buttons (takes remaining space)
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                  child: Column(
-                    children: [
-                      SizedBox(height: 72.h),
-                      // login title text
-                      Text(
-                        'Sign Up',
-                        style: TextStyle(
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.bold,
+              Obx(() {
+                return controller.isLoading.value?Center(child: CircularProgressIndicator()):
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 24.w, right: 12.w),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 72.h),
+                        // login title text
+                        Text(
+                          'Sign Up',
+                          style: TextStyle(
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 20.h),
+                        SizedBox(height: 20.h),
 
-                      // TextFields
-                      Form(
-                        key: controller.regEmailKey,
-                        child: CustomTextField(
-                          controller: controller.regEmailController,
-                          label: 'Email',
-                          validator: Validator.email(),
-                          hintText: 'Enter your email',
+                        // TextFields
+                        Form(
+                          key: controller.regEmailKey,
+                          child: CustomTextField(
+                            controller: controller.regEmailController,
+                            label: 'Email',
+                            validator: Validator.email(),
+                            hintText: 'Enter your email',
+                          ),
                         ),
-                      ),
 
 
-                      Spacer(flex: 1),
-                      CustomButton(text: 'NEXT', onPressed: () {
+                        Spacer(flex: 1),
+                        CustomButton(text: 'NEXT', onPressed: () {
 
-                        /*// Trigger form validation
+                          /*// Trigger form validation
                         if (controller.regEmailKey.currentState?.validate() ?? false) {
 
                         } else {
@@ -102,33 +104,34 @@ class RegisterEmailView extends GetView<AuthController> {
                             SnackBar(content: Text('Invalid input')),
                           );
                         }*/
-                        controller.signupEmail();
+                          controller.signupEmail();
 
-                      }),
-                      Spacer(flex: 2),
-                      Text('Or', style: TextStyle(fontSize: 14.sp)),
-                      Spacer(flex: 2),
+                        }),
+                        Spacer(flex: 2),
+                        Text('Or', style: TextStyle(fontSize: 14.sp)),
+                        Spacer(flex: 2),
 
-                      SocialLoginButton(
-                        text: 'Continue with Apple',
-                        assetPath: 'assets/icons/google_icon_black.png',
-                        onPressed: () {
+                        SocialLoginButton(
+                          text: 'Continue with Apple',
+                          assetPath: 'assets/icons/google_icon_black.png',
+                          onPressed: () {
 
-                        },
-                      ),
-                      SizedBox(height: 20.h),
-                      SocialLoginButton(
-                        text: 'Continue with Google',
-                        assetPath: 'assets/icons/apple_icon.png',
-                        onPressed: () {
+                          },
+                        ),
+                        SizedBox(height: 20.h),
+                        SocialLoginButton(
+                          text: 'Continue with Google',
+                          assetPath: 'assets/icons/apple_icon.png',
+                          onPressed: () {
 
-                        },
-                      ),
-                      SizedBox(height: 28.h),
-                    ],
+                          },
+                        ),
+                        SizedBox(height: 28.h),
+                      ],
+                    ),
                   ),
-                ),
-              ),
+                );
+              },)
             ],
           );
         },

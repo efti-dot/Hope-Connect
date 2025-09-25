@@ -1,14 +1,18 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
 
 import '../../../routes/app_pages.dart';
+import '../../notification/controllers/notification_controller.dart';
 
 class SplashController extends GetxController {
-
+  FirebaseMessaging messaging = FirebaseMessaging.instance;
   @override
-  void onInit(){
+  void onInit() {
     super.onInit();
   }
+
   @override
   void onReady() async {
     super.onReady();
@@ -20,9 +24,29 @@ class SplashController extends GetxController {
     final loggedIn = token != null;
     print("token is: $token");
 
-
     // Now, perform the navigation
     await Future.delayed(Duration(seconds: 2));
+    await messaging.requestPermission();
+
+    String? token_firebase = await messaging.getToken();
+    final response = await http.post(
+      Uri.parse(
+        "https://c19bc023edf7.ngrok-free.app/api/accounts/firebase-token/",
+      ),
+      headers: {"Authorization": "Bearer $token"},
+      body: {"firebase_token": token_firebase},
+    );
+
+    // Print response
+    print("Status code: ${response.statusCode}");
+    print("Body: ${response.body}");
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print("Notification received: ${message.notification?.title}");
+      // Optionally, refresh your notification list
+      final controller = Get.find<NotificationController>();
+      controller.fetchNotifications();
+    });
 
     if (loggedIn) {
       Get.offAllNamed(Routes.HOME);

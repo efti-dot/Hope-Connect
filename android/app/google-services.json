@@ -12,7 +12,20 @@
           "package_name": "com.example.hope_connect_ai_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "903899457208-72i66b91llm0qjmq4takhcn4lo05dier.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hope_connect_ai_app",
+            "certificate_hash": "e6de2b7962dd908bb071fd421ae2e02a52573db6"
+          }
+        },
+        {
+          "client_id": "903899457208-u1d3iiah4q2nd04jeodo66pi950vv7f8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCSQKaPdjwouufzdM7UTzLYbqYqUhrwp7Y"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "903899457208-u1d3iiah4q2nd04jeodo66pi950vv7f8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "903899457208-er23rm42dve7kiik2s6ose0o2nr2gau0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.hopeConnectAiApp"
+              }
+            }
+          ]
         }
       }
     }

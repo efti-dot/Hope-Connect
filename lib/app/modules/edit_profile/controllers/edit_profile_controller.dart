@@ -50,6 +50,9 @@ class EditProfileController extends GetxController {
       final profileResponse = ProfileResponse.fromJson(response);
       if (profileResponse.data != null) {
         userProfileResponse.value = profileResponse.data;
+        print('profile pic: ${userProfileResponse.value?.profilePicture}');
+
+
       } else {
         print("No profile data found");
       }

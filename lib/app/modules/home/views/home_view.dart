@@ -22,7 +22,7 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () async{
+      onWillPop: () async {
         return _showExitDialog(context);
       },
       child: Scaffold(
@@ -46,8 +46,11 @@ class HomeView extends GetView<HomeController> {
                       children: [
                         // This button will open the drawer
                         InkWell(
-                          onTap: () {
+                          onTap: () async {
                             Scaffold.of(context).openDrawer();
+                            if (controller.isLoggedIn.value) {
+                              await controller.profileResponse();
+                            }
                             controller.fetchPreviousSessions();
                           },
                           child: Image.asset(
@@ -60,7 +63,9 @@ class HomeView extends GetView<HomeController> {
                         Container(
                           width: 44.w,
                           height: 44.h,
-                          decoration: const BoxDecoration(shape: BoxShape.circle),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                          ),
                           child: Image.asset(
                             ImagePath.chatBotIcon,
                             width: 24.w,
@@ -141,14 +146,14 @@ class HomeView extends GetView<HomeController> {
                       ],
                     ),
                   ),
-      
+
                   // Body section
                   Expanded(
                     child: Obx(() {
                       if (controller.isLoading.value) {
                         return const Center(child: CircularProgressIndicator());
                       }
-      
+
                       if (controller.chatMessages.isEmpty) {
                         return InitialChatOptionsView(
                           onSelect: controller.handleInitialPrompt,
@@ -165,7 +170,7 @@ class HomeView extends GetView<HomeController> {
                       );
                     }),
                   ),
-      
+
                   // Input section
                   ChatInputField(
                     controller: controller.textController,
@@ -183,29 +188,30 @@ class HomeView extends GetView<HomeController> {
   Future<bool> _showExitDialog(BuildContext context) async {
     // Show confirmation dialog to exit the app
     return await showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text('Exit App'),
-          content: Text('Do you want to exit the app?'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                // If the user clicks 'Cancel', don't exit the app
-                Navigator.of(context).pop(false);
-              },
-              child: Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                // If the user clicks 'Yes', exit the app
-                Navigator.of(context).pop(true);
-              },
-              child: Text('Yes'),
-            ),
-          ],
-        );
-      },
-    ) ?? false; // Default to false if dialog is dismissed
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Text('Exit App'),
+              content: Text('Do you want to exit the app?'),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    // If the user clicks 'Cancel', don't exit the app
+                    Navigator.of(context).pop(false);
+                  },
+                  child: Text('Cancel'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    // If the user clicks 'Yes', exit the app
+                    Navigator.of(context).pop(true);
+                  },
+                  child: Text('Yes'),
+                ),
+              ],
+            );
+          },
+        ) ??
+        false; // Default to false if dialog is dismissed
   }
 }

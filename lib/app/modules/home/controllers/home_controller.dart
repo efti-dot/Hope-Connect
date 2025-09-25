@@ -34,19 +34,20 @@ class HomeController extends GetxController {
   http.Client? _httpClient;
   String userAddress = 'no address found';
   var isLoggedIn = false.obs; // Reactive login state
+  String? currentSessionId = null;
 
   @override
   void onInit() async {
     super.onInit();
     // Initialize login status on app startup
     isLoggedIn.value = await Utils.isLogin();
-
+    userAddress = await fetchUserAddress();
+    startNewSession(); // Start new session on app launch
+    print('User Address is: $userAddress');
     if (isLoggedIn.value) {
       await profileResponse(); // Fetch profile data if logged in
       fetchPreviousSessions(); // Fetch chat sessions
-      startNewSession(); // Start new session on app launch
-      userAddress = await fetchUserAddress(); // Fetch user address if logged in
-      print('User Address is: $userAddress');
+
     }
   }
 
@@ -127,6 +128,7 @@ class HomeController extends GetxController {
     chatMessages.clear();
     isLoading.value = true;
     try {
+      currentSessionId = sessionId;
       // If your ApiClient already decodes JSON, just call it directly
       final response = await client.get(
         endPoint: "${ApiService.specificChatSessions}$sessionId",
@@ -190,14 +192,22 @@ class HomeController extends GetxController {
 
     // 3️⃣ Send to backend
     try {
+      final body = {
+        "message": messageContent,
+        "location": userAddress,
+      };
+
+// Conditionally add the session_id if currentSessionId is not null
+      if (currentSessionId != null) {
+        body["session_id"] = currentSessionId!;
+      }
+
       final response = await http.post(
         Uri.parse(ApiService.baseUrl + ApiService.chat),
         headers: await setHeader(),
-        body: jsonEncode({
-          "message": messageContent,
-          "location": "6050 W Craig Rd, Las Vegas, NV 89130, United States",
-        }),
+        body: jsonEncode(body), // Pass the modified body here
       );
+
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
@@ -205,6 +215,7 @@ class HomeController extends GetxController {
 
         // 4️⃣ Simulate typing effect
         final aiText = chatResponse.response;
+        currentSessionId = chatResponse.sessionId;
         String currentText = '';
         for (int i = 0; i < aiText.length; i++) {
           currentText += aiText[i];
@@ -233,6 +244,35 @@ class HomeController extends GetxController {
       print(e);
     }
   }
+
+  void deleteSession(String id) async {
+    isLoading.value = true; // Show loading indicator
+
+    try {
+      final response = await client.delete(
+        endPoint: ApiService.deleteChatSession + id + '/delete/',
+      );
+
+      // Assuming `response` is a Map<String, dynamic>
+      if (response['success'] == true) {
+        // Success response: Chat session deleted successfully
+        print('Chat session deleted successfully');
+        chatSessions.removeWhere((element) => element.id == id,);
+        // You can also show a success message here
+      } else {
+        // Error response: Handle failure (no chat session found)
+        print('Error: ${response['message']}');
+        // You can show an error message here if needed
+      }
+    } catch (e) {
+      // Handle any network or other errors
+      print('Error: $e');
+      // You can show an error message here for unexpected errors
+    } finally {
+      isLoading.value = false; // Hide loading indicator
+    }
+  }
+
 
   Future<Map<String, String>> setHeader() async {
     //var token = GetStorage().read(ApiService.token);

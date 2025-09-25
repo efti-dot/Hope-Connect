@@ -71,7 +71,7 @@ class LoginView extends GetView<AuthController> {
                           key: controller.signInKey,
                           child: Column(
                             children: [
-                              Spacer(flex: 4,),
+                              Spacer(flex: 4),
                               // login title text
                               Text(
                                 'Login Your Account',
@@ -80,7 +80,7 @@ class LoginView extends GetView<AuthController> {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              Spacer(flex: 1,),
+                              Spacer(flex: 1),
                               // TextFields
                               CustomTextField(
                                 label: 'Email',
@@ -96,7 +96,10 @@ class LoginView extends GetView<AuthController> {
                                 hintText: '********',
                                 obscureText: true,
                                 //validator: Validator.password(),
-                                suffixIcon: Icon(Icons.visibility_outlined, color: Color(0xFF0B054C),),
+                                suffixIcon: Icon(
+                                  Icons.visibility_outlined,
+                                  color: Color(0xFF0B054C),
+                                ),
                               ),
 
                               Spacer(flex: 1),
@@ -109,40 +112,42 @@ class LoginView extends GetView<AuthController> {
                                   child: Text(
                                     'Forgot Password ?',
                                     style: GoogleFonts.poppins(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 16.sp,
-                                        height: 1.6,
-                                        letterSpacing: 0,
-                                        color: Color(0xFF3B2E2A)
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 16.sp,
+                                      height: 1.6,
+                                      letterSpacing: 0,
+                                      color: Color(0xFF3B2E2A),
                                     ),
                                   ),
                                 ),
                               ),
                               Spacer(flex: 1),
 
-                              CustomButton(text: 'NEXT', onPressed: () {
-                                controller.signInWithEmail();
-                                //Get.offAllNamed(Routes.HOME);
-                              }),
+                              CustomButton(
+                                text: 'NEXT',
+                                onPressed: () {
+                                  controller.signInWithEmail();
+                                  //Get.offAllNamed(Routes.HOME);
+                                },
+                              ),
 
-                              Spacer(flex: 2,),
+                              Spacer(flex: 2),
                               Text('Or', style: TextStyle(fontSize: 14.sp)),
-                              Spacer(flex: 2,),
+                              Spacer(flex: 2),
 
-                              SocialLoginButton(
+                              /*      SocialLoginButton(
                                 text: 'Continue with Apple',
                                 assetPath: 'assets/icons/apple_icon.png',
                                 onPressed: () {},
                               ),
-                              Spacer(flex: 1,),
-
+                              Spacer(flex: 1),*/
                               SocialLoginButton(
                                 text: 'Continue with Google',
-                                assetPath: 'assets/icons/google_icon_colored.png',
-                                onPressed: () {},
+                                assetPath:
+                                    'assets/icons/google_icon_colored.png',
+                                onPressed: controller.googleLogin,
                               ),
-                              Spacer(flex: 3,),
-
+                              Spacer(flex: 3),
                             ],
                           ),
                         ),
@@ -160,11 +165,11 @@ class LoginView extends GetView<AuthController> {
                     ],
                   );
                 }),
-              )
+              ),
             ],
           );
         },
-      )
+      ),
     );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
@@ -32,7 +31,7 @@ class AuthView extends GetView<AuthController> {
 
                 child: FractionallySizedBox(
                   heightFactor: 0.45, // 50% of parent height
-                  widthFactor: 0.45,  // optional
+                  widthFactor: 0.45, // optional
                   child: Image.asset("assets/images/home_image.png"),
                 ),
               ),
@@ -45,22 +44,20 @@ class AuthView extends GetView<AuthController> {
               "Welcome to",
               textAlign: TextAlign.center,
               style: GoogleFonts.merriweather(
-                fontSize: 40,                   // font-size: 40px
-                fontWeight: FontWeight.w700,    // font-weight: 700 (bold)
-                fontStyle: FontStyle.normal,    // Bold is handled by weight, not style
+                fontSize: 40, // font-size: 40px
+                fontWeight: FontWeight.w700, // font-weight: 700 (bold)
+                fontStyle:
+                    FontStyle.normal, // Bold is handled by weight, not style
                 color: const Color(0xFF212121), // #212121
-                height: 1.6,                    // line-height: 160% → 160% of fontSize
-                letterSpacing: 0,               // letter-spacing: 0%
+                height: 1.6, // line-height: 160% → 160% of fontSize
+                letterSpacing: 0, // letter-spacing: 0%
               ),
             ),
 
             const SizedBox(height: 8),
             const Text(
               "NHA Mobile Connect",
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black54,
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.black54),
             ),
 
             const SizedBox(height: 30),
@@ -74,7 +71,6 @@ class AuthView extends GetView<AuthController> {
                     text: "Try Now",
                     onPressed: () {
                       Get.offAndToNamed(Routes.HOME);
-
                     },
                   ),
                   const SizedBox(height: 15),
@@ -93,7 +89,6 @@ class AuthView extends GetView<AuthController> {
             // Sign up text
             TextButton(
               onPressed: () {
-
                 Get.toNamed(Routes.REGEMAIL);
               },
               child: const Text(
@@ -119,9 +114,14 @@ class AuthView extends GetView<AuthController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                buildSocialButton("assets/icons/apple_icon.png"),
+                //buildSocialButton("assets/icons/apple_icon.png"),
                 const SizedBox(width: 20),
-                buildSocialButton("assets/icons/google_icon_black.png"),
+                GestureDetector(
+                  onTap: controller.googleLogin,
+                  child: buildSocialButton(
+                    "assets/icons/google_icon_black.png",
+                  ),
+                ),
               ],
             ),
           ],
@@ -130,33 +130,33 @@ class AuthView extends GetView<AuthController> {
     );
   }
 
-
   Future<bool> _showExitDialog(BuildContext context) async {
     // Show confirmation dialog to exit the app
     return await showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text('Exit App'),
-          content: Text('Do you want to exit the app?'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                // If the user clicks 'Cancel', don't exit the app
-                Navigator.of(context).pop(false);
-              },
-              child: Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                // If the user clicks 'Yes', exit the app
-                Navigator.of(context).pop(true);
-              },
-              child: Text('Yes'),
-            ),
-          ],
-        );
-      },
-    ) ?? false; // Default to false if dialog is dismissed
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Text('Exit App'),
+              content: Text('Do you want to exit the app?'),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    // If the user clicks 'Cancel', don't exit the app
+                    Navigator.of(context).pop(false);
+                  },
+                  child: Text('Cancel'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    // If the user clicks 'Yes', exit the app
+                    Navigator.of(context).pop(true);
+                  },
+                  child: Text('Yes'),
+                ),
+              ],
+            );
+          },
+        ) ??
+        false; // Default to false if dialog is dismissed
   }
 }

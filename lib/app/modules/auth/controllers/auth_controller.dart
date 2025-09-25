@@ -1,8 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+
 import '../../../core/constants/api_class.dart';
 import '../../../core/http_client/client.dart';
 
@@ -23,6 +24,7 @@ class AuthController extends GetxController {
   var isLoading = false.obs;
 
   var otpValue = '';
+  final Rx<GoogleSignInAccount?> currentUser = Rx<GoogleSignInAccount?>(null);
 
   @override
   void onClose() {
@@ -33,18 +35,43 @@ class AuthController extends GetxController {
     super.onClose();
   }
 
+  @override
+  void onInit() {
+    super.onInit();
+
+    final GoogleSignIn signIn = GoogleSignIn.instance;
+
+    // Initialize Google Sign-In
+    signIn.initialize().then((_) {
+      signIn.authenticationEvents.listen((event) async {
+        switch (event) {
+          case GoogleSignInAuthenticationEventSignIn():
+            currentUser.value = event.user;
+            final auth = await event.user.authentication;
+
+            // Send login body to backend
+            await googleSignUp(body: {"id_token": auth.idToken ?? ""});
+
+          case GoogleSignInAuthenticationEventSignOut():
+            currentUser.value = null;
+        }
+      });
+
+      // Attempt auto-login
+      signIn.attemptLightweightAuthentication();
+    });
+  }
+
   // Method for email signup request
   Future<void> signupEmail() async {
-    if (!regEmailKey.currentState!.validate()) return;  // Form validation
-    isLoading.value = true;  // Start loading state
+    if (!regEmailKey.currentState!.validate()) return; // Form validation
+    isLoading.value = true; // Start loading state
 
     try {
       // Send request to API for OTP generation
       final response = await client.post(
         endPoint: ApiService.registerOtpRequest,
-        data: {
-          "email": regEmailController.text.trim(),
-        },
+        data: {"email": regEmailController.text.trim()},
       );
 
       print("Signup Success: $response");
@@ -54,30 +81,31 @@ class AuthController extends GetxController {
           response['message'] ?? "Verify the OTP sent to your email",
         );
         Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGOTP);  // Navigate to OTP page
+          Get.toNamed(Routes.REGOTP); // Navigate to OTP page
         });
       }
     } catch (e) {
       print("Signup Failed: $e");
-      Get.snackbar("Error", 'Check your email', snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+        "Error",
+        'Check your email',
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
-      isLoading.value = false;  // End loading state
+      isLoading.value = false; // End loading state
     }
   }
 
   // Method for submit otp request
   Future<void> submitOtp() async {
-    if (otpValue.length!=4) return;  // Form validation
-    isLoading.value = true;  // Start loading state
+    if (otpValue.length != 4) return; // Form validation
+    isLoading.value = true; // Start loading state
 
     try {
       // Send request to API for OTP generation
       final response = await client.post(
         endPoint: ApiService.registerOtpVerify,
-        data: {
-          "email": regEmailController.text,
-          "otp": otpValue,
-        },
+        data: {"email": regEmailController.text, "otp": otpValue},
       );
       print('response: ${response}');
 
@@ -87,22 +115,26 @@ class AuthController extends GetxController {
         );
         print('if is calling');
         Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGPASS);  // Navigate to OTP page
+          Get.toNamed(Routes.REGPASS); // Navigate to OTP page
         });
       }
     } catch (e) {
       //print("Signup Failed: $e");
       print('calling exception');
-      Get.snackbar("Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+        "Error",
+        'Invalid or expired OTP',
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
-      isLoading.value = false;  // End loading state
+      isLoading.value = false; // End loading state
     }
   }
 
   // Method for password signup request
   Future<void> setupPassword() async {
-    if (!regPasswordKey.currentState!.validate()) return;  // Form validation
-    isLoading.value = true;  // Start loading state
+    if (!regPasswordKey.currentState!.validate()) return; // Form validation
+    isLoading.value = true; // Start loading state
 
     try {
       // Send request to API for OTP generation
@@ -127,9 +159,13 @@ class AuthController extends GetxController {
       }
     } catch (e) {
       print("Password Setup Failed: $e");
-      Get.snackbar("Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+        "Error",
+        "Password Couldn't setup",
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
-      isLoading.value = false;  // End loading state
+      isLoading.value = false; // End loading state
     }
   }
 
@@ -188,16 +224,66 @@ class AuthController extends GetxController {
         // Handle cases where login status is not 'success'
         final String message = response["message"] ?? "Unknown login error.";
         print("Login Failed: $message");
-        Get.snackbar("Error", "Login not successful", snackPosition: SnackPosition.TOP);
+        Get.snackbar(
+          "Error",
+          "Login not successful",
+          snackPosition: SnackPosition.TOP,
+        );
       }
     } catch (e) {
       print("Sign In Failed: $e");
-      Get.snackbar("Error", 'Login not sucessfull', snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+        "Error",
+        'Login not sucessfull',
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
       isLoading.value = false; // End loading state
     }
   }
 
+  Future<void> googleLogin() async {
+    try {
+      await GoogleSignIn.instance.authenticate();
+    } catch (e) {
+      // Get.snackbar("Error", "Google Sign-In failed: $e");
+      print("Google Sign-Up Failed: $e");
+    }
+  }
+
+  /// 🔹 Call backend with Google token
+  Future<void> googleSignUp({required Map<String, dynamic> body}) async {
+    try {
+      isLoading.value = true;
+      final resp = await client.post(
+        data: body,
+        endPoint: ApiService.googleSignupEndpoint,
+      );
+
+      print("Google signup response: $resp");
+      final String? accessToken = resp["access"];
+      final String? refreshToken = resp["refresh"];
+
+      final box = GetStorage();
+      await box.write("access", accessToken);
+      await box.write("refresh", refreshToken);
+
+      print("Saved token: ${box.read('access')} && ${box.read('refresh')}");
+      Get.snackbar("Success", "Google login successful");
+      // Navigate or save tokens here
+      Get.offAndToNamed(Routes.HOME);
+    } catch (e) {
+      // Get.snackbar("Error", "Something went wrong: ");
+      print("Google Sign-Up Failed: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> googleLogout() async {
+    await GoogleSignIn.instance.disconnect();
+    currentUser.value = null;
+  }
 
   // Placeholder for guest mode functionality (if needed)
   void guestMode() {

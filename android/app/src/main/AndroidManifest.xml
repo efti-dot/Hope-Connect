@@ -6,7 +6,7 @@
 
 
     <application
-        android:label="hope_connect_ai_app"
+        android:label="Hope Connect AI"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/forgot_pass/controllers/forgot_pass_controller.dart';
@@ -62,89 +63,92 @@ class ForgotPassResetView extends GetView<ForgotPassController> {
 
               //body section
               // Form & buttons (takes remaining space)
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.only(
-                    bottom: MediaQuery.of(context).viewInsets.bottom,
-                  ),
-                  child: Padding(
+              Obx(() {
+                return controller.isLoading.value?Center(child: CircularProgressIndicator()):
+                Expanded(
+                  child: SingleChildScrollView(
                     padding: EdgeInsets.only(
-                      left: 24.w,
-                      right: 12.w,
-                      top: 10.h,
+                      bottom: MediaQuery.of(context).viewInsets.bottom,
                     ),
-                    child: Form(
-                      key: controller.passResetPasswordKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          buildTagIcon(ImagePath.msgIconPath),
-                          //otp massage section
-                          RichText(
-                            text: TextSpan(
-                              style: TextStyle(
-                                color: Color(0xFF505050),
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: 'Create New Password\n',
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.w600,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: 24.w,
+                        right: 12.w,
+                        top: 10.h,
+                      ),
+                      child: Form(
+                        key: controller.passResetPasswordKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            buildTagIcon(ImagePath.msgIconPath),
+                            //otp massage section
+                            RichText(
+                              text: TextSpan(
+                                style: TextStyle(
+                                  color: Color(0xFF505050),
+                                ),
+                                children: [
+                                  TextSpan(
+                                    text: 'Create New Password\n',
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 20.sp,
+                                        fontWeight: FontWeight.w600,
 
-                                      height: 2
+                                        height: 2
+                                    ),
                                   ),
-                                ),
-                                TextSpan(
-                                  text:
-                                  'your new password  must be different\nto previously used Passwords.',
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w400,
-                                      color: Color(0xFF505050),
-                                      height: 2
+                                  TextSpan(
+                                    text:
+                                    'your new password  must be different\nto previously used Passwords.',
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.w400,
+                                        color: Color(0xFF505050),
+                                        height: 2
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
+                              textAlign: TextAlign.center,
                             ),
-                            textAlign: TextAlign.center,
-                          ),
-                          SizedBox(height: 40.h),
-                          // TextFields
-                          CustomTextField(
-                            label: 'Create Password*',
-                            hintText: 'Enter a password',
-                            obscureText: true,
-                            isPasswordField: true,
-                            controller: controller.passResetPasswordController,
-                            validator: Validator.password(),
-                          ),
-                          SizedBox(height: 10.h),
-                          CustomTextField(
-                            label: 'Confirm Password*',
-                            hintText: 'Repeat password',
-                            obscureText: true,
-                            isPasswordField: true,
-                            controller: controller.passResetConfirmPasswordController,
-                            suffixIcon: Icon(Icons.visibility_sharp),
-                            validator: Validator.confirmPassword(controller.passResetPasswordController.text),
-                          ),
-                          SizedBox(height: 18.h,),
-                          buildRules('Must be at list 8 chractes'),
-                          SizedBox(height: 12.h,),
-                          buildRules('Must contain one special character'),
-                          SizedBox(height: 18.h,),
-                          //next button
-                          CustomButton(text: 'Submit', onPressed: () {
-                            controller.passResetPasswordSetup();
-                          }),
-                        ],
+                            SizedBox(height: 40.h),
+                            // TextFields
+                            CustomTextField(
+                              label: 'Create Password*',
+                              hintText: 'Enter a password',
+                              obscureText: true,
+                              isPasswordField: true,
+                              controller: controller.passResetPasswordController,
+                              validator: Validator.password(),
+                            ),
+                            SizedBox(height: 10.h),
+                            CustomTextField(
+                              label: 'Confirm Password*',
+                              hintText: 'Repeat password',
+                              obscureText: true,
+                              isPasswordField: true,
+                              controller: controller.passResetConfirmPasswordController,
+                              suffixIcon: Icon(Icons.visibility_sharp),
+                              validator: Validator.confirmPassword(controller.passResetPasswordController.text),
+                            ),
+                            SizedBox(height: 18.h,),
+                            buildRules('Must be at list 8 chractes'),
+                            SizedBox(height: 12.h,),
+                            buildRules('Must contain one special character'),
+                            SizedBox(height: 18.h,),
+                            //next button
+                            CustomButton(text: 'Submit', onPressed: () {
+                              controller.passResetPasswordSetup();
+                            }),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
+                );
+              },)
             ],
           );
         },

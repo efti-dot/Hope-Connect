@@ -173,8 +173,9 @@ class CustomDrawer extends GetView<HomeController> {
                         ),
                         SizedBox(width: 10.w),
                         Text(
+                          controller.isLoggedIn.value?
                           controller.userProfileResponse.value?.fullName ??
-                              'Guest',
+                              controller.userProfileResponse.value?.email??'':"Guest",
                           style: GoogleFonts.inter(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,

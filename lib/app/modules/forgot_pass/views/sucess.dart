@@ -47,7 +47,7 @@ class ForgotPassSuccess extends StatelessWidget {
               ),
               Spacer(),
               CustomButton(text: 'OK', onPressed: (){
-                Get.offAndToNamed(Routes.LOGIN);
+                Get.offAllNamed(Routes.LOGIN);
               }),
               SizedBox(height: 64.h,),
             ],

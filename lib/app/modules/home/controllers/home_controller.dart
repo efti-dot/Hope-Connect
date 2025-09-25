@@ -72,19 +72,19 @@ class HomeController extends GetxController {
         }).toList();
         chatSessions.assignAll(fetchedSessions);
       } else {
-        Get.snackbar(
+        /*Get.snackbar(
           "Error",
           "No chat sessions found.",
           snackPosition: SnackPosition.TOP,
-        );
+        );*/
       }
     } catch (e) {
       print("Error fetching chat sessions: $e");
-      Get.snackbar(
+      /*Get.snackbar(
         "Error",
         "Failed to fetch chat sessions: $e",
         snackPosition: SnackPosition.TOP,
-      );
+      );*/
     } finally {
       isLoading.value = false;
     }

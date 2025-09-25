@@ -29,7 +29,7 @@ class Validator {
       final strongRegex = RegExp(r'^(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$');
 
       if (!strongRegex.hasMatch(value)) {
-        return "Password must contain at least one uppercase letter, one lowercase letter, and one special character";
+        return "must contain uppercase letter,lowercase letter,special character";
       }
 
       return null;

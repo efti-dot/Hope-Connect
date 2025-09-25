@@ -60,104 +60,111 @@ class LoginView extends GetView<AuthController> {
               ),
 
               // Form & buttons (takes remaining space)
-              Obx(() {
-                return controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
-                    : Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                          child: Form(
-                            key: controller.signInKey,
-                            child: Column(
-                              children: [
-                                Spacer(flex: 4),
-                                // login title text
-                                Text(
-                                  'Login Your Account',
-                                  style: TextStyle(
-                                    fontSize: 24.sp,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+              Expanded(
+                child: Obx(() {
+                  return Stack(
+                    children: [
+                      // Form content (always present)
+                      Padding(
+                        padding: EdgeInsets.only(left: 24.w, right: 12.w),
+                        child: Form(
+                          key: controller.signInKey,
+                          child: Column(
+                            children: [
+                              Spacer(flex: 4,),
+                              // login title text
+                              Text(
+                                'Login Your Account',
+                                style: TextStyle(
+                                  fontSize: 24.sp,
+                                  fontWeight: FontWeight.bold,
                                 ),
-                                Spacer(flex: 1),
-                                // TextFields
-                                CustomTextField(
-                                  label: 'Email',
-                                  hintText: 'Enter your email',
-                                  controller: controller.loginEmailController,
-                                  validator: Validator.email(),
-                                ),
-                                SizedBox(height: 10.h),
-                                CustomTextField(
-                                  isPasswordField: true,
-                                  controller:
-                                      controller.loginPasswordController,
-                                  label: 'Password',
-                                  hintText: '********',
-                                  obscureText: true,
-                                  validator: Validator.password(),
-                                  suffixIcon: Icon(
-                                    Icons.visibility_outlined,
-                                    color: Color(0xFF0B054C),
-                                  ),
-                                ),
+                              ),
+                              Spacer(flex: 1,),
+                              // TextFields
+                              CustomTextField(
+                                label: 'Email',
+                                hintText: 'Enter your email',
+                                controller: controller.loginEmailController,
+                                validator: Validator.email(),
+                              ),
+                              SizedBox(height: 10.h),
+                              CustomTextField(
+                                isPasswordField: true,
+                                controller: controller.loginPasswordController,
+                                label: 'Password',
+                                hintText: '********',
+                                obscureText: true,
+                                //validator: Validator.password(),
+                                suffixIcon: Icon(Icons.visibility_outlined, color: Color(0xFF0B054C),),
+                              ),
 
-                                Spacer(flex: 1),
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: TextButton(
-                                    onPressed: () {
-                                      Get.toNamed(Routes.FORGOT_PASS);
-                                    },
-                                    child: Text(
-                                      'Forgot Password ?',
-                                      style: GoogleFonts.poppins(
+                              Spacer(flex: 1),
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: TextButton(
+                                  onPressed: () {
+                                    Get.toNamed(Routes.FORGOT_PASS);
+                                  },
+                                  child: Text(
+                                    'Forgot Password ?',
+                                    style: GoogleFonts.poppins(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 16.sp,
                                         height: 1.6,
                                         letterSpacing: 0,
-                                        color: Color(0xFF3B2E2A),
-                                      ),
+                                        color: Color(0xFF3B2E2A)
                                     ),
                                   ),
                                 ),
-                                Spacer(flex: 1),
+                              ),
+                              Spacer(flex: 1),
 
-                                CustomButton(
-                                  text: 'NEXT',
-                                  onPressed: () {
-                                    controller.signInWithEmail();
-                                    //Get.offAllNamed(Routes.HOME);
-                                  },
-                                ),
+                              CustomButton(text: 'NEXT', onPressed: () {
+                                controller.signInWithEmail();
+                                //Get.offAllNamed(Routes.HOME);
+                              }),
 
-                                Spacer(flex: 2),
-                                Text('Or', style: TextStyle(fontSize: 14.sp)),
-                                Spacer(flex: 2),
+                              Spacer(flex: 2,),
+                              Text('Or', style: TextStyle(fontSize: 14.sp)),
+                              Spacer(flex: 2,),
 
-                                /*  SocialLoginButton(
-                                  text: 'Continue with Apple',
-                                  assetPath: 'assets/icons/apple_icon.png',
-                                  onPressed: () {},
-                                ),
-                                Spacer(flex: 1),*/
-                                SocialLoginButton(
-                                  text: 'Continue with Google',
-                                  assetPath:
-                                      'assets/icons/google_icon_colored.png',
-                                  onPressed: controller.googleLogin,
-                                ),
-                                Spacer(flex: 3),
-                              ],
-                            ),
+                              SocialLoginButton(
+                                text: 'Continue with Apple',
+                                assetPath: 'assets/icons/apple_icon.png',
+                                onPressed: () {},
+                              ),
+                              Spacer(flex: 1,),
+
+                              SocialLoginButton(
+                                text: 'Continue with Google',
+                                assetPath: 'assets/icons/google_icon_colored.png',
+                                onPressed: () {},
+                              ),
+                              Spacer(flex: 3,),
+
+                            ],
                           ),
                         ),
-                      );
-              }),
+                      ),
+
+                      // Loading overlay (conditional)
+                      if (controller.isLoading.value) ...[
+                        Positioned.fill(
+                          child: Container(
+                            color: Colors.black.withOpacity(0.1),
+                          ),
+                        ),
+                        const Center(child: CircularProgressIndicator()),
+                      ],
+                    ],
+                  );
+                }),
+              )
             ],
           );
         },
-      ),
+      )
     );
   }
 }

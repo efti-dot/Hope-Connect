@@ -9,7 +9,7 @@ import '../../../utils/validators.dart';
 import '../../auth/views/widgets/clippers/bottom_curve_clipper.dart';
 import '../../auth/views/widgets/custom_button.dart';
 import '../../auth/views/widgets/custom_text_fild.dart';
-import '../../auth/views/widgets/social_login_button.dart';
+// import '../../auth/views/widgets/social_login_button.dart'; // Commented out as it's unused in this file
 import '../controllers/forgot_pass_controller.dart';
 
 class ForgotPassView extends GetView<ForgotPassController> {
@@ -21,10 +21,10 @@ class ForgotPassView extends GetView<ForgotPassController> {
       resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}');
+          // print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}'); // Can be removed if not needed
           return Column(
             children: [
-              // Top section
+              // Top section (remains the same)
               SizedBox(
                 height: 200.h, // scaled height
                 child: Stack(
@@ -43,7 +43,6 @@ class ForgotPassView extends GetView<ForgotPassController> {
                             style: GoogleFonts.poppins(
                               color: Colors.white,
                               fontSize: 22.sp,
-                              // scaled font size
                               fontWeight: FontWeight.w700,
                               letterSpacing: -0.22.w,
                               height: 32.h / 22.sp,
@@ -60,58 +59,54 @@ class ForgotPassView extends GetView<ForgotPassController> {
               ),
 
               // Form & buttons (takes remaining space)
-              Obx(() {
-                return controller.isLoading.value?Center(child: CircularProgressIndicator()):
+              Expanded(
+                child: Obx(() {
+                  return Stack(
+                    children: [
+                      // Form content (always present)
+                      Padding(
+                        padding: EdgeInsets.only(left: 24.w, right: 12.w),
+                        child: Column(
+                          children: [
+                            SizedBox(height: 72.h),
+                            Text(
+                              'Enter your email ',
+                              style: TextStyle(
+                                fontSize: 24.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(height: 20.h),
+                            Form(
+                              key: controller.passResetEmailKey,
+                              child: CustomTextField(
+                                controller: controller.passResetEmailController,
+                                label: 'Email',
+                                validator: Validator.email(),
+                                hintText: 'Enter your email',
+                              ),
+                            ),
+                            SizedBox(height: 28.h),
+                            CustomButton(text: 'NEXT', onPressed: () {
+                              controller.passResetEmailConfirm();
+                            }),
+                          ],
+                        ),
+                      ),
 
-
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                    child: Column(
-                      children: [
-                        SizedBox(height: 72.h),
-                        // login title text
-                        Text(
-                          'Enter your email ',
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
+                      // Loading overlay (conditional)
+                      if (controller.isLoading.value) ...[
+                        Positioned.fill(
+                          child: Container(
+                            color: Colors.black.withOpacity(0.1),
                           ),
                         ),
-                        SizedBox(height: 20.h),
-
-                        // TextFields
-                        Form(
-                          key: controller.passResetEmailKey,
-                          child: CustomTextField(
-                            controller: controller.passResetEmailController,
-                            label: 'Email',
-                            validator: Validator.email(),
-                            hintText: 'Enter your email',
-                          ),
-                        ),
-
-                        SizedBox(height: 28.h),
-                        CustomButton(text: 'NEXT', onPressed: () {
-                          /*// Trigger form validation
-                        if (controller.regEmailKey.currentState?.validate() ?? false) {
-
-                        } else {
-                          // If not valid, show error messages
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Invalid input')),
-                          );
-                        }*/
-                          controller.passResetEmailConfirm();
-
-                        }),
-
-
+                        const Center(child: CircularProgressIndicator()),
                       ],
-                    ),
-                  ),
-                );
-              },)
+                    ],
+                  );
+                }),
+              )
             ],
           );
         },

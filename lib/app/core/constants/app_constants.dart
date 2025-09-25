@@ -24,6 +24,7 @@ class ImagePath {
   static const String profileAvatar = 'assets/images/profile_avatar.png';
   static const String msgIcon = 'assets/icons/msg_icon.png';
   static const String placeHolder = 'assets/icons/person_placeholser.png';
+  static const String appIcon = 'assets/icons/ic_launcher.png';
 
 }
 enum MessageType {

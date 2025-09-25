@@ -59,7 +59,7 @@ class AuthController extends GetxController {
       }
     } catch (e) {
       print("Signup Failed: $e");
-      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
+      Get.snackbar("Error", 'Check your email', snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
     }
@@ -107,7 +107,7 @@ class AuthController extends GetxController {
     try {
       // Send request to API for OTP generation
       final response = await client.post(
-        endPoint: ApiService.registerOtpRequest,
+        endPoint: ApiService.registerSetPassword,
         data: {
           "email": regEmailController.text.trim(),
           "password": regPasswordController.text,
@@ -188,11 +188,11 @@ class AuthController extends GetxController {
         // Handle cases where login status is not 'success'
         final String message = response["message"] ?? "Unknown login error.";
         print("Login Failed: $message");
-        Get.snackbar("Error", message, snackPosition: SnackPosition.TOP);
+        Get.snackbar("Error", "Login not successful", snackPosition: SnackPosition.TOP);
       }
     } catch (e) {
       print("Sign In Failed: $e");
-      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
+      Get.snackbar("Error", 'Login not sucessfull', snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false; // End loading state
     }

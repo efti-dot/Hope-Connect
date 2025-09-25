@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -63,98 +64,102 @@ class ForgotPassOtpView extends GetView<ForgotPassController> {
 
               //body section
               // Form & buttons (takes remaining space)
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.only(
-                    bottom: MediaQuery.of(context).viewInsets.bottom,
-                  ),
-                  child: Padding(
+              Obx(() {
+                return controller.isLoading.value?Center(child: CircularProgressIndicator()):
+
+                Expanded(
+                  child: SingleChildScrollView(
                     padding: EdgeInsets.only(
-                      left: 24.w,
-                      right: 12.w,
-                      top: 68.h,
+                      bottom: MediaQuery.of(context).viewInsets.bottom,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        buildTagIcon(ImagePath.msgIconPath),
-                        //otp massage section
-                        RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.black87,
-                              fontFamily: 'Roboto',
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: 24.w,
+                        right: 12.w,
+                        top: 68.h,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          buildTagIcon(ImagePath.msgIconPath),
+                          //otp massage section
+                          RichText(
+                            text: TextSpan(
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.black87,
+                                fontFamily: 'Roboto',
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: 'Check your Email\n',
+                                  style: TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                    height: 2.0,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: 'We sent a code to\n',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.black54,
+                                    height: 1.8,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: controller.passResetEmailController.text,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.blue[700],
+                                    height: 1.8,
+                                  ),
+                                ),
+                              ],
                             ),
-                            children: [
-                              TextSpan(
-                                text: 'Check your Email\n',
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
-                                  height: 2.0,
-                                ),
-                              ),
-                              TextSpan(
-                                text: 'We sent a code to\n',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.black54,
-                                  height: 1.8,
-                                ),
-                              ),
-                              TextSpan(
-                                text: 'yourname@gmail.com',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.blue[700],
-                                  height: 1.8,
-                                ),
-                              ),
-                            ],
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                        SizedBox(height: 48.h),
+                          SizedBox(height: 48.h),
 
-                        //otp box fields
-                        OtpTextField(
-                          numberOfFields: 4,
-                          borderColor: Color(0xFF0B054C),
-                          contentPadding: EdgeInsets.zero,
-                          textStyle: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 28,
+                          //otp box fields
+                          OtpTextField(
+                            numberOfFields: 4,
+                            borderColor: Color(0xFF0B054C),
+                            contentPadding: EdgeInsets.zero,
+                            textStyle: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 28,
+                            ),
+                            showFieldAsBox: true,
+                            // Track the OTP as the user types
+                            onCodeChanged: (String code) {
+                              controller.otpValue = code;  // Directly set the value of the current field
+                              print('Current OTP value: ${controller.otpValue}');
+                              // Optionally, combine all values from the fields here
+                            },
+                            // Once all fields are filled, combine the final OTP
+                            onSubmit: (String otp) {
+                              // otp contains the full OTP value when all fields are filled
+                              controller.otpValue = otp;  // Combined OTP
+                              print('Final OTP: ${controller.otpValue}');
+                              controller.passResetOtpConfirm();  // Submit the OTP
+                            },
                           ),
-                          showFieldAsBox: true,
-                          // Track the OTP as the user types
-                          onCodeChanged: (String code) {
-                            controller.otpValue = code;  // Directly set the value of the current field
-                            print('Current OTP value: ${controller.otpValue}');
-                            // Optionally, combine all values from the fields here
-                          },
-                          // Once all fields are filled, combine the final OTP
-                          onSubmit: (String otp) {
-                            // otp contains the full OTP value when all fields are filled
-                            controller.otpValue = otp;  // Combined OTP
-                            print('Final OTP: ${controller.otpValue}');
-                            controller.passResetOtpConfirm();  // Submit the OTP
-                          },
-                        ),
 
 
 
-                        SizedBox(height: 48.h),
-                        //next button
-                        CustomButton(text: 'Next', onPressed:()=>controller.passResetOtpConfirm()),
-                      ],
+                          SizedBox(height: 48.h),
+                          //next button
+                          CustomButton(text: 'Next', onPressed:()=>controller.passResetOtpConfirm()),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ),
+                );
+              },)
             ],
           );
         },

@@ -1,6 +1,6 @@
 class ApiService {
 
-  static String baseUrl = 'https://c19bc023edf7.ngrok-free.app';
+  static String baseUrl = 'http://86.38.204.185';
   static String token = 'access';
   static String refreshToken = 'refresh';
 

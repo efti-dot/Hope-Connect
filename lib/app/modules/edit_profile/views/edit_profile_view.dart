@@ -50,10 +50,10 @@ class EditProfileView extends GetView<EditProfileController> {
                                           ?.profilePicture !=
                                       null
                                   ? NetworkImage(
-                                      controller
+                                      'http://86.38.204.185${controller
                                           .userProfileResponse
                                           .value!
-                                          .profilePicture!,
+                                          .profilePicture!}',
                                     )
                                   : null),
                       ),

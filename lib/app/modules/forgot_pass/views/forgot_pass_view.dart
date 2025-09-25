@@ -60,36 +60,40 @@ class ForgotPassView extends GetView<ForgotPassController> {
               ),
 
               // Form & buttons (takes remaining space)
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                  child: Column(
-                    children: [
-                      SizedBox(height: 72.h),
-                      // login title text
-                      Text(
-                        'Enter your email ',
-                        style: TextStyle(
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 20.h),
+              Obx(() {
+                return controller.isLoading.value?Center(child: CircularProgressIndicator()):
 
-                      // TextFields
-                      Form(
-                        key: controller.passResetEmailKey,
-                        child: CustomTextField(
-                          controller: controller.passResetEmailController,
-                          label: 'Email',
-                          validator: Validator.email(),
-                          hintText: 'Enter your email',
-                        ),
-                      ),
 
-                      SizedBox(height: 28.h),
-                      CustomButton(text: 'NEXT', onPressed: () {
-                        /*// Trigger form validation
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 24.w, right: 12.w),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 72.h),
+                        // login title text
+                        Text(
+                          'Enter your email ',
+                          style: TextStyle(
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 20.h),
+
+                        // TextFields
+                        Form(
+                          key: controller.passResetEmailKey,
+                          child: CustomTextField(
+                            controller: controller.passResetEmailController,
+                            label: 'Email',
+                            validator: Validator.email(),
+                            hintText: 'Enter your email',
+                          ),
+                        ),
+
+                        SizedBox(height: 28.h),
+                        CustomButton(text: 'NEXT', onPressed: () {
+                          /*// Trigger form validation
                         if (controller.regEmailKey.currentState?.validate() ?? false) {
 
                         } else {
@@ -98,15 +102,16 @@ class ForgotPassView extends GetView<ForgotPassController> {
                             SnackBar(content: Text('Invalid input')),
                           );
                         }*/
-                        controller.passResetEmailConfirm();
+                          controller.passResetEmailConfirm();
 
-                      }),
+                        }),
 
 
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ),
+                );
+              },)
             ],
           );
         },

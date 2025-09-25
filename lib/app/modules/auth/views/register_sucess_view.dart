@@ -15,10 +15,7 @@ class RegisterSucessView extends GetView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('RegisterSucessViewView'),
-        centerTitle: true,
-      ),
+
       backgroundColor: AppColors.background,
       body: Padding(
         padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
@@ -48,7 +45,7 @@ class RegisterSucessView extends GetView {
               ),
               Spacer(),
               CustomButton(text: 'OK', onPressed: (){
-                Get.offAndToNamed(Routes.LOGIN);
+                Get.offAllNamed(Routes.LOGIN);
               }),
               SizedBox(height: 64.h,),
             ],

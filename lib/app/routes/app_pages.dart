@@ -20,16 +20,16 @@ import '../modules/notification/bindings/notification_binding.dart';
 import '../modules/notification/views/notification_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
 import '../modules/onboarding/views/onboarding_view.dart';
-import '../modules/splash_screen/bindings/splash_screen_binding.dart';
-import '../modules/splash_screen/views/splash_screen_view.dart';
+import '../modules/splash/bindings/splash_binding.dart';
+import '../modules/splash/views/splash_view.dart';
 
 part 'app_routes.dart';
 
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.ONBOARDING;
-  static const HOMEPAGE = Routes.HOME;
+  static const INITIAL = Routes.SPLASH;
+
 
   static final routes = [
     //authentication section
@@ -69,11 +69,7 @@ class AppPages {
       page: () => const HomeView(),
       binding: HomeBinding(),
     ),
-    GetPage(
-      name: _Paths.SPLASH_SCREEN,
-      page: () => const SplashScreenView(),
-      binding: SplashScreenBinding(),
-    ),
+
     GetPage(
       name: _Paths.ONBOARDING,
       page: () => const OnboardingView(),
@@ -99,7 +95,8 @@ class AppPages {
       name: _Paths.PASSRESET_OTP,
       page: () => const ForgotPassOtpView(),
       binding: ForgotPassBinding(),
-    ),GetPage(
+    ),
+    GetPage(
       name: _Paths.PASSRESET_PASSWORD,
       page: () => const ForgotPassResetView(),
       binding: ForgotPassBinding(),
@@ -108,6 +105,11 @@ class AppPages {
       name: _Paths.PASS_RESET_SUCESS,
       page: () => const ForgotPassSuccess(),
       binding: ForgotPassBinding(),
+    ),
+    GetPage(
+      name: _Paths.SPLASH,
+      page: () => const SplashView(),
+      binding: SplashBinding(),
     ),
 
   ];

@@ -10,7 +10,6 @@ abstract class Routes {
   static const REGOTP = _Paths.REGOTP;
   static const REGPASS = _Paths.REGPASS;
   static const REGSUCESS = _Paths.REGSUCESS;
-  static const SPLASH_SCREEN = _Paths.SPLASH_SCREEN;
   static const ONBOARDING = _Paths.ONBOARDING;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const NOTIFICATION = _Paths.NOTIFICATION;
@@ -20,6 +19,7 @@ abstract class Routes {
   static const PASSRESET_OTP = _Paths.PASSRESET_OTP;
   static const PASSRESET_PASSWORD = _Paths.PASSRESET_PASSWORD;
   static const PASS_RESET_SUCESS = _Paths.PASS_RESET_SUCESS;
+  static const SPLASH = _Paths.SPLASH;
 }
 
 abstract class _Paths {
@@ -31,7 +31,6 @@ abstract class _Paths {
   static const REGOTP = '/register_otp';
   static const REGPASS = '/register_password';
   static const REGSUCESS = '/register_sucess';
-  static const SPLASH_SCREEN = '/splash-screen';
   static const ONBOARDING = '/onboarding';
   static const EDIT_PROFILE = '/edit-profile';
   static const NOTIFICATION = '/notification';
@@ -41,4 +40,5 @@ abstract class _Paths {
   static const PASSRESET_OTP = '/forgot-pass-otp';
   static const PASSRESET_PASSWORD = '/forgot-pass-password';
   static const PASS_RESET_SUCESS = '/forgot-pass-sucess';
+  static const SPLASH = '/splash';
 }

@@ -18,10 +18,6 @@ void main() async {
   final box = GetStorage();
   final token = box.read('access');
 
-  bool loggedIN() {
-    print("token is: $token");
-    return token != null;
-  }
 
   FirebaseMessaging messaging = FirebaseMessaging.instance;
 
@@ -57,7 +53,7 @@ void main() async {
       builder: (context, child) {
         return GetMaterialApp(
           title: "Application",
-          initialRoute: loggedIN() ? AppPages.HOMEPAGE : AppPages.INITIAL,
+          initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
           debugShowCheckedModeBanner: false,
         );
@@ -65,3 +61,4 @@ void main() async {
     ),
   );
 }
+

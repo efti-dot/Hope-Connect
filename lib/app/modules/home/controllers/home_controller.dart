@@ -195,7 +195,7 @@ class HomeController extends GetxController {
         headers: await setHeader(),
         body: jsonEncode({
           "message": messageContent,
-          "location": "6050 W Craig Rd, Las Vegas, NV 89130, United States",
+          "location": "11111 W Flamingo Rd, Las Vegas, NV 89135",
         }),
       );
 

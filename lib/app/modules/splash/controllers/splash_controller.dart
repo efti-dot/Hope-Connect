@@ -8,11 +8,9 @@ class SplashController extends GetxController {
   @override
   void onInit(){
     super.onInit();
-    print('on init;ladskfj;alskdjf;aslkjdfa;sdlf');
   }
   @override
   void onReady() async {
-    print('on readyasdlk;fja;sldkfj;asldkjfa');
     super.onReady();
 
     // Now, all the asynchronous logic lives here

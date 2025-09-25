@@ -174,7 +174,7 @@ class HomeView extends GetView<HomeController> {
                   // Input section
                   ChatInputField(
                     controller: controller.textController,
-                    onSubmitted: controller.sendMessage,
+                    onSubmitted: ()=>controller.sendMessage(),
                   ),
                 ],
               ),

@@ -38,28 +38,6 @@ class AuthController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
-    final GoogleSignIn signIn = GoogleSignIn.instance;
-
-    // Initialize Google Sign-In
-    signIn.initialize().then((_) {
-      signIn.authenticationEvents.listen((event) async {
-        switch (event) {
-          case GoogleSignInAuthenticationEventSignIn():
-            currentUser.value = event.user;
-            final auth = await event.user.authentication;
-
-            // Send login body to backend
-            await googleSignUp(body: {"id_token": auth.idToken ?? ""});
-
-          case GoogleSignInAuthenticationEventSignOut():
-            currentUser.value = null;
-        }
-      });
-
-      // Attempt auto-login
-      signIn.attemptLightweightAuthentication();
-    });
   }
 
   // Method for email signup request
@@ -247,7 +225,27 @@ class AuthController extends GetxController {
       await GoogleSignIn.instance.authenticate();
     } catch (e) {
       // Get.snackbar("Error", "Google Sign-In failed: $e");
-      print("Google Sign-Up Failed: $e");
+      final GoogleSignIn signIn = GoogleSignIn.instance;
+
+      // Initialize Google Sign-In
+      signIn.initialize().then((_) {
+        signIn.authenticationEvents.listen((event) async {
+          switch (event) {
+            case GoogleSignInAuthenticationEventSignIn():
+              currentUser.value = event.user;
+              final auth = await event.user.authentication;
+
+              // Send login body to backend
+              await googleSignUp(body: {"id_token": auth.idToken ?? ""});
+
+            case GoogleSignInAuthenticationEventSignOut():
+              currentUser.value = null;
+          }
+        });
+
+        // Attempt auto-login
+        signIn.attemptLightweightAuthentication();
+      });
     }
   }
 

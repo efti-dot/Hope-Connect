@@ -68,7 +68,7 @@ class AuthView extends GetView<AuthController> {
               child: Column(
                 children: [
                   CustomButton(
-                    text: "Try Now",
+                    text: "Skip Login",
                     onPressed: () {
                       Get.offAndToNamed(Routes.HOME);
                     },

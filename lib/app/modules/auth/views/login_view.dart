@@ -71,7 +71,7 @@ class LoginView extends GetView<AuthController> {
                           key: controller.signInKey,
                           child: Column(
                             children: [
-                              Spacer(flex: 4),
+                              Spacer(flex: 3),
                               // login title text
                               Text(
                                 'Login Your Account',
@@ -147,7 +147,7 @@ class LoginView extends GetView<AuthController> {
                                     'assets/icons/google_icon_colored.png',
                                 onPressed: controller.googleLogin,
                               ),
-                              Spacer(flex: 3),
+                              Spacer(flex: 4),
                             ],
                           ),
                         ),

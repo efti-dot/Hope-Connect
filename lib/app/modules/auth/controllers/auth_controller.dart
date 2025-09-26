@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 import '../../../core/constants/api_class.dart';
@@ -65,6 +66,7 @@ class AuthController extends GetxController {
     } catch (e) {
       print("Signup Failed: $e");
       Get.snackbar(
+          backgroundColor: AppColors.background,
         "Error",
         'Check your email',
         snackPosition: SnackPosition.TOP,
@@ -100,6 +102,7 @@ class AuthController extends GetxController {
       //print("Signup Failed: $e");
       print('calling exception');
       Get.snackbar(
+          backgroundColor: AppColors.background,
         "Error",
         'Invalid or expired OTP',
         snackPosition: SnackPosition.TOP,
@@ -138,6 +141,7 @@ class AuthController extends GetxController {
     } catch (e) {
       print("Password Setup Failed: $e");
       Get.snackbar(
+          backgroundColor: AppColors.background,
         "Error",
         "Password Couldn't setup",
         snackPosition: SnackPosition.TOP,
@@ -181,6 +185,7 @@ class AuthController extends GetxController {
 
           // Show success message
           Get.snackbar(
+          backgroundColor: AppColors.background,
             "Success",
             "✅ Login successful",
             snackPosition: SnackPosition.TOP,
@@ -193,6 +198,7 @@ class AuthController extends GetxController {
           // Handle case where tokens are missing from the 'data' map
           print("Login Failed: Tokens not found in response data.");
           Get.snackbar(
+          backgroundColor: AppColors.background,
             "Error",
             "Authentication failed. Tokens not provided.",
             snackPosition: SnackPosition.TOP,
@@ -203,6 +209,7 @@ class AuthController extends GetxController {
         final String message = response["message"] ?? "Unknown login error.";
         print("Login Failed: $message");
         Get.snackbar(
+          backgroundColor: AppColors.background,
           "Error",
           "Login not successful",
           snackPosition: SnackPosition.TOP,
@@ -211,6 +218,7 @@ class AuthController extends GetxController {
     } catch (e) {
       print("Sign In Failed: $e");
       Get.snackbar(
+        backgroundColor: AppColors.background,
         "Error",
         'Login not sucessfull',
         snackPosition: SnackPosition.TOP,
@@ -267,7 +275,8 @@ class AuthController extends GetxController {
       await box.write("refresh", refreshToken);
 
       print("Saved token: ${box.read('access')} && ${box.read('refresh')}");
-      Get.snackbar("Success", "Google login successful");
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Success", "Google login successful");
       // Navigate or save tokens here
       Get.offAndToNamed(Routes.HOME);
     } catch (e) {

@@ -11,10 +11,9 @@ class InitialChatOptionsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<String> prompts = [
-      'Find a free meal',
-      'Weather update',
-      'Local food banks',
-      'Shelter information'
+      'Find a free foods',
+      'Medical services',
+      'Shelter information',
     ];
 
     return Center(
@@ -22,11 +21,7 @@ class InitialChatOptionsView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              ImagePath.chatBotIcon,
-              width: 100.w,
-              height: 100.h,
-            ),
+            Image.asset(ImagePath.chatBotIcon, width: 100.w, height: 100.h),
             SizedBox(height: 20.h),
             Text(
               'How can I help you?',
@@ -37,24 +32,33 @@ class InitialChatOptionsView extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20.h),
-            ...prompts.map((prompt) => Padding(
-              padding: EdgeInsets.symmetric(vertical: 8.h),
-              child: OutlinedButton(
-                onPressed: () => onSelect(prompt),
-                style: OutlinedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-                  side: const BorderSide(color: Color(0xFF72777A)),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.w)),
-                ),
-                child: Text(
-                  prompt,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14.sp,
-                    color: const Color(0xFF202325),
+            ...prompts
+                .map(
+                  (prompt) => Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.h),
+                    child: OutlinedButton(
+                      onPressed: () => onSelect(prompt),
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 24.w,
+                          vertical: 12.h,
+                        ),
+                        side: const BorderSide(color: Color(0xFF72777A)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20.w),
+                        ),
+                      ),
+                      child: Text(
+                        prompt,
+                        style: GoogleFonts.poppins(
+                          fontSize: 14.sp,
+                          color: const Color(0xFF202325),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            )).toList(),
+                )
+                .toList(),
           ],
         ),
       ),

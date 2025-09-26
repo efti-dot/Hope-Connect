@@ -42,12 +42,12 @@ class HomeController extends GetxController {
     // Initialize login status on app startup
     isLoggedIn.value = await Utils.isLogin();
     userAddress = await fetchUserAddress();
+
     startNewSession(); // Start new session on app launch
     print('User Address is: $userAddress');
     if (isLoggedIn.value) {
       await profileResponse(); // Fetch profile data if logged in
       fetchPreviousSessions(); // Fetch chat sessions
-
     }
   }
 
@@ -72,6 +72,8 @@ class HomeController extends GetxController {
           return ChatSessionModel.fromJson(json);
         }).toList();
         chatSessions.assignAll(fetchedSessions);
+        print("Fetched ${fetchedSessions.length} chat sessions");
+        print('Fetched Chat session deleted successfully: $chatSessions');
       } else {
         /*Get.snackbar(
           "Error",
@@ -120,6 +122,7 @@ class HomeController extends GetxController {
 
   // Handle new session creation
   void startNewSession() {
+    currentSessionId = null;
     chatMessages.clear();
   }
 
@@ -192,12 +195,9 @@ class HomeController extends GetxController {
 
     // 3️⃣ Send to backend
     try {
-      final body = {
-        "message": messageContent,
-        "location": userAddress,
-      };
+      final body = {"message": messageContent, "location": userAddress};
 
-// Conditionally add the session_id if currentSessionId is not null
+      // Conditionally add the session_id if currentSessionId is not null
       if (currentSessionId != null) {
         body["session_id"] = currentSessionId!;
       }
@@ -208,13 +208,13 @@ class HomeController extends GetxController {
         body: jsonEncode(body), // Pass the modified body here
       );
 
-
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);
 
         // 4️⃣ Simulate typing effect
         final aiText = chatResponse.response;
+
         currentSessionId = chatResponse.sessionId;
         String currentText = '';
         for (int i = 0; i < aiText.length; i++) {
@@ -257,7 +257,7 @@ class HomeController extends GetxController {
       if (response['success'] == true) {
         // Success response: Chat session deleted successfully
         print('Chat session deleted successfully');
-        chatSessions.removeWhere((element) => element.id == id,);
+        chatSessions.removeWhere((element) => element.id == id);
         // You can also show a success message here
       } else {
         // Error response: Handle failure (no chat session found)
@@ -272,7 +272,6 @@ class HomeController extends GetxController {
       isLoading.value = false; // Hide loading indicator
     }
   }
-
 
   Future<Map<String, String>> setHeader() async {
     //var token = GetStorage().read(ApiService.token);

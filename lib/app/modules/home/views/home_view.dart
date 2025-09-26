@@ -51,7 +51,6 @@ class HomeView extends GetView<HomeController> {
                             if (controller.isLoggedIn.value) {
                               await controller.profileResponse();
                             }
-                            controller.fetchPreviousSessions();
                           },
                           child: Image.asset(
                             ImagePath.dropdownIcon,
@@ -174,7 +173,7 @@ class HomeView extends GetView<HomeController> {
                   // Input section
                   ChatInputField(
                     controller: controller.textController,
-                    onSubmitted: ()=>controller.sendMessage(),
+                    onSubmitted: () => controller.sendMessage(),
                   ),
                 ],
               ),

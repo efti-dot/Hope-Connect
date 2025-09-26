@@ -13,6 +13,7 @@ class CustomDrawer extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.fetchPreviousSessions();
     return Drawer(
       child: Container(
         padding: EdgeInsets.only(left: 25.w, top: 40.h, right: 25.w),

@@ -207,8 +207,7 @@ class HomeController extends GetxController {
         headers: await setHeader(),
         body: jsonEncode(body), // Pass the modified body here
       );
-      currentSessionId = null;
-      await Future.delayed(const Duration(milliseconds: 1500));
+
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);

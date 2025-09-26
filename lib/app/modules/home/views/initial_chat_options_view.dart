@@ -11,10 +11,11 @@ class InitialChatOptionsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<String> prompts = [
-      'Find a free foods',
-      'Medical services',
-      'Shelter information',
+      'Find food assistance near me',
+      'Get medical services information',
+      'Locate nearby shelters',
     ];
+
 
     return Center(
       child: SingleChildScrollView(

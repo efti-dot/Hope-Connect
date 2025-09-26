@@ -6,6 +6,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import '../../../core/constants/api_class.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
 import '../../../routes/app_pages.dart';
 import '../../auth/controllers/auth_controller.dart';
@@ -58,7 +59,8 @@ class EditProfileController extends GetxController {
       }
     } catch (e) {
       print("Profile Fetch Failed: $e");
-      Get.snackbar("Error", "Profile Fetch Failed: $e", snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", "Profile Fetch Failed: $e", snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;
     }
@@ -91,7 +93,8 @@ class EditProfileController extends GetxController {
           }
         } catch (e) {
           print("Error parsing the date: $e");
-          Get.snackbar("Error", "Invalid date format. Please use MM/dd/yyyy.", snackPosition: SnackPosition.TOP);
+          Get.snackbar(
+          backgroundColor: AppColors.background,"Error", "Invalid date format. Please use MM/dd/yyyy.", snackPosition: SnackPosition.TOP);
           return;
         }
       }
@@ -118,13 +121,15 @@ class EditProfileController extends GetxController {
       userProfileResponse.value = driverProfileResponse.data;
 
       Get.snackbar(
+          backgroundColor: AppColors.background,
         "Success",
         "Profile Edit Successful",
         snackPosition: SnackPosition.TOP,
       );
     } catch (e) {
       print("Profile Edit Failed: $e");
-      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;
     }
@@ -169,7 +174,8 @@ class EditProfileController extends GetxController {
       }
     } catch (e) {
       print("SignOut Failed: $e");
-      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;
     }

@@ -29,7 +29,7 @@ class EditProfileView extends GetView<EditProfileController> {
         padding: EdgeInsets.only(left: 26.w, right: 26.w),
         child: Obx(() {
           if (controller.isLoading.value) {
-            return Center(child: CircularProgressIndicator());
+            return Center(child: Padding(padding: EdgeInsets.only(top: 50.h),child: CircularProgressIndicator()));
           } else {
             return Column(
               children: [
@@ -114,6 +114,7 @@ class EditProfileView extends GetView<EditProfileController> {
                 SizedBox(height: 16.h),
 
                 CustomTextField(
+                  readOnly: true,
                   hintText: controller.emailController.text.isEmpty
                       ? "Add your email"
                       : controller.emailController.text,

@@ -3,6 +3,8 @@ import 'package:hope_connect_ai_app/app/core/http_client/client.dart';
 import '../../../core/constants/api_class.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class NotificationController extends GetxController {
   final isLoading = false.obs;
   final client = BaseApiClient();
@@ -24,10 +26,12 @@ class NotificationController extends GetxController {
         notifications.value = eventResponse.results;
         groupNotificationsByDate(); // Group notifications by date
       } else {
-        Get.snackbar("Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
+        Get.snackbar(
+          backgroundColor: AppColors.background,"Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
       }
     } catch (e) {
-      Get.snackbar("Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;
     }

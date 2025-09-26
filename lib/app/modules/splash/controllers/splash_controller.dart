@@ -20,8 +20,10 @@ class SplashController extends GetxController {
     // Now, all the asynchronous logic lives here
     final box = GetStorage();
     final token = box.read('access');
+    final firstTime = box.read('isFirstTime');
 
     final loggedIn = token != null;
+    final isFirstTime = firstTime == null; // isFirstTime should be true if it's null
     print("token is: $token");
 
     // Now, perform the navigation
@@ -51,7 +53,12 @@ class SplashController extends GetxController {
     if (loggedIn) {
       Get.offAllNamed(Routes.HOME);
     } else {
-      Get.offAllNamed(Routes.ONBOARDING);
+      if (isFirstTime) {
+        box.write('isFirstTime', false); // Set 'isFirstTime' to false after first time
+        Get.offAllNamed(Routes.ONBOARDING);
+      } else {
+        Get.offAllNamed(Routes.AUTH);
+      }
     }
   }
 

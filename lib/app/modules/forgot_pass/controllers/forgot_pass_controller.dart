@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/api_class.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
 import '../../../routes/app_pages.dart';
 import '../../auth/controllers/auth_controller.dart';
@@ -56,7 +57,8 @@ class ForgotPassController extends GetxController {
       }
     } catch (e) {
 
-      Get.snackbar("Error", e.toString(), snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
     }
@@ -88,7 +90,8 @@ class ForgotPassController extends GetxController {
         });
       }
     } catch (e) {
-      Get.snackbar("Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
     }
@@ -119,7 +122,8 @@ class ForgotPassController extends GetxController {
         });
       }
     } catch (e) {
-      Get.snackbar("Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
+      Get.snackbar(
+          backgroundColor: AppColors.background,"Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
     }

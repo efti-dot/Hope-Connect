@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/constants/api_class.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
 import '../models/chat_message_model.dart';
@@ -111,6 +112,7 @@ class HomeController extends GetxController {
     } catch (e) {
       print("Profile Fetch Failed: $e");
       Get.snackbar(
+          backgroundColor: AppColors.background,
         "Error",
         "Profile Fetch Failed: $e",
         snackPosition: SnackPosition.TOP,
@@ -155,7 +157,7 @@ class HomeController extends GetxController {
       isLoading.value = false;
     } finally {
       isLoading.value = false;
-      _scrollToBottom();
+      scrollToBottom();
     }
   }
 
@@ -178,20 +180,22 @@ class HomeController extends GetxController {
     sendMessage();
   }
 
+
   // Send a message to the chat
   void sendMessage() async {
+
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
 
     // 1️⃣ Add user message immediately
     chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));
     textController.clear();
-    _scrollToBottom();
+    scrollToBottom();
 
     // 2️⃣ Show "AI typing..."
     final typingMessage = ChatMessageModel(content: '', isUser: false);
     chatMessages.add(typingMessage);
-    _scrollToBottom();
+    scrollToBottom();
 
     // 3️⃣ Send to backend
     try {
@@ -211,6 +215,7 @@ class HomeController extends GetxController {
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);
+        print('Chat Response: $chatResponse');
 
         // 4️⃣ Simulate typing effect
         final aiText = chatResponse.response;
@@ -227,7 +232,7 @@ class HomeController extends GetxController {
             chatResponse.copyWith(response: currentText),
           );
 
-          _scrollToBottom();
+          scrollToBottom();
         }
       } else {
         // Replace typing message with error
@@ -290,7 +295,7 @@ class HomeController extends GetxController {
   }
 
   // Scroll to the bottom of the chat window
-  void _scrollToBottom() {
+  void scrollToBottom() {
     if (scrollController.hasClients) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         scrollController.animateTo(

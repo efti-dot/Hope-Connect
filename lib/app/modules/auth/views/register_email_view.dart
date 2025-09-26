@@ -7,7 +7,7 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/clippers/bott
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_fild.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
-// import 'package:hope_connect_ai_app/app/routes/app_pages.dart'; // Unused
+import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 import 'package:hope_connect_ai_app/app/utils/validators.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -23,12 +23,12 @@ class RegisterEmailView extends GetView<AuthController> {
       resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          // print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}'); // Can be removed if not needed
+          print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}');
           return Column(
             children: [
-              // Top section (remains the same)
+              // Top section
               SizedBox(
-                height: 200.h, 
+                height: 200.h, // scaled height
                 child: Stack(
                   children: [
                     ClipPath(
@@ -45,6 +45,7 @@ class RegisterEmailView extends GetView<AuthController> {
                             style: GoogleFonts.poppins(
                               color: Colors.white,
                               fontSize: 22.sp,
+                              // scaled font size
                               fontWeight: FontWeight.w700,
                               letterSpacing: -0.22.w,
                               height: 32.h / 22.sp,
@@ -61,69 +62,76 @@ class RegisterEmailView extends GetView<AuthController> {
               ),
 
               // Form & buttons (takes remaining space)
-              Expanded(
-                child: Obx(() {
-                  return Stack(
-                    children: [
-                      // Main content (always present)
-                      Padding(
-                        padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                        child: Column(
-                          children: [
-                            SizedBox(height: 72.h),
-                            Text(
-                              'Sign Up',
-                              style: TextStyle(
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: 20.h),
-                            Form(
-                              key: controller.regEmailKey,
-                              child: CustomTextField(
-                                controller: controller.regEmailController,
-                                label: 'Email',
-                                validator: Validator.email(),
-                                hintText: 'Enter your email',
-                              ),
-                            ),
-                            Spacer(flex: 1),
-                            CustomButton(text: 'NEXT', onPressed: () {
-                              controller.signupEmail();
-                            }),
-                            Spacer(flex: 2),
-                            Text('Or', style: TextStyle(fontSize: 14.sp)),
-                            Spacer(flex: 2),
-                            SocialLoginButton(
-                              text: 'Continue with Apple',
-                              assetPath: 'assets/icons/google_icon_black.png', // Assuming this was a placeholder
-                              onPressed: () {},
-                            ),
-                            SizedBox(height: 20.h),
-                            SocialLoginButton(
-                              text: 'Continue with Google',
-                              assetPath: 'assets/icons/apple_icon.png', // Assuming this was a placeholder
-                              onPressed: () {},
-                            ),
-                            SizedBox(height: 28.h),
-                          ],
-                        ),
-                      ),
-
-                      // Loading overlay (conditional)
-                      if (controller.isLoading.value) ...[
-                        Positioned.fill(
-                          child: Container(
-                            color: Colors.black.withOpacity(0.1),
+              Obx(() {
+                return controller.isLoading.value?Center(child: CircularProgressIndicator()):
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 24.w, right: 12.w),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 72.h),
+                        // login title text
+                        Text(
+                          'Sign Up',
+                          style: TextStyle(
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const Center(child: CircularProgressIndicator()),
+                        SizedBox(height: 20.h),
+
+                        // TextFields
+                        Form(
+                          key: controller.regEmailKey,
+                          child: CustomTextField(
+                            controller: controller.regEmailController,
+                            label: 'Email',
+                            validator: Validator.email(),
+                            hintText: 'Enter your email',
+                          ),
+                        ),
+
+
+                        Spacer(flex: 1),
+                        CustomButton(text: 'NEXT', onPressed: () {
+
+                          /*// Trigger form validation
+                        if (controller.regEmailKey.currentState?.validate() ?? false) {
+
+                        } else {
+                          // If not valid, show error messages
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Invalid input')),
+                          );
+                        }*/
+                          controller.signupEmail();
+
+                        }),
+                        Spacer(flex: 2),
+                        Text('Or', style: TextStyle(fontSize: 14.sp)),
+                        Spacer(flex: 2),
+
+                        SocialLoginButton(
+                          text: 'Continue with Apple',
+                          assetPath: 'assets/icons/google_icon_black.png',
+                          onPressed: () {
+
+                          },
+                        ),
+                        SizedBox(height: 20.h),
+                        SocialLoginButton(
+                          text: 'Continue with Google',
+                          assetPath: 'assets/icons/apple_icon.png',
+                          onPressed: () {
+
+                          },
+                        ),
+                        SizedBox(height: 28.h),
                       ],
-                    ],
-                  );
-                }),
-              )
+                    ),
+                  ),
+                );
+              },)
             ],
           );
         },

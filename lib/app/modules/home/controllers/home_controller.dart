@@ -168,6 +168,7 @@ class HomeController extends GetxController {
   // Handle initial prompt from the user
   void handleInitialPrompt(String prompt) {
     textController.text = prompt;
+    print('current prompt is: $prompt');
     sendMessage();
   }
 
@@ -177,9 +178,10 @@ class HomeController extends GetxController {
 
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
-
+    print('current prompt is: ${messageContent.length}');
     // 1️⃣ Add user message immediately
     chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));
+
     textController.clear();
     scrollToBottom();
 
@@ -194,18 +196,19 @@ class HomeController extends GetxController {
       if (currentSessionId != null) {
         body["session_id"] = currentSessionId!;
       }
-
+      print('ok0');
       final response = await http.post(
         Uri.parse(ApiService.baseUrl + ApiService.chat),
         headers: await setHeader(),
         body: jsonEncode(body),
       );
+      print('ok1');
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);
         print('Chat Response: $chatResponse');
-
+        print('ok2');
         final aiText = chatResponse.response;
 
         currentSessionId = chatResponse.sessionId;
@@ -218,10 +221,11 @@ class HomeController extends GetxController {
               1] = ChatMessageModel.fromChatResponse(
             chatResponse.copyWith(response: currentText),
           );
-
+          print('ok3');
           scrollToBottom();
         }
       } else {
+        print('ok4');
         // Replace typing message with error
         chatMessages[chatMessages.length - 1] = ChatMessageModel(
           content: 'Error: ${response.statusCode}',

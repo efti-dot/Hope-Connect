@@ -21,6 +21,7 @@ class BottomNavigationView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+
     return GetBuilder<BottomNavController>(
       init: BottomNavController(),
       builder: (bottomNavController) {
@@ -38,6 +39,7 @@ class BottomNavigationView extends GetView<HomeController> {
                     padding: EdgeInsets.symmetric(horizontal: 10.w),
                     height: 44.h,
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         // This button will open the drawer
                         Builder( // ✨ Add Builder here
@@ -56,62 +58,11 @@ class BottomNavigationView extends GetView<HomeController> {
                             ),
                           ),
                         ),
-                        SizedBox(width: 24.w),
-                        Container(
-                          width: 44.w,
-                          height: 44.h,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                          ),
-                          child: Image.asset(
-                            ImagePath.chatBotIcon,
-                            width: 24.w,
-                            height: 24.h,
-                          ),
-                        ),
-                        SizedBox(width: 12.w),
-                        // Title and active status
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              'Connect AI',
-                              style: GoogleFonts.poppins(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w600,
-                                height: 1.6,
-                                letterSpacing: 0,
-                                color: const Color(0xFF202325),
-                              ),
-                            ),
-                            Row(
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF7DDE86),
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                SizedBox(width: 4.w),
-                                Text(
-                                  'Always active',
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: 0,
-                                    color: const Color(0xFF72777A),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const Spacer(),
+
+                        bottomNavController.titles[bottomNavController.currentIndex],
+                        SizedBox(width: 44.w,),
                         // Notification and location permission buttons
-                        InkWell(
+                        /*InkWell(
                           onTap: () async {
                             if (controller.isLoggedIn.value) {
                               Get.toNamed(Routes.NOTIFICATION);
@@ -127,8 +78,8 @@ class BottomNavigationView extends GetView<HomeController> {
                             height: 30.h,
                             color: Colors.black,
                           ),
-                        ),
-                        SizedBox(width: 4.w),
+                        ),*/
+                        /*SizedBox(width: 4.w),
                         InkWell(
                           onTap: () async {
                             controller.userAddress = await fetchUserAddress();
@@ -139,7 +90,7 @@ class BottomNavigationView extends GetView<HomeController> {
                             height: 30.h,
                             color: Colors.black,
                           ),
-                        ),
+                        ),*/
                       ],
                     ),
                   ),

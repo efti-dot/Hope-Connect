@@ -88,13 +88,13 @@ class MainHomeView extends GetView<HomeController> {
                 //padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 itemBuilder: (context, index) {
                   return InkWell(
-                    onTap: () async{
-                      final c = Get.put(BottomNavController());
-                      c.changeIndex(1);
+                    onTap: () async {
+                      final nav = Get.put(BottomNavController());
+                      nav.changeIndex(1);
+                      await Future.delayed(const Duration(milliseconds: 50)); // let Home tab mount
                       controller.handleInitialPrompt(categories[index].title);
-                      //Future.delayed(Duration(seconds: 1), () => );
-
                     },
+
                     child: CategoryCard(item: categories[index]),
                   );
                 },

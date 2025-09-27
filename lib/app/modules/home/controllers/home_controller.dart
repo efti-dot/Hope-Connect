@@ -37,6 +37,16 @@ class HomeController extends GetxController {
   var isLoggedIn = false.obs; // Reactive login state
   String? currentSessionId = null;
 
+  bool get _isAlive => !isClosed; // GetX provides isClosed
+  void _safeReplaceOrAppend(int index, ChatMessageModel value) {
+    if (!_isAlive) return;
+    if (index >= 0 && index < chatMessages.length) {
+      chatMessages[index] = value;
+    } else {
+      chatMessages.add(value);
+    }
+  }
+
   @override
   void onInit() async {
     super.onInit();
@@ -58,6 +68,7 @@ class HomeController extends GetxController {
     scrollController.dispose();
     isLoggedIn.value = false;
     chatSessions.clear();
+    chatMessages.clear();
     super.onClose();
   }
 
@@ -166,78 +177,94 @@ class HomeController extends GetxController {
   }
 
   // Handle initial prompt from the user
-  void handleInitialPrompt(String prompt) {
+  /*void handleInitialPrompt(String prompt) {
     textController.text = prompt;
     print('current prompt is: $prompt');
     sendMessage();
+  }*/
+  Future<void> handleInitialPrompt(String prompt) async {
+    textController.text = prompt;
+    // Let nav settle if it just changed
+    await Future.delayed(const Duration(milliseconds: 50));
+    if (!_isAlive) return;
+    await sendMessage();
   }
 
 
-  // Send a message to the chat
-  void sendMessage() async {
 
+  Future<void> sendMessage() async {
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
-    print('current prompt is: ${messageContent.length}');
-    // 1️⃣ Add user message immediately
-    chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));
 
+    // 1) Push user message immediately
+    chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));
     textController.clear();
     scrollToBottom();
 
-    // 2️⃣ Show "AI typing..."
+    // 2) Add typing placeholder and remember its index
+    final typingIndex = chatMessages.length; // will be last after we add
     final typingMessage = ChatMessageModel(content: '', isUser: false);
     chatMessages.add(typingMessage);
+    final actualTypingIndex = typingIndex; // index of the placeholder we just added
     scrollToBottom();
 
     try {
-      final body = {"message": messageContent, "location": userAddress};
+      final body = {
+        "message": messageContent,
+        "location": userAddress,
+        if (currentSessionId != null) "session_id": currentSessionId!,
+      };
 
-      if (currentSessionId != null) {
-        body["session_id"] = currentSessionId!;
-      }
-      print('ok0');
       final response = await http.post(
         Uri.parse(ApiService.baseUrl + ApiService.chat),
         headers: await setHeader(),
         body: jsonEncode(body),
       );
-      print('ok1');
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);
-        print('Chat Response: $chatResponse');
-        print('ok2');
-        final aiText = chatResponse.response;
+        final aiText = chatResponse.response ?? '';
 
         currentSessionId = chatResponse.sessionId;
+
+        // Type out effect safely
         String currentText = '';
         for (int i = 0; i < aiText.length; i++) {
+          if (!_isAlive) return; // controller may be closed after nav
           currentText += aiText[i];
-          await Future.delayed(Duration(milliseconds: 20));
+          await Future.delayed(const Duration(milliseconds: 20));
 
-          chatMessages[chatMessages.length -
-              1] = ChatMessageModel.fromChatResponse(
+          final model = ChatMessageModel.fromChatResponse(
             chatResponse.copyWith(response: currentText),
           );
-          print('ok3');
+
+          _safeReplaceOrAppend(actualTypingIndex, model);
           scrollToBottom();
         }
+
+        // If response had zero length, still replace placeholder with final model
+        if (aiText.isEmpty) {
+          final model = ChatMessageModel.fromChatResponse(chatResponse);
+          _safeReplaceOrAppend(actualTypingIndex, model);
+          scrollToBottom();
+        }
+
       } else {
-        print('ok4');
-        // Replace typing message with error
-        chatMessages[chatMessages.length - 1] = ChatMessageModel(
-          content: 'Error: ${response.statusCode}',
-          isUser: false,
+        _safeReplaceOrAppend(
+          actualTypingIndex,
+          ChatMessageModel(
+            content: 'Error: ${response.statusCode}',
+            isUser: false,
+          ),
         );
       }
     } catch (e) {
-      chatMessages[chatMessages.length - 1] = ChatMessageModel(
-        content: 'Error sending message',
-        isUser: false,
+      _safeReplaceOrAppend(
+        actualTypingIndex,
+        ChatMessageModel(content: 'Error sending message', isUser: false),
       );
-      print(e);
+      debugPrint('sendMessage error: $e');
     }
   }
 

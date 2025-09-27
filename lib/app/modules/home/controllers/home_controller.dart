@@ -18,6 +18,7 @@ import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
 import '../models/specific_session_response.dart';
 import '../utils/address_utils.dart';
+import 'favorite_controller.dart';
 
 class HomeController extends GetxController {
   final chatSessions = <ChatSessionModel>[].obs;
@@ -37,15 +38,7 @@ class HomeController extends GetxController {
   var isLoggedIn = false.obs; // Reactive login state
   String? currentSessionId = null;
 
-  bool get _isAlive => !isClosed; // GetX provides isClosed
-  void _safeReplaceOrAppend(int index, ChatMessageModel value) {
-    if (!_isAlive) return;
-    if (index >= 0 && index < chatMessages.length) {
-      chatMessages[index] = value;
-    } else {
-      chatMessages.add(value);
-    }
-  }
+  final FavoritesController favoritesController = Get.put(FavoritesController());
 
   @override
   void onInit() async {
@@ -68,7 +61,6 @@ class HomeController extends GetxController {
     scrollController.dispose();
     isLoggedIn.value = false;
     chatSessions.clear();
-    chatMessages.clear();
     super.onClose();
   }
 
@@ -177,43 +169,32 @@ class HomeController extends GetxController {
   }
 
   // Handle initial prompt from the user
-  /*void handleInitialPrompt(String prompt) {
+  void handleInitialPrompt(String prompt) {
     textController.text = prompt;
-    print('current prompt is: $prompt');
     sendMessage();
-  }*/
-  Future<void> handleInitialPrompt(String prompt) async {
-    textController.text = prompt;
-    // Let nav settle if it just changed
-    await Future.delayed(const Duration(milliseconds: 50));
-    if (!_isAlive) return;
-    await sendMessage();
   }
 
 
-
-  Future<void> sendMessage() async {
+  void sendMessage() async {
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
 
-    // 1) Push user message immediately
+    // 1️⃣ Add user message immediately
     chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));
     textController.clear();
     scrollToBottom();
 
-    // 2) Add typing placeholder and remember its index
-    final typingIndex = chatMessages.length; // will be last after we add
+    // 2️⃣ Show "AI typing..."
     final typingMessage = ChatMessageModel(content: '', isUser: false);
     chatMessages.add(typingMessage);
-    final actualTypingIndex = typingIndex; // index of the placeholder we just added
     scrollToBottom();
 
     try {
-      final body = {
-        "message": messageContent,
-        "location": userAddress,
-        if (currentSessionId != null) "session_id": currentSessionId!,
-      };
+      final body = {"message": messageContent, "location": userAddress};
+
+      if (currentSessionId != null) {
+        body["session_id"] = currentSessionId!;
+      }
 
       final response = await http.post(
         Uri.parse(ApiService.baseUrl + ApiService.chat),
@@ -224,48 +205,38 @@ class HomeController extends GetxController {
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);
-        final aiText = chatResponse.response ?? '';
 
         currentSessionId = chatResponse.sessionId;
-
-        // Type out effect safely
         String currentText = '';
-        for (int i = 0; i < aiText.length; i++) {
-          if (!_isAlive) return; // controller may be closed after nav
-          currentText += aiText[i];
-          await Future.delayed(const Duration(milliseconds: 20));
 
-          final model = ChatMessageModel.fromChatResponse(
+        for (int i = 0; i < chatResponse.response.length; i++) {
+          currentText += chatResponse.response[i];
+          await Future.delayed(Duration(milliseconds: 20));
+
+          chatMessages[chatMessages.length - 1] = ChatMessageModel.fromChatResponse(
             chatResponse.copyWith(response: currentText),
           );
 
-          _safeReplaceOrAppend(actualTypingIndex, model);
           scrollToBottom();
         }
-
-        // If response had zero length, still replace placeholder with final model
-        if (aiText.isEmpty) {
-          final model = ChatMessageModel.fromChatResponse(chatResponse);
-          _safeReplaceOrAppend(actualTypingIndex, model);
-          scrollToBottom();
-        }
-
       } else {
-        _safeReplaceOrAppend(
-          actualTypingIndex,
-          ChatMessageModel(
-            content: 'Error: ${response.statusCode}',
-            isUser: false,
-          ),
+        chatMessages[chatMessages.length - 1] = ChatMessageModel(
+          content: 'Error: ${response.statusCode}',
+          isUser: false,
         );
       }
     } catch (e) {
-      _safeReplaceOrAppend(
-        actualTypingIndex,
-        ChatMessageModel(content: 'Error sending message', isUser: false),
+      chatMessages[chatMessages.length - 1] = ChatMessageModel(
+        content: 'Error sending message',
+        isUser: false,
       );
-      debugPrint('sendMessage error: $e');
+      print(e);
     }
+  }
+
+
+  void saveLocationToFavorites(LocationInfo locationInfo) {
+    favoritesController.addToFavorites(locationInfo);
   }
 
   void deleteSession(String id) async {

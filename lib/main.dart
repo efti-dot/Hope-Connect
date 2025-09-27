@@ -4,8 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:hope_connect_ai_app/app/core/theme/app_theme.dart';
 
+import 'app/modules/home/hive_database/favorite_location.dart';
 import 'app/routes/app_pages.dart';
 import 'firebase_options.dart';
 
@@ -13,6 +16,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await GetStorage.init();
+  await Hive.initFlutter();
+  Hive.registerAdapter(FavoriteLocationAdapter());
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

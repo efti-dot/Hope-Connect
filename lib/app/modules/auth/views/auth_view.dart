@@ -70,7 +70,7 @@ class AuthView extends GetView<AuthController> {
                   CustomButton(
                     text: "Skip Login",
                     onPressed: () {
-                      Get.offAndToNamed(Routes.HOME);
+                      Get.offAndToNamed(Routes.NAVBAR);
                     },
                   ),
                   const SizedBox(height: 15),

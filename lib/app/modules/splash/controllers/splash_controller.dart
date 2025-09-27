@@ -51,7 +51,7 @@ class SplashController extends GetxController {
     });
 
     if (loggedIn) {
-      Get.offAllNamed(Routes.HOME);
+      Get.offAllNamed(Routes.NAVBAR);
     } else {
       if (isFirstTime) {
         box.write('isFirstTime', false); // Set 'isFirstTime' to false after first time

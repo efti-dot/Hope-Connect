@@ -16,6 +16,7 @@ import '../modules/forgot_pass/views/forot_pass_otp.dart';
 import '../modules/forgot_pass/views/sucess.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/home/views/navbar_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
 import '../modules/notification/views/notification_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
@@ -110,6 +111,10 @@ class AppPages {
       name: _Paths.SPLASH,
       page: () => const SplashView(),
       binding: SplashBinding(),
+    ),GetPage(
+      name: _Paths.NAVBAR,
+      page: () => const BottomNavigationView(),
+      binding: HomeBinding(),
     ),
 
   ];

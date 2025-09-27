@@ -18,6 +18,7 @@ import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
 import '../models/specific_session_response.dart';
 import '../utils/address_utils.dart';
+import 'favorite_controller.dart';
 
 class HomeController extends GetxController {
   final chatSessions = <ChatSessionModel>[].obs;
@@ -36,6 +37,8 @@ class HomeController extends GetxController {
   String userAddress = 'no address found';
   var isLoggedIn = false.obs; // Reactive login state
   String? currentSessionId = null;
+
+  final FavoritesController favoritesController = Get.put(FavoritesController());
 
   @override
   void onInit() async {
@@ -172,9 +175,7 @@ class HomeController extends GetxController {
   }
 
 
-  // Send a message to the chat
   void sendMessage() async {
-
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
 
@@ -204,25 +205,21 @@ class HomeController extends GetxController {
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         final chatResponse = ChatResponse.fromJson(decoded['data']);
-        print('Chat Response: $chatResponse');
-
-        final aiText = chatResponse.response;
 
         currentSessionId = chatResponse.sessionId;
         String currentText = '';
-        for (int i = 0; i < aiText.length; i++) {
-          currentText += aiText[i];
+
+        for (int i = 0; i < chatResponse.response.length; i++) {
+          currentText += chatResponse.response[i];
           await Future.delayed(Duration(milliseconds: 20));
 
-          chatMessages[chatMessages.length -
-              1] = ChatMessageModel.fromChatResponse(
+          chatMessages[chatMessages.length - 1] = ChatMessageModel.fromChatResponse(
             chatResponse.copyWith(response: currentText),
           );
 
           scrollToBottom();
         }
       } else {
-        // Replace typing message with error
         chatMessages[chatMessages.length - 1] = ChatMessageModel(
           content: 'Error: ${response.statusCode}',
           isUser: false,
@@ -235,6 +232,11 @@ class HomeController extends GetxController {
       );
       print(e);
     }
+  }
+
+
+  void saveLocationToFavorites(LocationInfo locationInfo) {
+    favoritesController.addToFavorites(locationInfo);
   }
 
   void deleteSession(String id) async {

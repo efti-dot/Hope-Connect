@@ -63,7 +63,7 @@ class HomeController extends GetxController {
 
   // Fetch chat sessions from the server
   void fetchPreviousSessions() async {
-    isLoading.value = true; // Show loading indicator
+    isLoading.value = true;
 
     try {
       final response = await client.get(endPoint: ApiService.chatSessions);
@@ -76,19 +76,10 @@ class HomeController extends GetxController {
         print("Fetched ${fetchedSessions.length} chat sessions");
         print('Fetched Chat session deleted successfully: $chatSessions');
       } else {
-        /*Get.snackbar(
-          "Error",
-          "No chat sessions found.",
-          snackPosition: SnackPosition.TOP,
-        );*/
+
       }
     } catch (e) {
       print("Error fetching chat sessions: $e");
-      /*Get.snackbar(
-        "Error",
-        "Failed to fetch chat sessions: $e",
-        snackPosition: SnackPosition.TOP,
-      );*/
     } finally {
       isLoading.value = false;
     }
@@ -197,11 +188,9 @@ class HomeController extends GetxController {
     chatMessages.add(typingMessage);
     scrollToBottom();
 
-    // 3️⃣ Send to backend
     try {
       final body = {"message": messageContent, "location": userAddress};
 
-      // Conditionally add the session_id if currentSessionId is not null
       if (currentSessionId != null) {
         body["session_id"] = currentSessionId!;
       }
@@ -209,7 +198,7 @@ class HomeController extends GetxController {
       final response = await http.post(
         Uri.parse(ApiService.baseUrl + ApiService.chat),
         headers: await setHeader(),
-        body: jsonEncode(body), // Pass the modified body here
+        body: jsonEncode(body),
       );
 
       if (response.statusCode == 200) {
@@ -217,7 +206,6 @@ class HomeController extends GetxController {
         final chatResponse = ChatResponse.fromJson(decoded['data']);
         print('Chat Response: $chatResponse');
 
-        // 4️⃣ Simulate typing effect
         final aiText = chatResponse.response;
 
         currentSessionId = chatResponse.sessionId;
@@ -226,7 +214,6 @@ class HomeController extends GetxController {
           currentText += aiText[i];
           await Future.delayed(Duration(milliseconds: 20));
 
-          // Update the last AI message progressively
           chatMessages[chatMessages.length -
               1] = ChatMessageModel.fromChatResponse(
             chatResponse.copyWith(response: currentText),
@@ -300,7 +287,7 @@ class HomeController extends GetxController {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         scrollController.animateTo(
           scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 100),
           curve: Curves.easeOut,
         );
       });

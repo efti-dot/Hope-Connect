@@ -20,6 +20,7 @@ abstract class Routes {
   static const PASSRESET_PASSWORD = _Paths.PASSRESET_PASSWORD;
   static const PASS_RESET_SUCESS = _Paths.PASS_RESET_SUCESS;
   static const SPLASH = _Paths.SPLASH;
+  static const NAVBAR = _Paths.NAVBAR;
 }
 
 abstract class _Paths {
@@ -40,5 +41,5 @@ abstract class _Paths {
   static const PASSRESET_OTP = '/forgot-pass-otp';
   static const PASSRESET_PASSWORD = '/forgot-pass-password';
   static const PASS_RESET_SUCESS = '/forgot-pass-sucess';
-  static const SPLASH = '/splash';
+  static const SPLASH = '/splash';  static const NAVBAR = '/navbar';
 }

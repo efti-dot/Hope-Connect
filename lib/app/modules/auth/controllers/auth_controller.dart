@@ -192,7 +192,7 @@ class AuthController extends GetxController {
           );
 
           // Navigate to the home page
-          Get.offAndToNamed(Routes.HOME);
+          Get.offAndToNamed(Routes.NAVBAR);
           // Get.offAndToNamed(Routes.BOTTOM_NAVBAR);
         } else {
           // Handle case where tokens are missing from the 'data' map
@@ -278,7 +278,7 @@ class AuthController extends GetxController {
       Get.snackbar(
           backgroundColor: AppColors.background,"Success", "Google login successful");
       // Navigate or save tokens here
-      Get.offAndToNamed(Routes.HOME);
+      Get.offAndToNamed(Routes.NAVBAR);
     } catch (e) {
       // Get.snackbar("Error", "Something went wrong: ");
       print("Google Sign-Up Failed: $e");

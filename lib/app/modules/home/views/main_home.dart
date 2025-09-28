@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controller.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/favourite_screen_view.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -68,6 +69,7 @@ class MainHomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: Padding(
         padding: EdgeInsetsGeometry.only(left: 15.w, right: 15.w, top: 20.h),
         child: Column(

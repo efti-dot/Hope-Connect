@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controller.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_session_model.dart';
 import 'package:hope_connect_ai_app/app/utils/utils.dart';
 import 'package:http/http.dart' as http;
@@ -124,6 +125,14 @@ class HomeController extends GetxController {
 
   // Select a chat session from the list
   Future<void> onSelectSession(String sessionId) async {
+
+    final c = Get.put(BottomNavController());
+    //c.currentIndex = 1;
+    if(c.currentIndex != 1){
+      c.changeIndex(1);
+      await Future.delayed(Duration(milliseconds: 50));
+    }
+
     chatMessages.clear();
     isLoading.value = true;
     try {

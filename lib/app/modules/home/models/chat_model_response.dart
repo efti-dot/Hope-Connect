@@ -28,17 +28,18 @@ class LocationExtractor {
     String? currentPhone;
     String? currentHours;
 
+// Inside extractLocationsFromResponse
     for (String line in lines) {
       line = line.trim();
 
-      // Check if line contains a location name (starts with number)
+      // Detect new location (starts with number)
       if (RegExp(r'^\d+\.\s+(.+)').hasMatch(line)) {
-        // Save previous location if exists
-        if (currentName != null && currentAddress != null && currentUrl != null) {
+        // Save the previous location (even if incomplete)
+        if (currentName != null) {
           locations.add(LocationInfo(
             name: currentName,
-            address: currentAddress,
-            googleMapsUrl: currentUrl,
+            address: currentAddress ?? '',
+            googleMapsUrl: currentUrl ?? '',
             category: detectedCategory,
             phone: currentPhone,
             hours: currentHours,
@@ -53,28 +54,41 @@ class LocationExtractor {
         currentHours = null;
       }
 
-      // Check if line contains an address (has comma and state abbreviation)
+      // Address line
       if (line.contains(',') && _containsStateAbbreviation(line) && currentName != null) {
         currentAddress = line.trim();
       }
 
-      // Check if line contains Google Maps URL
-      if (line.contains('https://www.google.com/maps')) {
+      // Google Maps link
+      if (line.contains('https://www.google.com/maps') && currentName != null) {
         currentUrl = line.trim();
       }
 
-      // Check for phone number patterns
+      // Phone
       if (_containsPhoneNumber(line) && currentName != null) {
         currentPhone = _extractPhoneNumber(line);
       }
 
-      // Check for hours pattern
+      // Hours
       if (_containsHours(line) && currentName != null) {
         currentHours = line.trim();
       }
     }
 
-    // Don't forget the last location
+// Add the final one
+    if (currentName != null) {
+      locations.add(LocationInfo(
+        name: currentName,
+        address: currentAddress ?? '',
+        googleMapsUrl: currentUrl ?? '',
+        category: detectedCategory,
+        phone: currentPhone,
+        hours: currentHours,
+      ));
+    }
+
+
+/*    // Don't forget the last location
     if (currentName != null && currentAddress != null && currentUrl != null) {
       locations.add(LocationInfo(
         name: currentName,
@@ -84,7 +98,7 @@ class LocationExtractor {
         phone: currentPhone,
         hours: currentHours,
       ));
-    }
+    }*/
 
     return locations;
   }
@@ -225,17 +239,27 @@ class LocationExtractor {
 
   // Helper methods
   static bool _containsStateAbbreviation(String text) {
-    // Common US state abbreviations
     List<String> stateAbbrs = [
-      'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
-      'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
-      'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
-      'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC',
-      'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
+      'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA',
+      'HI','ID','IL','IN','IA','KS','KY','LA','ME','MD',
+      'MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ',
+      'NM','NY','NC','ND','OH','OK','OR','PA','RI','SC',
+      'SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'
     ];
 
-    return stateAbbrs.any((abbr) => text.toUpperCase().contains(' $abbr ') || text.toUpperCase().endsWith(' $abbr'));
+    List<String> tokens = text
+        .toUpperCase()
+        .replaceAll(',', ' ')
+        .replaceAll('.', ' ')
+        .replaceAll('-', ' ')
+        .split(' ')
+        .where((t) => t.isNotEmpty)
+        .toList();
+
+    // If any token is an abbreviation, return true
+    return tokens.any(stateAbbrs.contains);
   }
+
 
   static bool _containsPhoneNumber(String text) {
     // Regex for phone number patterns

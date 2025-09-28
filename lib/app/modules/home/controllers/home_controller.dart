@@ -211,7 +211,7 @@ class HomeController extends GetxController {
 
         for (int i = 0; i < chatResponse.response.length; i++) {
           currentText += chatResponse.response[i];
-          await Future.delayed(Duration(milliseconds: 20));
+          await Future.delayed(Duration(milliseconds: 1));
 
           chatMessages[chatMessages.length - 1] = ChatMessageModel.fromChatResponse(
             chatResponse.copyWith(response: currentText),

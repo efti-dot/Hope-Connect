@@ -347,7 +347,7 @@ class ChatBubbleView extends StatelessWidget {
 
               SizedBox(width: 8.w),
 
-              if (loggedIn && isFirstTime)
+              if (loggedIn)
               Expanded(
                 child: Obx(() {
                   final isFavorite = favoritesController.isFavorite(location.name);

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controllers/navbar_controller.dart';
 
 
@@ -26,123 +27,66 @@ class BottomNavigationView extends StatelessWidget {
             ),
             child: Container(
               decoration: BoxDecoration(
-                border: Border(
-                  top: BorderSide(
-                    color: Colors.grey.withOpacity(0.2),
-                    width: 1,
+                color: AppColors.background,
+                boxShadow: [
+                  BoxShadow(
+                    offset: Offset(0, 3),
+                    blurRadius: 5,
+                    color: Colors.grey,
                   ),
-                ),
+                ],
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(14.sp),
+                  topRight: Radius.circular(14.sp),
+                )
               ),
               child: BottomNavigationBar(
                 elevation: 20,
                 type: BottomNavigationBarType.fixed,
-                selectedFontSize: 0,
-                unselectedFontSize: 0,
-                backgroundColor: Colors.white,
-                selectedItemColor: Colors.black,
-                showUnselectedLabels: false,
+                selectedFontSize: 11.sp,
+                unselectedFontSize: 11.sp,
+                backgroundColor: AppColors.background,
+                selectedItemColor: Color(0xFF0B054C),
+                unselectedItemColor: Color(0xFFA3A5B0),
+                showSelectedLabels: true,
+                showUnselectedLabels: true,
                 currentIndex: bottomNavController.currentIndex,
                 onTap: bottomNavController.changeIndex,
                 items: [
                   BottomNavigationBarItem(
                     activeIcon: Padding(
                       padding: EdgeInsets.only(top: 8.sp),
-                      child: Column(
-                        children: [
-                          const Icon(Icons.home, color: Color(0xff2563EB)),
-                          const SizedBox(height: 5),
-                          Text(
-                            'Home',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11.sp,
-                              color: const Color(0xff2563EB),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Image.asset('assets/images/ic_home.png', color: Color(0xFF0B054C)),
                     ),
-                    icon: const Icon(Icons.home, color: Color(0xff4A739C)),
-                    label: "",
+                    icon: Image.asset('assets/images/ic_home.png', color: Color(0xFFA3A5B0)),
+                    label: "Home", // This is where the label should be
                   ),
                   BottomNavigationBarItem(
                     activeIcon: Padding(
                       padding: EdgeInsets.only(top: 8.sp),
-                      child: Column(
-                        children: [
-                          const Icon(
-                            Icons.chat,
-                            color: Color(0xff2563EB),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            'Chatbot',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11.sp,
-                              color: const Color(0xff2563EB),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Image.asset('assets/images/ic_chatbot.png', color: Color(0xFF0B054C)),
                     ),
-                    icon: const Icon(
-                      Icons.chat,
-                      color: Color(0xff4A739C),
-                    ),
-
-                    label: "",
+                    icon: Image.asset('assets/images/ic_chatbot.png', color: Color(0xFFA3A5B0)),
+                    label: "Chatbot", // This is where the label should be
                   ),
                   BottomNavigationBarItem(
                     activeIcon: Padding(
                       padding: EdgeInsets.only(top: 8.sp),
-                      child: Column(
-                        children: [
-                          Icon(Icons.add_alert, color: Color(0xff2563EB)),
-                          const SizedBox(height: 5),
-                          Text(
-                            'Alert',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11.sp,
-                              color: const Color(0xff2563EB),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Image.asset('assets/images/ic_notification.png', color: Color(0xFF0B054C)),
                     ),
-                    icon: Icon(Icons.add_alert, color: Color(0xff4A739C)),
-                    label: "",
+                    icon: Image.asset('assets/images/ic_notification.png', color: Color(0xFFA3A5B0)),
+                    label: "Alert", // This is where the label should be
                   ),
                   BottomNavigationBarItem(
                     activeIcon: Padding(
                       padding: EdgeInsets.only(top: 8.sp),
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.person,
-                            color: Color(0xff2563EB),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            'Profile',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11.sp,
-                              color: const Color(0xff2563EB),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Image.asset('assets/images/ic_profile_bottom.png', color: Color(0xFF0B054C)),
                     ),
-                    icon: Icon(
-                      Icons.person,
-                      color: Color(0xff4A739C),
-                    ),
-                    label: "",
+                    icon: Image.asset('assets/images/ic_profile_bottom.png', color: Color(0xFFA3A5B0)),
+                    label: "Profile", // This is where the label should be
                   ),
                 ],
-              ),
+              )
             ),
           ),
         );

@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_constants.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_model_response.dart'
@@ -22,6 +23,7 @@ class ChatBubbleView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Row(
       mainAxisAlignment: message.isUser
           ? MainAxisAlignment.end
@@ -228,6 +230,14 @@ class ChatBubbleView extends StatelessWidget {
   }
 
   Widget _buildLocationCard(LocationInfo location) {
+    final box = GetStorage();
+
+    // Read inside build → always fresh
+    final token = box.read('access');
+    final firstTime = box.read('isFirstTime');
+
+    final loggedIn = token != null;
+    final isFirstTime = firstTime == null || firstTime == "true";
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       margin: EdgeInsets.only(
@@ -337,7 +347,7 @@ class ChatBubbleView extends StatelessWidget {
 
               SizedBox(width: 8.w),
 
-              // Save to favorites button
+              if (loggedIn && isFirstTime)
               Expanded(
                 child: Obx(() {
                   final isFavorite = favoritesController.isFavorite(location.name);

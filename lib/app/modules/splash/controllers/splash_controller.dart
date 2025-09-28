@@ -21,6 +21,7 @@ class SplashController extends GetxController {
     final box = GetStorage();
     final token = box.read('access');
     final firstTime = box.read('isFirstTime');
+    print("first time is: $firstTime");
 
     final loggedIn = token != null;
     final isFirstTime = firstTime == null; // isFirstTime should be true if it's null
@@ -54,7 +55,7 @@ class SplashController extends GetxController {
       Get.offAllNamed(Routes.NAVBAR);
     } else {
       if (isFirstTime) {
-        box.write('isFirstTime', false); // Set 'isFirstTime' to false after first time
+        box.write('isFirstTime', false);
         Get.offAllNamed(Routes.ONBOARDING);
       } else {
         Get.offAllNamed(Routes.AUTH);

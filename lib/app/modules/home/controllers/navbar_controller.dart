@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/edit_profile_view.dart';
-import 'package:hope_connect_ai_app/app/modules/home/views/favourite_screen_view.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/home_view.dart';
 import 'package:hope_connect_ai_app/app/modules/notification/views/notification_view.dart';
 
@@ -16,13 +15,19 @@ class BottomNavController extends GetxController {
 
   int currentIndex = 0;
   final screens = [
-    FavoritesScreen(),
+    MainHomeView(),
     HomeView(),
     NotificationView(),
     EditProfileView(),
   ];
   final titles = [
-    Text('Home'),
+    Text('Home', style: GoogleFonts.poppins(
+      fontSize: 18.sp,
+      fontWeight: FontWeight.w600,
+      height: 1.6,
+      letterSpacing: 0,
+      color: const Color(0xFF202325),
+    ),),
     Row(
       children: [
         Container(
@@ -80,8 +85,20 @@ class BottomNavController extends GetxController {
         ),
       ],
     ),
-    Text('Alerts'),
-    Text('Profile'),
+    Text('Alerts', style: GoogleFonts.poppins(
+      fontSize: 18.sp,
+      fontWeight: FontWeight.w600,
+      height: 1.6,
+      letterSpacing: 0,
+      color: const Color(0xFF202325),
+    ),),
+    Text('Profile', style: GoogleFonts.poppins(
+      fontSize: 18.sp,
+      fontWeight: FontWeight.w600,
+      height: 1.6,
+      letterSpacing: 0,
+      color: const Color(0xFF202325),
+    ),),
   ];
 
 

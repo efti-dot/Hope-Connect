@@ -78,7 +78,7 @@ class HomeView extends GetView<HomeController> {
                   ChatInputField(
                     controller: controller.textController,
                     onSubmitted: () {
-                      //hideKeyboard(context);
+                      hideKeyboard(context);
                       controller.sendMessage();
                     },
                   ),
@@ -89,6 +89,9 @@ class HomeView extends GetView<HomeController> {
         ),
       ),
     );
+  }
+  void hideKeyboard(BuildContext context) {
+    FocusScope.of(context).unfocus();
   }
 
 }

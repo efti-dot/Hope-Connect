@@ -233,9 +233,7 @@ class BottomNavigationView extends GetView<HomeController> {
   }
 
 
-  void hideKeyboard(BuildContext context) {
-    FocusScope.of(context).unfocus();
-  }
+
 
   Future<bool> _showExitDialog(BuildContext context) async {
     // Show confirmation dialog to exit the app

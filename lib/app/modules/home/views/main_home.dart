@@ -48,7 +48,7 @@ final List<CategoryItem> categories = [
     backgroundColor: const Color(0xFF5C6BC0), // Blue-Grey/Purple
     iconColor: const Color(0xFF3949AB), // Darker Blue-Grey
   ),
-  /*  CategoryItem(
+    CategoryItem(
     title: 'Finding\nClean Water',
     icon: Icons.water_drop,
     backgroundColor: const Color(0xFF26C6DA), // Cyan
@@ -59,7 +59,7 @@ final List<CategoryItem> categories = [
     icon: Icons.call,
     backgroundColor: const Color(0xFFEF5350), // Red
     iconColor: const Color(0xFFC62828), // Darker Red
-  ),*/
+  ),
 ];
 
 class MainHomeView extends GetView<HomeController> {

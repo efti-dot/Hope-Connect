@@ -22,14 +22,14 @@ class NotificationCard extends StatelessWidget {
       width: 1.sw,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
       decoration: BoxDecoration(
-        color: Color(0xFFECECEC).withOpacity(.5),
-        border: Border.all(color: Color(0xFF436191)),
+        color: Color(0xFFECECEC).withOpacity(.8),
+        border: Border.all(color: Color(0xFF436191).withOpacity(0.6),width: 0.5),
         borderRadius: BorderRadius.circular(20.w),
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withOpacity(0.1),
             spreadRadius: 1,
-            blurRadius: 10,
+            blurRadius: 5,
             offset: const Offset(0, 3),
           ),
         ],

@@ -70,7 +70,7 @@ class AuthPageView extends GetView<AuthController> {
 
                           // Tab Selector (Login/Register)
                           _buildAuthTabs(),
-                          SizedBox(height: 32.h),
+                          SizedBox(height: 10.h),
 
                           // Tab View (Contains LoginForm and RegisterForm)
                           SizedBox(
@@ -206,7 +206,7 @@ class AuthPageView extends GetView<AuthController> {
                 hintText: 'Enter your email',
                 controller: controller.loginEmailController,
                 validator: Validator.email(),
-                prefixIcon: const Icon(Icons.email_outlined),
+                prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFFB35646),),
               ),
               SizedBox(height: 20.h),
               CustomTextField(
@@ -216,7 +216,7 @@ class AuthPageView extends GetView<AuthController> {
                 hintText: '********',
                 obscureText: true,
                 // validator: Validator.password(),
-                prefixIcon: const Icon(Icons.lock_outline),
+                prefixIcon: const Icon(Icons.lock_outline, color: Color(0xFFB35646)),
                 suffixIcon: const Icon(
                   Icons.visibility_outlined,
                   color: Color(0xFF0B054C),
@@ -311,7 +311,7 @@ class AuthPageView extends GetView<AuthController> {
             hintText: 'Enter your email',
             controller: controller.regEmailController,
             validator: Validator.email(),
-            prefixIcon: const Icon(Icons.email_outlined),
+            prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFFB35646)),
           ),
         ),
         SizedBox(height: 30.h),

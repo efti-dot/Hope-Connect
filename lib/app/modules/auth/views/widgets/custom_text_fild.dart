@@ -68,7 +68,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        /*Text(
             widget.label,
             style: GoogleFonts.poppins(
               fontSize: 16.sp,
@@ -77,7 +77,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               color: const Color(0xFF6C6C6C),
             )
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 8),*/
         TextFormField(
           controller: widget.controller,
           // Use the state variable for obscureText, which is controlled by the toggle
@@ -92,6 +92,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
           decoration: InputDecoration(
             hintText: widget.hintText,
             isDense: true,
+            filled: true,                          // ✅ enable background fill
+            fillColor: Colors.white,              // ✅ set background color to white
             contentPadding: const EdgeInsets.symmetric(
               vertical: 14.0,
               horizontal: 16.0,
@@ -107,13 +109,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                  color: AppColors.textFieldBorder
+                  color: Color(0xFFE2E8F0),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                  color: AppColors.textFieldBorder
+                color: Color(0xFFE2E8F0),
               ),
             ),
             focusedBorder: OutlineInputBorder(

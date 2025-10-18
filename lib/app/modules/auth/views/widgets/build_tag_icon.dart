@@ -11,6 +11,6 @@ Widget buildTagIcon(String imagePath) {
       color: Color(0xFFEEEDFF),
       borderRadius: BorderRadius.circular(10.r),
     ),
-    child: Image.asset(imagePath, width: 20.w, height: 16.h,),
+    child: Image.asset(imagePath, width: 30.w, height: 30.h,),
   );
 }

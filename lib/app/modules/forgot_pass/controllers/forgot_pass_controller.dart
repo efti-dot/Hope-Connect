@@ -32,7 +32,8 @@ class ForgotPassController extends GetxController {
 
   // Method for email signup request
   Future<void> passResetEmailConfirm() async {
-    if (!passResetEmailKey.currentState!.validate()) return;  // Form validation
+    Get.toNamed(Routes.PASSRESET_OTP);
+    /*if (!passResetEmailKey.currentState!.validate()) return;  // Form validation
     isLoading.value = true;  // Start loading state
 
     try {
@@ -61,12 +62,13 @@ class ForgotPassController extends GetxController {
           backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
-    }
+    }*/
   }
 
   // Method for submit otp request
   Future<void> passResetOtpConfirm() async {
-    if (otpValue.length!=4) return;  // Form validation
+    Get.toNamed(Routes.PASSRESET_PASSWORD);  // Navigate to OTP page
+    /*if (otpValue.length!=4) return;  // Form validation
     isLoading.value = true;  // Start loading state
 
     try {
@@ -94,12 +96,14 @@ class ForgotPassController extends GetxController {
           backgroundColor: AppColors.background,"Error", 'Invalid or expired OTP', snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
-    }
+    }*/
   }
 
   // Method for password signup request
   Future<void> passResetPasswordSetup() async {
-    if (!passResetPasswordKey.currentState!.validate()) return;  // Form validation
+    Get.toNamed(Routes.PASS_RESET_SUCESS);
+
+    /*if (!passResetPasswordKey.currentState!.validate()) return;  // Form validation
     isLoading.value = true;  // Start loading state
 
     try {
@@ -114,9 +118,9 @@ class ForgotPassController extends GetxController {
       );
 
       if (response["message"] != null) {
-        /*AuthSnackbarUtils.showSuccess(
+        *//*AuthSnackbarUtils.showSuccess(
           response['message'] ?? "Verify the OTP sent to your email",
-        );*/
+        );*//*
         Future.delayed(const Duration(milliseconds: 200), () {
           Get.toNamed(Routes.PASS_RESET_SUCESS);
         });
@@ -126,7 +130,7 @@ class ForgotPassController extends GetxController {
           backgroundColor: AppColors.background,"Error", "Password Couldn't setup", snackPosition: SnackPosition.TOP);
     } finally {
       isLoading.value = false;  // End loading state
-    }
+    }*/
   }
 
 

@@ -101,7 +101,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             // Use the new prefixIcon parameter
             prefixIcon: widget.prefixIcon != null
                 ? Padding(
-              padding: EdgeInsets.only(right: 12.w, left: 12.w),
+              padding: EdgeInsets.only(right: 12.w, left: 15.w),
               child: widget.prefixIcon,
             )
                 : null,

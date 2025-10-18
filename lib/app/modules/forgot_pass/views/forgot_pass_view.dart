@@ -17,95 +17,90 @@ class ForgotPassView extends GetView<ForgotPassController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
           // print('size is: ${constraints.maxHeight} x ${constraints.maxWidth}'); // Can be removed if not needed
           return Column(
             children: [
-              // Top section (remains the same)
-              SizedBox(
-                height: 200.h, // scaled height
-                child: Stack(
-                  children: [
-                    ClipPath(
-                      clipper: BottomCurveClipper(),
-                      child: Container(color: const Color(0xFF1A237E)),
+              SafeArea(
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 18.0, top: 8),
+                    child: IconButton(
+                      icon: Icon(Icons.arrow_back_ios, color: Color(0xFFB35646), size: 20.sp),
+                      onPressed: () => Get.back(),
                     ),
-                    Align(
-                      alignment: Alignment.topCenter,
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 60.h),
-                        child: RichText(
-                          textAlign: TextAlign.center,
-                          text: TextSpan(
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 22.sp,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.22.w,
-                              height: 32.h / 22.sp,
-                            ),
-                            children: const [
-                              TextSpan(text: 'NHA Mobile Connect'),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
+              // Top section (remains the same)
+              SizedBox(height: 85,),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 30),
+
+                child: Image.asset("assets/images/home_image.png", fit: BoxFit.contain,),
+              ),
+              SizedBox(height: 50.h,),
 
               // Form & buttons (takes remaining space)
               Expanded(
-                child: Obx(() {
-                  return Stack(
-                    children: [
-                      // Form content (always present)
-                      Padding(
-                        padding: EdgeInsets.only(left: 24.w, right: 12.w),
-                        child: Column(
-                          children: [
-                            SizedBox(height: 72.h),
-                            Text(
-                              'Enter your email ',
-                              style: TextStyle(
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.bold,
+                child: Container(
+                  decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40))
+                  ),
+                  child: Obx(() {
+                    return Stack(
+                      children: [
+                        // Form content (always present)
+                        Padding(
+                          padding: EdgeInsets.only(left: 24.w, right: 12.w),
+                          child: Column(
+                            children: [
+                              SizedBox(height: 72.h),
+                              Text(
+                                'Enter your email ',
+                                style: TextStyle(
+                                  fontSize: 24.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 20.h),
-                            Form(
-                              key: controller.passResetEmailKey,
-                              child: CustomTextField(
-                                controller: controller.passResetEmailController,
-                                label: 'Email',
-                                validator: Validator.email(),
-                                hintText: 'Enter your email',
+                              SizedBox(height: 20.h),
+                              Form(
+                                key: controller.passResetEmailKey,
+                                child: CustomTextField(
+                                  prefixIcon: Icon(Icons.email_outlined),
+                                  controller: controller.passResetEmailController,
+                                  label: 'Email',
+                                  validator: Validator.email(),
+                                  hintText: 'Enter your email',
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 28.h),
-                            CustomButton(text: 'NEXT', onPressed: () {
-                              controller.passResetEmailConfirm();
-                            }),
-                          ],
-                        ),
-                      ),
-
-                      // Loading overlay (conditional)
-                      if (controller.isLoading.value) ...[
-                        Positioned.fill(
-                          child: Container(
-                            color: Colors.black.withOpacity(0.1),
+                              SizedBox(height: 28.h),
+                              CustomButton(text: 'NEXT', onPressed: () {
+                                controller.passResetEmailConfirm();
+                              }),
+                            ],
                           ),
                         ),
-                        const Center(child: CircularProgressIndicator()),
+
+                        // Loading overlay (conditional)
+                        if (controller.isLoading.value) ...[
+                          Positioned.fill(
+                            child: Container(
+                              color: Colors.black.withOpacity(0.1),
+                            ),
+                          ),
+                          const Center(child: CircularProgressIndicator()),
+                        ],
                       ],
-                    ],
-                  );
-                }),
+                    );
+                  }),
+                ),
               )
             ],
           );

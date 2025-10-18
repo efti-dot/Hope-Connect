@@ -31,9 +31,9 @@ class AuthController extends GetxController {
   @override
   void onClose() {
     // Dispose the controllers when the controller is disposed
-    regEmailController.dispose();
+    /*regEmailController.dispose();
     regPasswordController.dispose();
-    regConfirmPasswordController.dispose();
+    regConfirmPasswordController.dispose();*/
     super.onClose();
   }
 

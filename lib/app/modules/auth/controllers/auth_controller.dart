@@ -12,6 +12,7 @@ class AuthController extends GetxController {
   final regEmailController = TextEditingController();
   final regPasswordController = TextEditingController();
   final regConfirmPasswordController = TextEditingController();
+  final rememberMe = false.obs;
 
   final loginEmailController = TextEditingController();
   final loginPasswordController = TextEditingController();

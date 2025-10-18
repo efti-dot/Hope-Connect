@@ -7,11 +7,13 @@ import '../../../../core/constants/app_colors.dart';
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
+  final Color bgColor;
 
   const CustomButton({
     Key? key,
     required this.text,
     required this.onPressed,
+    this.bgColor = AppColors.buttonColor,
   }) : super(key: key);
 
   @override
@@ -21,12 +23,12 @@ class CustomButton extends StatelessWidget {
       height: 55,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.buttonColor,
+          backgroundColor: bgColor,
           foregroundColor: Color(0xFF0A0047),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(40),
             side: BorderSide(
-              color: AppColors.buttonColor,
+              color: bgColor,
               width: 1,
             ),
           ),
@@ -39,7 +41,8 @@ class CustomButton extends StatelessWidget {
             fontSize: 16.sp,
             fontWeight: FontWeight.w500,
             height: 1.6,
-            letterSpacing: 0
+            letterSpacing: 0,
+            color: Colors.white
           ),
         ),
       ),

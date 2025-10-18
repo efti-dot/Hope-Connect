@@ -21,9 +21,9 @@ class SocialLoginButton extends StatelessWidget {
       height: 55,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.background,
+          backgroundColor: Colors.white,
           foregroundColor: const Color(0xFF0A0047),
-          side: const BorderSide(color: Color(0xFF0A0047), width: 1),
+          side: const BorderSide(color: Color(0xFFCBD5E1), width: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
           ),

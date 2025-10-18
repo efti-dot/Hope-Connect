@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../modules/auth/bindings/auth_binding.dart';
 import '../modules/auth/views/auth_view.dart';
+import '../modules/auth/views/login_reg.dart';
 import '../modules/auth/views/login_view.dart';
 import '../modules/auth/views/register_email_view.dart';
 import '../modules/auth/views/register_otp_view.dart';
@@ -115,6 +116,11 @@ class AppPages {
       name: _Paths.NAVBAR,
       page: () => const BottomNavigationView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOGINREG,
+      page: () => const AuthPageView(),
+      binding: AuthBinding(),
     ),
 
   ];

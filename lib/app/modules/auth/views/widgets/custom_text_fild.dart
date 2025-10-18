@@ -8,18 +8,20 @@ class CustomTextField extends StatefulWidget {
   final String hintText;
   final bool obscureText;
   final TextEditingController? controller;
+  final Widget? prefixIcon; // <--- ADDED prefixIcon parameter
   final Widget? suffixIcon;
   final FormFieldValidator<String>? validator;
   final TextInputAction textInputAction;
-  final bool isPasswordField; // Added flag to determine if it's a password field
+  final bool isPasswordField;
 
   const CustomTextField({
     Key? key,
     required this.label,
     required this.hintText,
     this.obscureText = false,
-    this.isPasswordField = false, // Set this flag to true for password fields
+    this.isPasswordField = false,
     this.controller,
+    this.prefixIcon, // <--- ADDED prefixIcon to constructor
     this.suffixIcon,
     this.validator,
     this.textInputAction = TextInputAction.done,
@@ -35,7 +37,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   void initState() {
     super.initState();
-    _obscureText = widget.obscureText;
+    // Initialize _obscureText to true if it is explicitly a password field
+    _obscureText = widget.isPasswordField ? true : widget.obscureText;
   }
 
   void _toggleObscureText() {
@@ -44,48 +47,73 @@ class _CustomTextFieldState extends State<CustomTextField> {
     });
   }
 
+  // Helper method to get the correct suffix icon
+  Widget? _getSuffixIcon() {
+    if (widget.isPasswordField) {
+      // If it's a password field, always use the internal toggle icon
+      return IconButton(
+        icon: Icon(
+          _obscureText ? Icons.visibility_off : Icons.visibility,
+          color: Colors.grey,
+        ),
+        onPressed: _toggleObscureText,
+      );
+    }
+    // Otherwise, use the user-provided suffixIcon (which can be null)
+    return widget.suffixIcon;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          widget.label,
-          style: GoogleFonts.poppins(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w500,
-            height: 1.6,
-            color: Color(0xFF6C6C6C),
-          )
+            widget.label,
+            style: GoogleFonts.poppins(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w500,
+              height: 1.6,
+              color: const Color(0xFF6C6C6C),
+            )
         ),
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
-          obscureText: _obscureText,  // Use the state variable for obscureText
+          // Use the state variable for obscureText, which is controlled by the toggle
+          obscureText: _obscureText,
           validator: widget.validator,
           textInputAction: widget.textInputAction,
           style: GoogleFonts.inter(
-            fontWeight: FontWeight.w400,
-            fontSize: 12.sp,
-            color: Color(0xFF686F80)
+              fontWeight: FontWeight.w400,
+              fontSize: 12.sp,
+              color: const Color(0xFF686F80)
           ),
           decoration: InputDecoration(
             hintText: widget.hintText,
-            isDense: true, // reduces vertical space
+            isDense: true,
             contentPadding: const EdgeInsets.symmetric(
-              vertical: 14.0, // reduce vertical padding
+              vertical: 14.0,
               horizontal: 16.0,
             ),
+            // Use the new prefixIcon parameter
+            prefixIcon: widget.prefixIcon != null
+                ? Padding(
+              padding: EdgeInsets.only(right: 12.w, left: 8.w),
+              child: widget.prefixIcon,
+            )
+                : null,
+            prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0), // Reduces padding around prefix icon
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                color: AppColors.textFieldBorder
+                  color: AppColors.textFieldBorder
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20.0),
               borderSide: const BorderSide(
-                color: AppColors.textFieldBorder
+                  color: AppColors.textFieldBorder
               ),
             ),
             focusedBorder: OutlineInputBorder(
@@ -95,16 +123,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 width: 2.0,
               ),
             ),
-            // Show the visibility icon only if it's a password field
-            suffixIcon: widget.isPasswordField
-                ? IconButton(
-              icon: Icon(
-                _obscureText ? Icons.visibility_off : Icons.visibility,
-                color: Colors.grey,
-              ),
-              onPressed: _toggleObscureText,  // Toggle the obscureText state
-            )
-                : null,  // Don't show the suffix icon for non-password fields
+            // Use the unified suffix icon helper
+            suffixIcon: _getSuffixIcon(),
           ),
         ),
       ],

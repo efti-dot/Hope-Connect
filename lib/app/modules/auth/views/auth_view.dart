@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive/hive.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/clippers/bottom_curve_clipper.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_social_button.dart';
+import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
 
 import '../../../routes/app_pages.dart';
 import '../controllers/auth_controller.dart';
@@ -19,111 +22,120 @@ class AuthView extends GetView<AuthController> {
         return _showExitDialog(context);
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.white,
         body: Column(
           children: [
-            ClipPath(
-              clipper: BottomCurveClipper(),
-              child: Container(
-                width: double.infinity,
-                height: 296,
-                color: const Color(0xFF0A0047),
+            SizedBox(height: 85,),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(horizontal: 30),
 
-                child: FractionallySizedBox(
-                  heightFactor: 0.45, // 50% of parent height
-                  widthFactor: 0.45, // optional
-                  child: Image.asset("assets/images/home_image.png"),
-                ),
-              ),
+              child: Image.asset("assets/images/home_image.png", fit: BoxFit.contain,),
             ),
 
             const SizedBox(height: 35),
 
-            // Welcome text
-            Text(
-              "Welcome to",
-              textAlign: TextAlign.center,
-              style: GoogleFonts.merriweather(
-                fontSize: 40, // font-size: 40px
-                fontWeight: FontWeight.w700, // font-weight: 700 (bold)
-                fontStyle:
-                    FontStyle.normal, // Bold is handled by weight, not style
-                color: const Color(0xFF212121), // #212121
-                height: 1.6, // line-height: 160% → 160% of fontSize
-                letterSpacing: 0, // letter-spacing: 0%
-              ),
-            ),
+            Expanded(
+              child: Container(
 
-            const SizedBox(height: 8),
-            const Text(
-              "NHA Mobile Connect",
-              style: TextStyle(fontSize: 16, color: Colors.black54),
-            ),
+                decoration: BoxDecoration(
+                    color: AppColors.background,
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40))
+                ),
+                child: Column(
+                  children: [
+                    SizedBox(height: 20.h,),
+                    // Welcome text
+                    Text(
+                      "Welcome to",
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.merriweather(
+                        fontSize: 24, // font-size: 40px
+                        fontWeight: FontWeight.w700, // font-weight: 700 (bold)
+                        fontStyle:
+                        FontStyle.normal, // Bold is handled by weight, not style
+                        color: const Color(0xFF212121), // #212121
+                        height: 1.6, // line-height: 160% → 160% of fontSize
+                        letterSpacing: 0, // letter-spacing: 0%
+                      ),
+                    ),
 
-            const SizedBox(height: 30),
+                    const SizedBox(height: 8),
+                    Text(
+                      "NHA Mobile Connect",
+                      style: GoogleFonts.merriweather(
+                        fontSize: 18, // font-size: 40px
+                        fontWeight: FontWeight.w500, // font-weight: 700 (bold)
+                        fontStyle:
+                        FontStyle.normal, // Bold is handled by weight, not style
+                        color: const Color(0xFF212121), // #212121
+                        height: 1.6, // line-height: 160% → 160% of fontSize
+                        letterSpacing: 0, // letter-spacing: 0%
+                      ),
+                    ),
 
-            // Buttons
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30),
-              child: Column(
-                children: [
-                  CustomButton(
-                    text: "Skip Login",
-                    onPressed: () {
-                      Get.offAndToNamed(Routes.NAVBAR);
-                    },
-                  ),
-                  const SizedBox(height: 15),
-                  CustomButton(
-                    text: "Log In",
-                    onPressed: () {
-                      Get.toNamed(Routes.LOGIN);
-                    },
-                  ),
-                ],
-              ),
-            ),
+                    const SizedBox(height: 30),
 
-            const SizedBox(height: 20),
+                    // Buttons
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 30),
+                      child: Column(
+                        children: [
+                          CustomButton(
+                            bgColor: Color(0xFF5A7A8A),
+                            text: "Skip Login",
+                            onPressed: () {
+                              Get.offAndToNamed(Routes.NAVBAR);
+                            },
+                          ),
+                          const SizedBox(height: 15),
+                          CustomButton(
+                            text: "Log In",
+                            onPressed: () {
+                              Get.toNamed(Routes.LOGIN);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
 
-            // Sign up text
-            TextButton(
-              onPressed: () {
-                Get.toNamed(Routes.REGEMAIL);
-              },
-              child: const Text(
-                "Sign up with email",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF0A0047),
-                  fontWeight: FontWeight.w500,
+                    const SizedBox(height: 20),
+
+                    // Sign up text
+                    Padding(
+                      padding: EdgeInsetsGeometry.symmetric(horizontal: 30),
+                      child: Row(
+                        children: [
+                          Expanded(child: Divider()),
+                          TextButton(
+                            onPressed: () {
+                              /*Get.toNamed(Routes.REGEMAIL);*/
+                            },
+                            child: const Text(
+                              "Or login with",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Color(0xFF0A0047),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          Expanded(child: Divider())
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    Padding(
+                        padding: EdgeInsetsGeometry.symmetric(horizontal: 25.w),
+                        child: SocialLoginButton(text: 'Google', assetPath: 'assets/icons/google_icon_colored.png', onPressed: controller.googleLogin,)),
+
+                  ],
                 ),
               ),
             ),
 
-            const SizedBox(height: 20),
-
-            const Text(
-              "Or continue with",
-              style: TextStyle(color: Colors.black54),
-            ),
-
-            const SizedBox(height: 15),
-
-            // Social buttons row
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                //buildSocialButton("assets/icons/apple_icon.png"),
-                const SizedBox(width: 20),
-                GestureDetector(
-                  onTap: controller.googleLogin,
-                  child: buildSocialButton(
-                    "assets/icons/google_icon_black.png",
-                  ),
-                ),
-              ],
-            ),
           ],
         ),
       ),

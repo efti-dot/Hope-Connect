@@ -92,7 +92,7 @@ class AuthView extends GetView<AuthController> {
                           CustomButton(
                             text: "Log In",
                             onPressed: () {
-                              Get.toNamed(Routes.LOGIN);
+                              Get.toNamed(Routes.LOGINREG);
                             },
                           ),
                         ],

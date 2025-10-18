@@ -48,8 +48,13 @@ class AuthController extends GetxController {
     isLoading.value = true; // Start loading state
 
     try {
+
+      Future.delayed(const Duration(milliseconds: 500), () {
+        Get.toNamed(Routes.REGPASS); // Navigate to OTP page
+      });
+
       // Send request to API for OTP generation
-      final response = await client.post(
+      /*final response = await client.post(///todo uncomment and use this pare
         endPoint: ApiService.registerOtpRequest,
         data: {"email": regEmailController.text.trim()},
       );
@@ -61,9 +66,9 @@ class AuthController extends GetxController {
           response['message'] ?? "Verify the OTP sent to your email",
         );
         Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGOTP); // Navigate to OTP page
+          Get.toNamed(Routes.REGPASS); // Navigate to OTP page
         });
-      }
+      }*/
     } catch (e) {
       print("Signup Failed: $e");
       Get.snackbar(
@@ -119,8 +124,10 @@ class AuthController extends GetxController {
     isLoading.value = true; // Start loading state
 
     try {
+
+      Get.toNamed(Routes.REGSUCESS);
       // Send request to API for OTP generation
-      final response = await client.post(
+      /*final response = await client.post(///todo uncomment this logic
         endPoint: ApiService.registerSetPassword,
         data: {
           "email": regEmailController.text.trim(),
@@ -132,13 +139,13 @@ class AuthController extends GetxController {
       print("Signup Success: $response");
 
       if (response["message"] != null) {
-        /*AuthSnackbarUtils.showSuccess(
+        *//*AuthSnackbarUtils.showSuccess(
           response['message'] ?? "Verify the OTP sent to your email",
-        );*/
+        );*//*
         Future.delayed(const Duration(milliseconds: 200), () {
           Get.toNamed(Routes.REGSUCESS);
         });
-      }
+      }*/
     } catch (e) {
       print("Password Setup Failed: $e");
       Get.snackbar(

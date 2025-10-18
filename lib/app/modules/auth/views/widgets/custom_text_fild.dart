@@ -96,12 +96,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
             fillColor: Colors.white,              // ✅ set background color to white
             contentPadding: const EdgeInsets.symmetric(
               vertical: 14.0,
-              horizontal: 16.0,
+              horizontal: 30.0,
             ),
             // Use the new prefixIcon parameter
             prefixIcon: widget.prefixIcon != null
                 ? Padding(
-              padding: EdgeInsets.only(right: 12.w, left: 8.w),
+              padding: EdgeInsets.only(right: 12.w, left: 12.w),
               child: widget.prefixIcon,
             )
                 : null,

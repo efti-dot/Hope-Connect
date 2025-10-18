@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hive/hive.dart';
+
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_text_fild.dart';
 import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/social_login_button.dart';
@@ -116,17 +116,7 @@ class AuthPageView extends GetView<AuthController> {
           SizedBox(height: 10.h),
           // Placeholder for the Nevada Homeless Alliance Logo
           // Replace with your actual Image.asset('assets/logo.png')
-          Container(
-            width: 150.w,
-            height: 80.h,
-
-            child:  Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 30),
-
-              child: Image.asset("assets/images/home_image.png", fit: BoxFit.contain,),
-            ),
-          ),
+          Image.asset("assets/images/home_image.png", fit: BoxFit.contain, width: double.infinity, height: 100,),
         ],
       ),
     );

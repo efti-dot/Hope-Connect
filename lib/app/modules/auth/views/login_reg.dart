@@ -258,7 +258,7 @@ class AuthPageView extends GetView<AuthController> {
           text: 'Login',
           bgColor: AppColors.buttonColor,
           onPressed:(){
-            controller.isLoading.value ? null : () => controller.signInWithEmail();
+            /*controller.isLoading.value ? null : () => */controller.signInWithEmail();
 
           } ,
         ),

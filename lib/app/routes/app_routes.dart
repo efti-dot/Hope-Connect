@@ -22,6 +22,7 @@ abstract class Routes {
   static const SPLASH = _Paths.SPLASH;
   static const NAVBAR = _Paths.NAVBAR;
   static const LOGINREG = _Paths.LOGINREG;
+  static const PROFILEVIEW = _Paths.PROFILEVIEW;
 }
 
 abstract class _Paths {
@@ -44,4 +45,5 @@ abstract class _Paths {
   static const PASS_RESET_SUCESS = '/forgot-pass-sucess';
   static const SPLASH = '/splash';  static const NAVBAR = '/navbar';
   static const LOGINREG = '/login-reg';
+  static const PROFILEVIEW = '/profile-view';
 }

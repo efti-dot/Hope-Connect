@@ -7,6 +7,7 @@ import 'package:hope_connect_ai_app/app/modules/home/views/home_view.dart';
 import 'package:hope_connect_ai_app/app/modules/notification/views/notification_view.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../edit_profile/views/profile_page.dart';
 import '../views/main_home.dart';
 
 
@@ -18,7 +19,7 @@ class BottomNavController extends GetxController {
     MainHomeView(),
     HomeView(),
     NotificationView(),
-    EditProfileView(),
+    ProfileScreen(),
   ];
   final titles = [
     Text('Home', style: GoogleFonts.poppins(

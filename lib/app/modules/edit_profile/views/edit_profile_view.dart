@@ -8,6 +8,7 @@ import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custo
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_text_field.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/logout_dialog.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../auth/views/widgets/custom_button.dart';
 import '../controllers/edit_profile_controller.dart';
@@ -18,159 +19,99 @@ class EditProfileView extends GetView<EditProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
+
       appBar: AppBar(
         backgroundColor: AppColors.background,
-        title: const Text("Edit Profile"),
-        centerTitle: false,
         elevation: 0,
+        title: const Text('Edit Profile', style: TextStyle(color: Colors.black)),
+        centerTitle: true,
+        iconTheme: const IconThemeData(color: Colors.black),
       ),
-      backgroundColor: AppColors.background,
       body: SingleChildScrollView(
-        padding: EdgeInsets.only(left: 26.w, right: 26.w),
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return Center(child: Padding(padding: EdgeInsets.only(top: 50.h),child: CircularProgressIndicator()));
-          } else {
-            return Column(
-              children: [
-                // Profile Image
-                Center(
-                  child: Stack(
-                    children: [
-                      CircleAvatar(
-                        radius: 42.r,
-                        backgroundColor: Colors.grey[300],
-                        backgroundImage: controller.pickedImage.value != null
-                            ? FileImage(
-                                File(controller.pickedImage.value!.path),
-                              )
-                            : (controller
-                                          .userProfileResponse
-                                          .value
-                                          ?.profilePicture !=
-                                      null
-                                  ? NetworkImage(
-                                      'http://86.38.204.185${controller
-                                          .userProfileResponse
-                                          .value!
-                                          .profilePicture!}',
-                                    )
-                                  : null),
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 4,
-                        child: GestureDetector(
-                          onTap: () => _showImagePicker(context),
-                          child: Container(
-                            padding: const EdgeInsets.all(6),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            child: Icon(
-                              Icons.camera_alt,
-                              color: Colors.white,
-                              size: 14.sp,
-                            ),
-                          ),
+        padding: const EdgeInsets.all(20),
+        child: Form(
+          key: controller.formKey,
+          child: Column(
+            children: [
+              // Profile picture
+              Center(
+                child: Stack(
+                  children: [
+                    Obx(() => CircleAvatar(
+                      radius: 50,
+                      backgroundImage: controller.pickedImage.value != null
+                          ? FileImage(File(controller.pickedImage.value!.path)) as ImageProvider
+                          : controller.userProfileResponse.value?.profilePicture != null
+                          ? NetworkImage('http://86.38.204.185${controller.userProfileResponse.value!.profilePicture!}')
+                          : const AssetImage('assets/profile.jpg'),
+                    )),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () => _showImagePicker(context),
+                        child: const CircleAvatar(
+                          radius: 16,
+                          backgroundColor: Colors.white,
+                          child: Icon(Icons.edit, size: 18, color: Colors.black),
                         ),
                       ),
-                    ],
-                  ),
+                    )
+                  ],
                 ),
-                SizedBox(height: 20.h),
+              ),
 
-                // Fields
-                CustomTextField(
-                  hintText: controller.nameController.text.isEmpty
-                      ? "Add a name"
-                      : controller.nameController.text,
-                  prefixIcon: Icons.person_2_outlined,
-                  controller: controller.nameController,
-                ),
-                SizedBox(height: 16.h),
+              const SizedBox(height: 12),
+              Text('controller.nameController.text', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              Text('controller.emailController.text', style: const TextStyle(color: Colors.grey)),
+              const SizedBox(height: 6),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Text('Verification succeed', style: TextStyle(color: Colors.green)),
+                  SizedBox(width: 5),
+                  Icon(Icons.verified, size: 18, color: Colors.green)
+                ],
+              ),
+              const SizedBox(height: 30),
 
-                CustomTextField(
-                  hintText: controller.dobController.text.isEmpty
-                      ? "Add your date of birth"
-                      : controller.dobController.text,
-                  prefixIcon: Icons.calendar_month_outlined,
-                  controller: controller.dobController,
-                  readOnly: true,
-                  onTap: () async {
-                    DateTime? selectedDate = await showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(1900),
-                      lastDate: DateTime.now(),
-                    );
-                    if (selectedDate != null) {
-                      controller.dobController.text =
-                          "${selectedDate.month}/${selectedDate.day}/${selectedDate.year}";
-                    }
-                  },
-                ),
-                SizedBox(height: 16.h),
+              // Form Fields
+              _buildTextField(label: "Name", controller: controller.nameController),
+              _buildTextField(
+                label: "Mobile Number",
+                controller: controller.phoneController,
+                keyboardType: TextInputType.phone,
+              ),
+              _buildTextField(
+                label: "Date of Birth",
+                controller: controller.dobController,
+                readOnly: true,
+                suffixIcon: Icons.calendar_today,
+                onTap: () => _selectDate(context),
+              ),
+              _buildTextField(label: "Address", controller: controller.addressController),
+              _buildTextField(label: "Gender", controller: controller.genderController),
 
-                CustomTextField(
-                  readOnly: true,
-                  hintText: controller.emailController.text.isEmpty
-                      ? "Add your email"
-                      : controller.emailController.text,
-                  prefixIcon: Icons.email_outlined,
-                  controller: controller.emailController,
-                ),
-                SizedBox(height: 16.h),
+              const SizedBox(height: 30),
 
-                CustomTextField(
-                  prefixIcon: Icons.phone,
-                  hintText: "Add a phone number",
-                  controller: controller.phoneController,
-                  validator: phoneValidator,
-                ),
-
-                SizedBox(height: 16.h),
-
-                // Update Button
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Logout Button
-                      Expanded(
-                        child: CustomLogoutButton(
-                          onTap: () {
-                            showLogoutDialog(context, () {
-                              controller.logOut();
-                            });
-                          },
-                        ),
-                      ),
-
-                      SizedBox(width: 20.w,),
-
-                      Expanded(
-                        child: CustomButton(
-                          text: "Update",
-                          onPressed: () => controller.updateProfile(),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-
-
-              ],
-            );
-          }
-        }),
+              // Save Button
+              SizedBox(
+                width: 180.w,
+                child: Obx(() {
+                  return CustomButton(
+                    radius: 8.r,
+                    onPressed: () => controller.updateProfile(),
+                    text: controller.isUpdating.value ? 'Saving...' : 'Save',
+                  );
+                },)
+              ),
+            ],
+          ),
+        )
       ),
     );
   }
-
   void _showImagePicker(BuildContext context) {
     Get.bottomSheet(
       Container(
@@ -197,19 +138,48 @@ class EditProfileView extends GetView<EditProfileController> {
     );
   }
 
-  String? phoneValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Phone number is required';
-    }
+  Future<void> _selectDate(BuildContext context) async {
+    DateTime initialDate = DateTime.now();
+    try {
+      initialDate = DateFormat('dd MMMM, yyyy').parse(controller.dobController.text);
+    } catch (_) {}
 
-    // Regex to validate phone numbers with optional country code
-    final RegExp phoneRegExp = RegExp(
-      r'^\+?\d{1,3}[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}$',
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
     );
 
-    if (!phoneRegExp.hasMatch(value)) {
-      return 'Enter a valid phone number';
+    if (picked != null) {
+      controller.dobController.text = DateFormat('dd MMMM, yyyy').format(picked);
     }
-    return null;
+  }
+
+  Widget _buildTextField({
+    required String label,
+    required TextEditingController controller,
+    TextInputType keyboardType = TextInputType.text,
+    bool readOnly = false,
+    VoidCallback? onTap,
+    IconData? suffixIcon,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: TextFormField(
+        controller: controller,
+        keyboardType: keyboardType,
+        readOnly: readOnly,
+        onTap: onTap,
+        validator: (value) => value == null || value.isEmpty ? 'Please enter $label' : null,
+        decoration: InputDecoration(
+          labelText: label,
+          suffixIcon: suffixIcon != null ? Icon(suffixIcon) : null,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+          filled: true,
+          fillColor: Colors.white,
+        ),
+      ),
+    );
   }
 }

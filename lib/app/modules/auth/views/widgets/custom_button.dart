@@ -8,13 +8,15 @@ class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
   final Color bgColor;
+  final double radius;
 
   const CustomButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
+    this.radius = 40,
     this.bgColor = AppColors.buttonColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class CustomButton extends StatelessWidget {
           backgroundColor: bgColor,
           foregroundColor: Color(0xFF0A0047),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(40),
+            borderRadius: BorderRadius.circular(radius),
             side: BorderSide(
               color: bgColor,
               width: 1,

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:hope_connect_ai_app/app/modules/edit_profile/views/profile_page.dart';
 
 import '../modules/auth/bindings/auth_binding.dart';
 import '../modules/auth/views/auth_view.dart';
@@ -121,6 +122,11 @@ class AppPages {
       name: _Paths.LOGINREG,
       page: () => const AuthPageView(),
       binding: AuthBinding(),
+    ),
+    GetPage(
+      name: _Paths.PROFILEVIEW,
+      page: () => const ProfileScreen(),
+      binding: EditProfileBinding(),
     ),
 
   ];

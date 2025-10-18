@@ -161,6 +161,7 @@ class AuthController extends GetxController {
 
   // Method for email signup request
   Future<void> signInWithEmail() async {
+    Get.offAndToNamed(Routes.NAVBAR);
     // Get.toNamed(Routes.HOME);
     if (!signInKey.currentState!.validate()) return; // Form validation
     isLoading.value = true; // Start loading state

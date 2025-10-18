@@ -18,6 +18,11 @@ class EditProfileController extends GetxController {
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
 
+
+  final addressController = TextEditingController();
+  final genderController = TextEditingController();
+  final RxBool isUpdating = false.obs;
+  //final Rxn<File> pickedImage = Rxn<File>();
   var pickedImage = Rx<XFile?>(null); // For profile image
   final isLoading = false.obs; // Loading state
   final BaseApiClient client = BaseApiClient();
@@ -25,6 +30,7 @@ class EditProfileController extends GetxController {
 
   // For user profile response
   var userProfileResponse = Rxn<UserProfile>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   void onInit() {

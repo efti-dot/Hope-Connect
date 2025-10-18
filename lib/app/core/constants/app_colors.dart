@@ -8,6 +8,6 @@ class AppColors {
   static const text = Color(0xFF000000);
 
 
-  static const buttonColor = Color(0xFFE8B85C);
+  static const buttonColor = Color(0xFFB35646);
   static const textFieldBorder = Color(0xFF1C355E);
 }

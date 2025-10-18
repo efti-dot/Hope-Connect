@@ -24,15 +24,69 @@ class OnboardingView extends GetView<OnboardingController> {
               itemCount: controller.onboardingItems.length,
               itemBuilder: (context, index) {
                 final item = controller.onboardingItems[index];
-                return OnboardingPage(item: item);
+                return OnboardingPage(item: item, index: index);
               },
             ),
           ),
-          _buildIndicator(),
-          _buildContinueButton(),
+          Container(
+            padding: EdgeInsets.only(left: 20),
+            width: double.infinity,
+            height: 100.h,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildIndicator(),
+                //_buildContinueButton(),
+                Spacer(),
+                Obx(
+                      () => Container(
+                        margin: const EdgeInsets.all(20),
+                        child: _nextButton(controller.currentPage.value==2, controller.nextPage)
+
+                        /*CustomButton(
+                          text: controller.currentPage.value ==
+                              controller.onboardingItems.length - 1
+                              ? "Get Started"
+                              : ">",
+                          onPressed: controller.nextPage,
+                        ),*/
+                      ),
+                ),
+
+              ],
+            ),
+          ),
+
           const SizedBox(height: 20),
         ],
       ),
+    );
+  }
+  Widget _nextButton(bool isLastPage, VoidCallback onPressed,){
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.buttonColor,
+        foregroundColor: Color(0xFF0A0047),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(40),
+          side: BorderSide(
+            color: AppColors.buttonColor,
+            width: 1,
+          ),
+        ),
+        elevation: 0,
+      ),
+      onPressed: onPressed,
+      child: isLastPage?Text(
+        'Get Started',
+        style: GoogleFonts.poppins(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w500,
+            height: 1.6,
+            letterSpacing: 0,
+          color: Colors.white
+        ),
+      ):Icon(Icons.navigate_next, color: Colors.white,),
     );
   }
 
@@ -40,71 +94,33 @@ class OnboardingView extends GetView<OnboardingController> {
     return Obx(
       () => Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(
-          controller.onboardingItems.length,
-          (index) {
-            bool isCurrent = controller.currentPage.value == index;
-            return AnimatedContainer(
-              duration: Duration(microseconds: 600),
-            width: isCurrent?25:8,
+        children: List.generate(controller.onboardingItems.length, (index) {
+          bool isCurrent = controller.currentPage.value == index;
+          return AnimatedContainer(
+            duration: Duration(microseconds: 600),
+            width: isCurrent ? 25 : 8,
             height: 8,
             margin: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(isCurrent?10.r:100.r),
-              color: isCurrent
-                  ? AppColors.buttonColor
-                  : Colors.grey[300],
+              borderRadius: BorderRadius.circular(isCurrent ? 10.r : 100.r),
+              color: isCurrent ? AppColors.buttonColor : Colors.grey[300],
             ),
           );
-          },
-        ),
+        }),
       ),
     );
   }
 
-  Widget _buildContinueButton() {
-    return Obx(
-      () => Container(
-        margin: const EdgeInsets.all(20),
-        width: double.infinity,
-        child: CustomButton(
-          text:
-              controller.currentPage.value ==
-                  controller.onboardingItems.length - 1
-              ? "Get Started"
-              : "Continue",
-          onPressed: controller.nextPage,
-        ),
-
-        /*ElevatedButton(
-          onPressed: controller.nextPage,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.blue,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-          child: Text(
-            controller.currentPage.value == controller.onboardingItems.length - 1
-                ? "Get Started"
-                : "Continue",
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),*/
-      ),
-    );
-  }
+  /*Widget _buildContinueButton() {
+    return
+  }*/
 }
 
 class OnboardingPage extends StatelessWidget {
   final OnboardingItem item;
+  final int index;
 
-  const OnboardingPage({super.key, required this.item});
+  const OnboardingPage({super.key, required this.item, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -114,46 +130,50 @@ class OnboardingPage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ClipPath(
-              clipper: OnboardingClipper(),
+              clipper: index==0?OnboardingClipper():index==1?OnboardingClipperTwo():OnboardingClipperThree(),
               child: Container(
                 width: double.infinity,
                 height: constraints.maxHeight * .6,
                 decoration: BoxDecoration(
-                  image: DecorationImage(image: AssetImage(item.imagePath), fit: BoxFit.fill),
+                  image: DecorationImage(
+                    image: AssetImage(item.imagePath),
+                    fit: BoxFit.fill,
+                  ),
                 ),
               ),
             ),
             Expanded(
               child: Padding(
-                padding: EdgeInsetsGeometry.only(left: 26.w, right: 26.w, bottom: 14.h, top: 36.h),
+                padding: EdgeInsetsGeometry.only(
+                  left: 26.w,
+                  right: 26.w,
+                  bottom: 14.h,
+                  top: 36.h,
+                ),
                 child: Column(
                   children: [
-                    Spacer(flex: 1,),
+                    Spacer(flex: 1),
                     Text(
                       item.title,
-                      style:GoogleFonts.poppins(
+                      style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 20.sp,
                         letterSpacing: 0,
                         color: Color(0xFF212121),
                         height: 1.5,
                       ),
-                      textAlign: TextAlign.center,
+                      textAlign: TextAlign.start,
                     ),
-                    SizedBox(height: 16.h,),
+                    SizedBox(height: 16.h),
 
-                    Text(
-                      item.description,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 12.sp,
-                        letterSpacing: 0,
-                        color: Color(0xFF6C6C6C),
-                        height: 1.5,
+                    RichText(
+                      textAlign: TextAlign.start,
+                      text: TextSpan(
+                        children: _buildRichDescription(item.description),
                       ),
-                      textAlign: TextAlign.center,
                     ),
-                    Spacer(flex: 1,),
+
+                    Spacer(flex: 1),
                   ],
                 ),
               ),
@@ -162,5 +182,59 @@ class OnboardingPage extends StatelessWidget {
         );
       },
     );
+  }
+
+  List<InlineSpan> _buildRichDescription(String rawText) {
+    final lines = rawText.trim().split('\n');
+
+    List<InlineSpan> spans = [];
+
+    for (String line in lines) {
+      if (line.trim().startsWith('*')) {
+        final bulletText = line.trim().substring(1).trim();
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.top,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8.0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    '• ',
+                    style: TextStyle(fontSize: 12), // match size to your style
+                  ),
+                  Expanded(
+                    child: Text(
+                      bulletText,
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 12.sp,
+                        color: const Color(0xFF6C6C6C),
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      } else {
+        spans.add(
+          TextSpan(
+            text: '$line\n\n',
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w400,
+              fontSize: 12.sp,
+              color: const Color(0xFF6C6C6C),
+              height: 1.5,
+            ),
+          ),
+        );
+      }
+    }
+
+    return spans;
   }
 }

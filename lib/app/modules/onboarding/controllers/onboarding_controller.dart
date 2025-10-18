@@ -16,19 +16,25 @@ class OnboardingController extends GetxController {
 
   final List<OnboardingItem> onboardingItems = [
     OnboardingItem(
-      title: "We'll Connect You to What You Need",
-      description: "Easily search for food, shelter, medical, and other services near you—all in one place.",
-      imagePath: ImagePath.onboardingImageOne,
+      title: "Connect to services when you need it.",
+      description: "Easily search for food, shelter, and medical services near you—all in one place.",
+      imagePath: ImagePath.onboardingImage,
     ),
     OnboardingItem(
-      title: "Find the Right Help, Right Now",
-      description: "Instantly find essential services when you need them most.",
-      imagePath: ImagePath.onboardingImageTwo,
+      title: "We care about your safety and privacy!",
+      description: '''This app does not collect personal information unless you choose to share it with us.
+    *We Do Not track your location.
+    *We do not share your data with the government, police, or immigration services.
+    *You can use the app without logging in.''',
+      imagePath: ImagePath.onboardingImage,
     ),
     OnboardingItem(
       title: "Your Guide to Local Services, Simplified",
-      description: "Instantly find essential services when you need them most.",
-      imagePath: ImagePath.onboardingImageThree,
+      description: '''Find help your way. You can:
+*See a list of all services near you
+*Connect with a helper using ChatConnect
+*Get emergency help fast''',
+      imagePath: ImagePath.onboardingImage,
     ),
   ];
 

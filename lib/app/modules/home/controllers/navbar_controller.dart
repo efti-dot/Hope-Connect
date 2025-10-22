@@ -9,6 +9,7 @@ import 'package:hope_connect_ai_app/app/modules/notification/views/notification_
 import '../../../core/constants/app_constants.dart';
 import '../../edit_profile/views/profile_page.dart';
 import '../views/main_home.dart';
+import '../views/map_view.dart';
 
 
 class BottomNavController extends GetxController {
@@ -17,7 +18,7 @@ class BottomNavController extends GetxController {
   int currentIndex = 0;
   final screens = [
     MainHomeView(),
-    HomeView(),
+    ServicesPage(),
     NotificationView(),
     ProfileScreen(),
   ];

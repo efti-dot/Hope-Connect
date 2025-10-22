@@ -31,7 +31,7 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.SPLASH;///todo make it splash
+  static const INITIAL = Routes.NAVBAR;///todo make it splash
 
 
   static final routes = [

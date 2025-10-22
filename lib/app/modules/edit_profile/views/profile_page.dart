@@ -16,7 +16,10 @@ class ProfileScreen extends GetView<EditProfileController> {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F1E8), // Light beige
       appBar: AppBar(
-        leading: Icon(Icons.arrow_back_ios_new),
+        leading: InkWell(
+          onTap: ()=>Get.back(),
+          child: Icon(Icons.arrow_back_ios_new),
+        ),
         backgroundColor: AppColors.background,
         centerTitle: true,
         title: Text('Profile', style: GoogleFonts.poppins(
@@ -86,14 +89,15 @@ class ProfileScreen extends GetView<EditProfileController> {
                 icon: Icons.edit,
                 label: 'Edit profile information',
                 onTap: (){
-                  print('fuck you ');
                   Get.toNamed(Routes.EDIT_PROFILE);
                 },
               ),
               ProfileActionButton(
                 icon: Icons.location_on_outlined,
                 label: 'Saved Locations',
-                onTap: (){},
+                onTap: (){
+                  Get.toNamed(Routes.SAVEDLOCATION);
+                },
               ),
               ProfileActionButton(
                 icon: Icons.lock_outline,

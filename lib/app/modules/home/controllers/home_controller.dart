@@ -56,6 +56,19 @@ class HomeController extends GetxController {
     }
   }
 
+
+
+  var savedLocations = <String>[
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas"
+  ].obs;
+
+  void deleteLocation(int index) {
+    savedLocations.removeAt(index);
+  }
+
   @override
   void onClose() {
     textController.dispose();

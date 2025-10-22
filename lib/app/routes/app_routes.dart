@@ -3,7 +3,7 @@ part of 'app_pages.dart';
 
 abstract class Routes {
   Routes._();
-  static const HOME = _Paths.HOME;
+  static const CHATPAGE = _Paths.CHATPAGE;
   static const AUTH = _Paths.AUTH;
   static const LOGIN = _Paths.LOGIN;
   static const REGEMAIL = _Paths.REGEMAIL;
@@ -22,12 +22,14 @@ abstract class Routes {
   static const SPLASH = _Paths.SPLASH;
   static const NAVBAR = _Paths.NAVBAR;
   static const LOGINREG = _Paths.LOGINREG;
+  static const CHATHISTORY = _Paths.CHATHISTORY;
   static const PROFILEVIEW = _Paths.PROFILEVIEW;
+  static const SAVEDLOCATION = _Paths.SAVEDLOCATION;
 }
 
 abstract class _Paths {
   _Paths._();
-  static const HOME = '/home';
+  static const CHATPAGE = '/home';
   static const AUTH = '/auth';
   static const LOGIN = '/login';
   static const REGEMAIL = '/register_email';
@@ -46,4 +48,6 @@ abstract class _Paths {
   static const SPLASH = '/splash';  static const NAVBAR = '/navbar';
   static const LOGINREG = '/login-reg';
   static const PROFILEVIEW = '/profile-view';
+  static const CHATHISTORY = '/chat-history';
+  static const SAVEDLOCATION = '/saved-location';
 }

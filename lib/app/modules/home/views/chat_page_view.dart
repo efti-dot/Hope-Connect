@@ -1,4 +1,4 @@
-// lib/app/modules/home/views/home_view.dart
+// lib/app/modules/home/views/chat_page_view.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,8 +17,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../utils/address_utils.dart';
 
-class HomeView extends GetView<HomeController> {
-  const HomeView({super.key});
+class ChatPageView extends GetView<HomeController> {
+  const ChatPageView({super.key});
 
 
   @override
@@ -39,7 +39,75 @@ class HomeView extends GetView<HomeController> {
               ),
               child: Column(
                 children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Row(
 
+                          children: [
+                            Container(
+                              width: 44.w,
+                              height: 44.h,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                              ),
+                              child: Image.asset(
+                                ImagePath.chatBotIcon,
+                                width: 24.w,
+                                height: 24.h,
+                              ),
+                            ),
+                            SizedBox(width: 12.w),
+                            // Title and active status
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Connect AI',
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.6,
+                                    letterSpacing: 0,
+                                    color: const Color(0xFF202325),
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    Container(
+                                      width: 8,
+                                      height: 8,
+                                      decoration: const BoxDecoration(
+                                        color: Color(0xFF7DDE86),
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    SizedBox(width: 4.w),
+                                    Text(
+                                      'Always active',
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.w400,
+                                        letterSpacing: 0,
+                                        color: const Color(0xFF72777A),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                          mainAxisAlignment: MainAxisAlignment.center,
+                        ),
+                      ),
+                      InkWell(
+                        onTap: ()=>Get.toNamed(Routes.CHATHISTORY),
+                        child: Image.asset('assets/icons/chat_history.png'),
+                      )
+                    ],
+                  ),
 
                   // Body section
                   Expanded(

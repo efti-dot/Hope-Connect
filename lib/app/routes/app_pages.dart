@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/profile_page.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/saved_location.dart';
 
 import '../modules/auth/bindings/auth_binding.dart';
 import '../modules/auth/views/auth_view.dart';
@@ -17,7 +18,8 @@ import '../modules/forgot_pass/views/forgot_pass_view.dart';
 import '../modules/forgot_pass/views/forot_pass_otp.dart';
 import '../modules/forgot_pass/views/sucess.dart';
 import '../modules/home/bindings/home_binding.dart';
-import '../modules/home/views/home_view.dart';
+import '../modules/home/views/chat_history.dart';
+import '../modules/home/views/chat_page_view.dart';
 import '../modules/home/views/navbar_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
 import '../modules/notification/views/notification_view.dart';
@@ -68,8 +70,18 @@ class AppPages {
     ),
 
     GetPage(
-      name: _Paths.HOME,
-      page: () => const HomeView(),
+      name: _Paths.CHATPAGE,
+      page: () => const ChatPageView(),
+      binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHATHISTORY,
+      page: () => const ChatHistory(),
+      binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.SAVEDLOCATION,
+      page: () => SavedLocation(),
       binding: HomeBinding(),
     ),
 

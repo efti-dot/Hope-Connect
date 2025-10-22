@@ -60,7 +60,7 @@ class BottomNavigationView extends StatelessWidget {
                   type: BottomNavigationBarType.fixed,
                   selectedFontSize: 11.sp,
                   unselectedFontSize: 11.sp,
-                  backgroundColor: Colors.white,
+                  backgroundColor: Color(0xFFFAFAFA),
                   selectedItemColor: Color(0xFFB35646),
                   unselectedItemColor: Color(0xFF4D5166),
                   showSelectedLabels: true,

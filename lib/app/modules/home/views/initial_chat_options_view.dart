@@ -16,7 +16,6 @@ class InitialChatOptionsView extends StatelessWidget {
       'Locate nearby shelters',
     ];
 
-
     return Center(
       child: SingleChildScrollView(
         child: Column(
@@ -44,22 +43,28 @@ class InitialChatOptionsView extends StatelessWidget {
                           horizontal: 24.w,
                           vertical: 12.h,
                         ),
-                        side: const BorderSide(color: Color(0xFF72777A)),
+                        backgroundColor: Colors.white,
+                        side: BorderSide(color: Color(0xFF72777A).withOpacity(.1)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20.w),
                         ),
                       ),
-                      child: Text(
-                        prompt,
-                        style: GoogleFonts.poppins(
-                          fontSize: 14.sp,
-                          color: const Color(0xFF202325),
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          //Image.asset(icon),
+                          Text(
+                            prompt,
+                            style: GoogleFonts.poppins(
+                              fontSize: 14.sp,
+                              color: const Color(0xFF202325),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                )
-                .toList(),
+                ),
           ],
         ),
       ),

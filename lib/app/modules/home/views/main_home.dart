@@ -10,6 +10,7 @@ import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controll
 import 'package:hope_connect_ai_app/app/modules/home/views/favourite_screen_view.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../routes/app_pages.dart';
 import '../controllers/favorite_controller.dart';
 import '../controllers/home_controller.dart';
 import '../hive_database/favorite_location.dart';
@@ -219,7 +220,7 @@ class MainHomeView extends GetView<HomeController> {
                         ),
                       ),
                       Text(
-                        'world',
+                        'Arisa',
                         style: GoogleFonts.poppins(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w600,
@@ -230,13 +231,17 @@ class MainHomeView extends GetView<HomeController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                   ),
                 ),
-                CircleAvatar(
-                  radius: 25,
-                  backgroundColor: Colors.white,
-                  child: const CircleAvatar(
-                    radius: 30,
-                    backgroundImage: AssetImage(
-                      'assets/images/profile_avatar.png',
+                InkWell(
+
+                  onTap: ()=>Get.toNamed(Routes.PROFILEVIEW),
+                  child: CircleAvatar(
+                    radius: 25,
+                    backgroundColor: Colors.white,
+                    child: const CircleAvatar(
+                      radius: 30,
+                      backgroundImage: AssetImage(
+                        'assets/images/profile_pic.png',
+                      ),
                     ),
                   ),
                 ),

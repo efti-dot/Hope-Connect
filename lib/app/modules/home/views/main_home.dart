@@ -38,117 +38,125 @@ class MainHomeView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildTopSection(),
-          SizedBox(height: 20.h),
-          Padding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTopSection(),
+        Expanded(
+          
+          child: SingleChildScrollView(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'We are here to help',
-                  style: GoogleFonts.poppins(
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF0C0722),
-                  ),
-                ),
-                SizedBox(height: 12.h),
-                SizedBox(
-                  height: 148.h,
-                  width: double.infinity,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: features.length,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        margin: EdgeInsets.only(right: 10.w),
-                        width: 116.w,
-                        height: 145.h,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12.sp,
-                          vertical: 18.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14.r),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Color(0xFFD9D9D9)),
-                              ),
-                              padding: EdgeInsets.all(3.sp),
-                              height: 45.sp,
-                              width: 45.sp,
-                              child: Image.asset(features[index].icon),
-                            ),
-                            Spacer(),
-                            Text(
-                              features[index].title,
-                              style: GoogleFonts.notoSans(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 14.sp,
-                                //height: 18.sp,
-                                //letterSpacing: -5.sp,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                SizedBox(height: 10.h),
-
-                Text(
-                  'Alerts',
-                  style: GoogleFonts.poppins(
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF0C0722),
-                  ),
-                ),
-
-                SizedBox(height: 12.h),
-
-                WeatherAlertCard(),
-                SizedBox(height: 10.h),
-                Text(
-                  'Need Emergency help?',
-                  style: GoogleFonts.poppins(
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF0C0722),
-                  ),
-                ),
-                SizedBox(height: 10.h),
-                _buildCard(
-                  'assets/icons/all-time.png',
-                  '24/7 Hotline',
-                  'Reach out anytime for support',
-                ),
-                SizedBox(height: 10.h),
-                _buildCard(
-                  'assets/icons/phone-fill.png',
-                  'Local outreach team',
-                  'Connect with your local agency',
-                ),
                 SizedBox(height: 20.h),
+                Padding(
+                  padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'We are here to help',
+                        style: GoogleFonts.poppins(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0C0722),
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      SizedBox(
+                        height: 148.h,
+                        width: double.infinity,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: features.length,
+                          itemBuilder: (context, index) {
+                            return Container(
+                              margin: EdgeInsets.only(right: 10.w),
+                              width: 116.w,
+                              height: 145.h,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.sp,
+                                vertical: 18.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(14.r),
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(color: Color(0xFFD9D9D9)),
+                                    ),
+                                    padding: EdgeInsets.all(3.sp),
+                                    height: 45.sp,
+                                    width: 45.sp,
+                                    child: Image.asset(features[index].icon),
+                                  ),
+                                  Spacer(),
+                                  Text(
+                                    features[index].title,
+                                    style: GoogleFonts.notoSans(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 14.sp,
+                                      //height: 18.sp,
+                                      //letterSpacing: -5.sp,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 10.h),
+            
+                      Text(
+                        'Alerts',
+                        style: GoogleFonts.poppins(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0C0722),
+                        ),
+                      ),
+            
+                      SizedBox(height: 12.h),
+            
+                      WeatherAlertCard(),
+                      SizedBox(height: 10.h),
+                      Text(
+                        'Need Emergency help?',
+                        style: GoogleFonts.poppins(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0C0722),
+                        ),
+                      ),
+                      SizedBox(height: 10.h),
+                      _buildCard(
+                        'assets/icons/all-time.png',
+                        '24/7 Hotline',
+                        'Reach out anytime for support',
+                      ),
+                      SizedBox(height: 10.h),
+                      _buildCard(
+                        'assets/icons/phone-fill.png',
+                        'Local outreach team',
+                        'Connect with your local agency',
+                      ),
+                      SizedBox(height: 20.h),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        
+      ],
     );
   }
 

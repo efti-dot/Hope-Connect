@@ -42,7 +42,7 @@ class BottomNavigationView extends StatelessWidget {
               ),
               child: Container(
                 decoration: BoxDecoration(
-                  color: AppColors.background,
+                  color: Colors.white,
                   boxShadow: [
                     BoxShadow(
                       offset: Offset(0, 3),
@@ -60,9 +60,9 @@ class BottomNavigationView extends StatelessWidget {
                   type: BottomNavigationBarType.fixed,
                   selectedFontSize: 11.sp,
                   unselectedFontSize: 11.sp,
-                  backgroundColor: AppColors.background,
-                  selectedItemColor: Color(0xFF0B054C),
-                  unselectedItemColor: Color(0xFFA3A5B0),
+                  backgroundColor: Colors.white,
+                  selectedItemColor: Color(0xFFB35646),
+                  unselectedItemColor: Color(0xFF4D5166),
                   showSelectedLabels: true,
                   showUnselectedLabels: true,
                   currentIndex: bottomNavController.currentIndex,
@@ -71,34 +71,34 @@ class BottomNavigationView extends StatelessWidget {
                     BottomNavigationBarItem(
                       activeIcon: Padding(
                         padding: EdgeInsets.only(top: 8.sp),
-                        child: Image.asset('assets/images/ic_home.png', color: Color(0xFF0B054C)),
+                        child: Image.asset('assets/icons/home_icon.png', color: Color(0xFFB35646)),
                       ),
-                      icon: Image.asset('assets/images/ic_home.png', color: Color(0xFFA3A5B0)),
+                      icon: Image.asset('assets/icons/home_icon.png', color: Color(0xFF4D5166)),
                       label: "Home", // This is where the label should be
                     ),
                     BottomNavigationBarItem(
                       activeIcon: Padding(
                         padding: EdgeInsets.only(top: 8.sp),
-                        child: Image.asset('assets/images/ic_chatbot.png', color: Color(0xFF0B054C)),
+                        child: Image.asset('assets/icons/service_icon.png', color: Color(0xFFB35646)),
                       ),
-                      icon: Image.asset('assets/images/ic_chatbot.png', color: Color(0xFFA3A5B0)),
-                      label: "Chatbot", // This is where the label should be
+                      icon: Image.asset('assets/icons/service_icon.png', color: Color(0xFF4D5166)),
+                      label: "Service", // This is where the label should be
                     ),
                     BottomNavigationBarItem(
                       activeIcon: Padding(
                         padding: EdgeInsets.only(top: 8.sp),
-                        child: Image.asset('assets/images/ic_notification.png', color: Color(0xFF0B054C)),
+                        child: Image.asset('assets/icons/alert_icon.png', color: Color(0xFFB35646)),
                       ),
-                      icon: Image.asset('assets/images/ic_notification.png', color: Color(0xFFA3A5B0)),
+                      icon: Image.asset('assets/icons/alert_icon.png', color: Color(0xFF4D5166)),
                       label: "Alert", // This is where the label should be
                     ),
                     BottomNavigationBarItem(
                       activeIcon: Padding(
                         padding: EdgeInsets.only(top: 8.sp),
-                        child: Image.asset('assets/images/ic_profile_bottom.png', color: Color(0xFF0B054C)),
+                        child: Image.asset('assets/icons/chat_icon.png', color: Color(0xFFB35646)),
                       ),
-                      icon: Image.asset('assets/images/ic_profile_bottom.png', color: Color(0xFFA3A5B0)),
-                      label: "Profile", // This is where the label should be
+                      icon: Image.asset('assets/icons/chat_icon.png', color: Color(0xFF4D5166)),
+                      label: "Chat", // This is where the label should be
                     ),
                   ],
                 )

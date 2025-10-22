@@ -1,15 +1,12 @@
 import 'package:get/get.dart';
-import 'package:hope_connect_ai_app/app/core/http_client/client.dart';
-import '../../../core/constants/api_class.dart';
 import 'package:intl/intl.dart';
-
 import '../../../core/constants/app_colors.dart';
 
 class NotificationController extends GetxController {
   final isLoading = false.obs;
-  final client = BaseApiClient();
+  // final client = BaseApiClient(); // Uncomment later when using API
   var notifications = <Event>[].obs;
-  var groupedNotifications = <String, List<Event>>{}.obs; // To hold grouped notifications
+  var groupedNotifications = <String, List<Event>>{}.obs;
 
   @override
   void onInit() {
@@ -19,19 +16,50 @@ class NotificationController extends GetxController {
 
   Future<void> fetchNotifications() async {
     isLoading.value = true;
+    await Future.delayed(const Duration(seconds: 1)); // simulate loading
+
     try {
-      final response = await client.get(endPoint: ApiService.requestAlerts);
-      if (response['results'] != null) {
-        final eventResponse = EventResponse.fromJson(response);
-        notifications.value = eventResponse.results;
-        groupNotificationsByDate(); // Group notifications by date
-      } else {
-        Get.snackbar(
-          backgroundColor: AppColors.background,"Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
-      }
+      // 🔹 FAKE API RESPONSE
+      final response = {
+        "results": [
+          {
+            "headline": "Severe weather warning",
+            "description":
+            "Heavy rain and thunderstorms expected this afternoon. Stay safe and find a warm shelter!",
+            "created_at": DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
+          },
+          {
+            "headline": "New food pop-up nearby!",
+            "description":
+            "Come grab a hot meal today at Central Park, near the East Entrance. Available until 3:00 PM!",
+            "created_at": DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
+          },
+          {
+            "headline": "Community gathering",
+            "description":
+            "Join our social event this weekend at Riverside Hall to connect with your neighbors.",
+            "created_at": DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+          },
+          {
+            "headline": "Fresh meals available!",
+            "description":
+            "Stop by Riverside Park near the West Pavilion today until 3:00 PM for a warm, nutritious meal.",
+            "created_at": DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
+          },
+        ]
+      };
+
+      // Parse fake response
+      final eventResponse = EventResponse.fromJson(response);
+      notifications.value = eventResponse.results;
+      groupNotificationsByDate();
     } catch (e) {
       Get.snackbar(
-          backgroundColor: AppColors.background,"Error", "Failed to fetch notifications", snackPosition: SnackPosition.TOP);
+        "Error",
+        "Failed to fetch notifications: $e",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -44,28 +72,30 @@ class NotificationController extends GetxController {
     for (var notification in notifications) {
       String dateCategory = getDateCategory(notification.createdAt);
       if (grouped.containsKey(dateCategory)) {
-        grouped[dateCategory]?.add(notification);
+        grouped[dateCategory]!.add(notification);
       } else {
         grouped[dateCategory] = [notification];
       }
     }
 
-    groupedNotifications.value = grouped; // Update grouped notifications
+    groupedNotifications.value = grouped;
   }
 
-  // Function to categorize dates
   String getDateCategory(DateTime createdAt) {
     final now = DateTime.now();
     final difference = now.difference(createdAt);
+
     if (difference.inDays == 0) {
       return 'Today';
     } else if (difference.inDays == 1) {
       return 'Yesterday';
     } else {
-      return DateFormat('MMM dd, yyyy').format(createdAt); // e.g., Sep 23, 2025
+      return DateFormat('MMM dd, yyyy').format(createdAt);
     }
   }
 }
+
+// ------------------ Models ------------------
 
 class EventResponse {
   final List<Event> results;
@@ -84,7 +114,11 @@ class Event {
   final String description;
   final DateTime createdAt;
 
-  Event({required this.headline, required this.description, required this.createdAt});
+  Event({
+    required this.headline,
+    required this.description,
+    required this.createdAt,
+  });
 
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(

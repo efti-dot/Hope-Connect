@@ -48,7 +48,7 @@ final List<CategoryItem> categories = [
     backgroundColor: const Color(0xFF5C6BC0), // Blue-Grey/Purple
     iconColor: const Color(0xFF3949AB), // Darker Blue-Grey
   ),
-    CategoryItem(
+  CategoryItem(
     title: 'Finding\nClean Water',
     icon: Icons.water_drop,
     backgroundColor: const Color(0xFF26C6DA), // Cyan
@@ -64,61 +64,172 @@ final List<CategoryItem> categories = [
 
 class MainHomeView extends GetView<HomeController> {
   MainHomeView({super.key});
-  final FavoritesController favoritesController = Get.put(FavoritesController());
+
+  final FavoritesController favoritesController = Get.put(
+    FavoritesController(),
+  );
+
   @override
   Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: double.infinity,
+          height: 190.h,
+          child: Stack(
+            children: [
+              // Background image
+              Positioned.fill(
+                child: Image.asset(
+                  'assets/mountain.jpg', // replace with your image asset
+                  fit: BoxFit.cover,
+                ),
+              ),
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Padding(
-        padding: EdgeInsetsGeometry.only(left: 15.w, right: 15.w, top: 20.h),
+              // Purple curved overlay (approximation)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  height: 150,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color.fromARGB(90, 130, 0, 150),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              // Content
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 50),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "Welcome Back,",
+                      style: TextStyle(
+                        fontSize: 22,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      "Isabella",
+                      style: TextStyle(
+                        fontSize: 26,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const Spacer(),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Text(
+                        "“Connections are here whenever you need”",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.9),
+                          fontSize: 18,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Profile photo (top right)
+              Positioned(
+                top: 60,
+                right: 20,
+                child: CircleAvatar(
+                  radius: 32,
+                  backgroundColor: Colors.white,
+                  child: const CircleAvatar(
+                    radius: 30,
+                    backgroundImage: AssetImage('assets/isabella.jpg'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        _buildTopSection(),
+        //FavoritesScreen(),
+        //SizedBox(height: 45.sp),
+        /*_buildHeader(),
+
+          _buildViewToggle(),
+          Expanded(child: _buildFavoritesList()),
+          Text(
+            'We are here for helps',
+            textAlign: TextAlign.start,
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w500,
+              fontSize: 14.sp,
+              letterSpacing: .5,
+            ),
+          ),
+          SizedBox(height: 10.h),
+          SizedBox(
+            height: 110, // Set a fixed height for the horizontal list
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              // Key property for horizontal layout
+              itemCount: categories.length,
+              // Add padding only to the outside edges
+              //padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              itemBuilder: (context, index) {
+                return InkWell(
+                  onTap: () async {
+                    final nav = Get.put(BottomNavController());
+                    nav.changeIndex(1);
+                    await Future.delayed(const Duration(milliseconds: 50)); // let Home tab mount
+                    controller.handleInitialPrompt(categories[index].title);
+                  },
+
+                  child: CategoryCard(item: categories[index]),
+                );
+              },
+            ),
+          ),*/
+      ],
+    );
+  }
+
+  Widget _buildTopSection() {
+    return Container(
+      height: 195.h,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(20.r),
+          bottomRight: Radius.circular(20.r),
+        ),
+        image: DecorationImage(
+          image: AssetImage('assets/images/status_bar.png'),
+        ),
+      ),
+      child: SafeArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            //FavoritesScreen(),
-            //SizedBox(height: 45.sp),
-            _buildHeader(),
-
-            _buildViewToggle(),
-            Expanded(child: _buildFavoritesList()),
-            Text(
-              'We are here for helps',
-              textAlign: TextAlign.start,
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w500,
-                fontSize: 14.sp,
-                letterSpacing: .5,
-              ),
-            ),
-            SizedBox(height: 10.h),
-            SizedBox(
-              height: 110, // Set a fixed height for the horizontal list
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                // Key property for horizontal layout
-                itemCount: categories.length,
-                // Add padding only to the outside edges
-                //padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                itemBuilder: (context, index) {
-                  return InkWell(
-                    onTap: () async {
-                      final nav = Get.put(BottomNavController());
-                      nav.changeIndex(1);
-                      await Future.delayed(const Duration(milliseconds: 50)); // let Home tab mount
-                      controller.handleInitialPrompt(categories[index].title);
-                    },
-
-                    child: CategoryCard(item: categories[index]),
-                  );
-                },
-              ),
-            ),
+            Row(children: [Column(children: [])]),
           ],
         ),
       ),
     );
   }
+
   Widget _buildHeader() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -133,13 +244,15 @@ class MainHomeView extends GetView<HomeController> {
             ),
           ),
           Spacer(),
-          Obx(() => Text(
-            '${favoritesController.filteredFavorites.length} locations',
-            style: GoogleFonts.poppins(
-              fontSize: 14.sp,
-              color: Colors.grey[600],
+          Obx(
+            () => Text(
+              '${favoritesController.filteredFavorites.length} locations',
+              style: GoogleFonts.poppins(
+                fontSize: 14.sp,
+                color: Colors.grey[600],
+              ),
             ),
-          )),
+          ),
           SizedBox(width: 8.w),
           IconButton(
             icon: Icon(Icons.clear_all, color: Colors.red[400]),
@@ -149,8 +262,6 @@ class MainHomeView extends GetView<HomeController> {
       ),
     );
   }
-
-
 
   Widget _buildViewToggle() {
     return Container(
@@ -175,11 +286,19 @@ class MainHomeView extends GetView<HomeController> {
                   SizedBox(width: 8.w),
                   _buildFilterChip('food', 'Food', Icons.restaurant_outlined),
                   SizedBox(width: 8.w),
-                  _buildFilterChip('medical', 'Medical', Icons.local_hospital_outlined),
+                  _buildFilterChip(
+                    'medical',
+                    'Medical',
+                    Icons.local_hospital_outlined,
+                  ),
                   SizedBox(width: 8.w),
                   _buildFilterChip('shelter', 'Shelter', Icons.home_outlined),
                   SizedBox(width: 8.w),
-                  _buildFilterChip('support', 'Support', Icons.support_outlined),
+                  _buildFilterChip(
+                    'support',
+                    'Support',
+                    Icons.support_outlined,
+                  ),
                 ],
               ),
             ),
@@ -254,12 +373,17 @@ class MainHomeView extends GetView<HomeController> {
     }
 
     // Sort categories for consistent order
-    final sortedCategories = groupedFavorites.keys.toList()..sort((a, b) {
-      const categoryOrder = ['food', 'medical', 'shelter', 'support'];
-      final indexA = categoryOrder.contains(a) ? categoryOrder.indexOf(a) : 999;
-      final indexB = categoryOrder.contains(b) ? categoryOrder.indexOf(b) : 999;
-      return indexA.compareTo(indexB);
-    });
+    final sortedCategories = groupedFavorites.keys.toList()
+      ..sort((a, b) {
+        const categoryOrder = ['food', 'medical', 'shelter', 'support'];
+        final indexA = categoryOrder.contains(a)
+            ? categoryOrder.indexOf(a)
+            : 999;
+        final indexB = categoryOrder.contains(b)
+            ? categoryOrder.indexOf(b)
+            : 999;
+        return indexA.compareTo(indexB);
+      });
 
     return ListView.builder(
       padding: EdgeInsets.all(16.w),
@@ -273,7 +397,10 @@ class MainHomeView extends GetView<HomeController> {
     );
   }
 
-  Widget _buildCategorySection(String category, List<FavoriteLocation> favorites) {
+  Widget _buildCategorySection(
+    String category,
+    List<FavoriteLocation> favorites,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -297,10 +424,12 @@ class MainHomeView extends GetView<HomeController> {
         ),
 
         // Category items
-        ...favorites.map((favorite) => Container(
-          margin: EdgeInsets.only(bottom: 12.h),
-          child: _buildFavoriteCard(favorite),
-        )),
+        ...favorites.map(
+          (favorite) => Container(
+            margin: EdgeInsets.only(bottom: 12.h),
+            child: _buildFavoriteCard(favorite),
+          ),
+        ),
 
         // Divider between categories (except last one)
         if (category != favorites.last.category) ...[
@@ -330,11 +459,7 @@ class MainHomeView extends GetView<HomeController> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.favorite_border,
-            size: 80.w,
-            color: Colors.grey[400],
-          ),
+          Icon(Icons.favorite_border, size: 80.w, color: Colors.grey[400]),
           SizedBox(height: 16.h),
           Text(
             'No favorites yet',
@@ -355,7 +480,7 @@ class MainHomeView extends GetView<HomeController> {
           ),
           SizedBox(height: 24.h),
           InkWell(
-            onTap: (){
+            onTap: () {
               final nav = Get.put(BottomNavController());
               nav.changeIndex(1);
             },

@@ -27,73 +27,11 @@ class BottomNavigationView extends StatelessWidget {
             return _showExitDialog(context);
           },
           child: Scaffold(
-            drawer: CustomDrawer(),
-            body: SafeArea(
-              child: Column(
-                // Title bar
-                children: [
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
-                  height: 44.h,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // This button will open the drawer
-                      Builder( // ✨ Add Builder here
-                        builder: (context) => InkWell(
-                          onTap: () async {
-                            // Use the context from the Builder to open the drawer
-                            Scaffold.of(context).openDrawer(); // ✨ Use Builder's context
-                            if (controller.isLoggedIn.value) {
-                              await controller.profileResponse();
-                            }
-                          },
-                          child: Image.asset(
-                            ImagePath.dropdownIcon,
-                            width: 44.w,
-                            height: 44.h,
-                          ),
-                        ),
-                      ),
-
-                      bottomNavController.titles[bottomNavController.currentIndex],
-                      SizedBox(width: 44.w,),
-                      // Notification and location permission buttons
-                      /*InkWell(
-                          onTap: () async {
-                            if (controller.isLoggedIn.value) {
-                              Get.toNamed(Routes.NOTIFICATION);
-                            } else {
-                              AuthSnackbarUtils.showError(
-                                'Create an account to get notifications',
-                              );
-                            }
-                          },
-                          child: Image.asset(
-                            ImagePath.bellIcon,
-                            width: 30.w,
-                            height: 30.h,
-                            color: Colors.black,
-                          ),
-                        ),*/
-                      /*SizedBox(width: 4.w),
-                        InkWell(
-                          onTap: () async {
-                            controller.userAddress = await fetchUserAddress();
-                          },
-                          child: Image.asset(
-                            ImagePath.locationIcon,
-                            width: 30.w,
-                            height: 30.h,
-                            color: Colors.black,
-                          ),
-                        ),*/
-                    ],
-                  ),
-                ),
-                Expanded(child: bottomNavController.screens[bottomNavController.currentIndex]),
-]
-              ),
+            //drawer: CustomDrawer(),
+            body: SizedBox(
+              width: double.infinity,
+              height: double.infinity,
+              child: bottomNavController.screens[bottomNavController.currentIndex],
             ),
             bottomNavigationBar:
             /// If you want to remove splash effect from bottom navigation then use the theme below.

@@ -201,7 +201,7 @@ class CustomDrawer extends GetView<HomeController> {
                               ? controller
                                         .userProfileResponse
                                         .value
-                                        ?.fullName ??
+                                        ?.name ??
                                     controller
                                         .userProfileResponse
                                         .value

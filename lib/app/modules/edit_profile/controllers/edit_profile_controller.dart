@@ -13,9 +13,9 @@ import '../../auth/controllers/auth_controller.dart';
 
 class EditProfileController extends GetxController {
   // Controllers for fields
-  final nameController = TextEditingController();
+  final nameController = TextEditingController().obs;
   final dobController = TextEditingController();
-  final emailController = TextEditingController();
+  final emailController = TextEditingController().obs;
   final phoneController = TextEditingController();
 
 
@@ -36,14 +36,14 @@ class EditProfileController extends GetxController {
   void onInit() {
     super.onInit();
     profileResponse(); // Fetch user profile data on init
-    Future.delayed(Duration(milliseconds: 100)); // Optional, to wait for initial setup
+    //Future.delayed(Duration(milliseconds: 100)); // Optional, to wait for initial setup
     ever(userProfileResponse, (UserProfile? profile) {
       if (profile != null) {
         // Set the fields from the fetched profile
-        nameController.text = profile.fullName ?? '';
-        emailController.text = profile.email ?? '';
-        phoneController.text = profile.phoneNumber ?? '';
-        dobController.text = profile.birthDate ?? '';
+        nameController.value.text = profile.name ?? '';
+        emailController.value.text = profile.email ?? '';
+        phoneController.text = profile.mobileNumber ?? '';
+        dobController.text = profile.dateOfBirth ?? '';
       }
     });
   }
@@ -89,13 +89,14 @@ class EditProfileController extends GetxController {
       if (dobController.text.isNotEmpty) {
         try {
           if (dobController.text.contains('-')) {
-            addIfNotEmpty("birth_date", dobController.text);
+            addIfNotEmpty("date_of_birth", dobController.text);
           } else {
-            final DateFormat inputFormat = DateFormat('MM/dd/yyyy');
+            final DateFormat inputFormat = DateFormat('dd MMMM, yyyy');
             final DateFormat outputFormat = DateFormat('yyyy-MM-dd');
             final DateTime parsedDate = inputFormat.parse(dobController.text);
             final String formattedDate = outputFormat.format(parsedDate);
-            addIfNotEmpty("birth_date", formattedDate);
+            addIfNotEmpty("date_of_birth", formattedDate);
+
           }
         } catch (e) {
           print("Error parsing the date: $e");
@@ -107,11 +108,11 @@ class EditProfileController extends GetxController {
 
       // Ensure phone number format
       if (phoneController.text.isNotEmpty) {
-        addIfNotEmpty("phone_number", phoneController.text.trim());
+        addIfNotEmpty("mobile_number", phoneController.text.trim());
       }
       // Add name, email to fields
-      addIfNotEmpty("full_name", nameController.text);
-      addIfNotEmpty("email", emailController.text);
+      addIfNotEmpty("name", nameController.value.text);
+      //addIfNotEmpty("email", emailController.value.text);
 
       // Send the request with the fields
       final response = await client.patchMultipart(
@@ -206,43 +207,59 @@ class ProfileResponse {
   }
 }
 
+
 class UserProfile {
   final String? id;
-  final String? fullName;
-  final String? birthDate;
-  final String? profilePicture;
-  final String? phoneNumber;
+  final String? name;
   final String? email;
+  final String? mobileNumber;
+  final String? dateOfBirth;
+  final String? address;
+  final String? gender;
+  final String? profilePicture;
+  final String? dateJoined;
+  final String? lastLogin;
 
   UserProfile({
     this.id,
-    this.fullName,
-    this.birthDate,
-    this.profilePicture,
-    this.phoneNumber,
+    this.name,
     this.email,
+    this.mobileNumber,
+    this.dateOfBirth,
+    this.address,
+    this.gender,
+    this.profilePicture,
+    this.dateJoined,
+    this.lastLogin,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
-    String? rawPic = json['profile_picture'] as String?;
     return UserProfile(
       id: json['id'] as String?,
-      fullName: json['full_name'] as String?,
-      birthDate: json['birth_date'] as String?,
-      profilePicture: rawPic,
-      phoneNumber: json['phone_number'] as String?,
+      name: json['name'] as String?,
       email: json['email'] as String?,
+      mobileNumber: json['mobile_number'] as String?,
+      dateOfBirth: json['date_of_birth'] as String?,
+      address: json['address'] as String?,
+      gender: json['gender'] as String?,
+      profilePicture: json['profile_picture'] as String?,
+      dateJoined: json['date_joined'] as String?,
+      lastLogin: json['last_login'] as String?,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'full_name': fullName,
-      'birth_date': birthDate,
-      'profile_picture': profilePicture,
-      'phone_number': phoneNumber,
+      'name': name,
       'email': email,
+      'mobile_number': mobileNumber,
+      'date_of_birth': dateOfBirth,
+      'address': address,
+      'gender': gender,
+      'profile_picture': profilePicture,
+      'date_joined': dateJoined,
+      'last_login': lastLogin,
     };
   }
 
@@ -253,32 +270,45 @@ class UserProfile {
 
   UserProfile copyWith({
     String? id,
-    String? fullName,
-    String? birthDate,
-    String? profilePicture,
-    String? phoneNumber,
+    String? name,
     String? email,
+    String? mobileNumber,
+    String? dateOfBirth,
+    String? address,
+    String? gender,
+    String? profilePicture,
+    String? dateJoined,
+    String? lastLogin,
   }) {
     return UserProfile(
       id: id ?? this.id,
-      fullName: fullName ?? this.fullName,
-      birthDate: birthDate ?? this.birthDate,
-      profilePicture: profilePicture ?? this.profilePicture,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
+      name: name ?? this.name,
       email: email ?? this.email,
+      mobileNumber: mobileNumber ?? this.mobileNumber,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      address: address ?? this.address,
+      gender: gender ?? this.gender,
+      profilePicture: profilePicture ?? this.profilePicture,
+      dateJoined: dateJoined ?? this.dateJoined,
+      lastLogin: lastLogin ?? this.lastLogin,
     );
   }
 
   @override
   String toString() {
     return '''
-ProfileBasic(
-  id: $id, 
-  fullName: $fullName, 
-  birthDate: $birthDate, 
-  profilePicture: $profilePicture, 
-  phoneNumber: $phoneNumber, 
-  email: $email
-)''';
+UserProfile(
+  id: $id,
+  name: $name,
+  email: $email,
+  mobileNumber: $mobileNumber,
+  dateOfBirth: $dateOfBirth,
+  address: $address,
+  gender: $gender,
+  profilePicture: $profilePicture,
+  dateJoined: $dateJoined,
+  lastLogin: $lastLogin
+)
+''';
   }
 }

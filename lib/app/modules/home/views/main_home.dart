@@ -55,8 +55,7 @@ class MainHomeView extends GetView<HomeController> {
                     children: [
                       InkWell(
                         onTap: ()async{
-                          await controller.fetchLocationDetails();
-                          Get.toNamed(Routes.LOCATIONDETAILS);
+                 
                         },
                         child: Text(
                           'We are here to help',

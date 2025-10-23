@@ -59,37 +59,43 @@ class HomeController extends GetxController {
   }
 
 
-  Future<void> fetchLocationDetails() async {
+  Future<void> fetchLocationDetails(String placeId) async {
+    print("Base url is : $baseUrl");
     try {
       isLoading(true);
-      // Normally you’d make an API call here
-      final mockData = {
-        "details": {
-          "name": "HomeAid Southern Nevada",
-          "formatted_address": "4175 S Riley St Suite 100, Las Vegas, NV 89147, USA",
-          "formatted_phone_number": "(702) 794-0117 ext. 5",
-          "website": "https://homeaidsn.org/",
-          "opening_hours": {
-            "open_now": true,
-            "weekday_text": [
-              "Monday: 8:00 AM – 5:00 PM",
-              "Tuesday: 8:00 AM – 5:00 PM",
-              "Wednesday: 8:00 AM – 5:00 PM",
-              "Thursday: 8:00 AM – 5:00 PM",
-              "Friday: 8:00 AM – 4:00 PM",
-              "Saturday: 9:00 AM – 1:00 PM",
-              "Sunday: Closed"
-            ]
-          }
+
+      final response = await http.get(
+        Uri.parse('${ApiService.baseUrl}/api/search/place-details/?place_id=$placeId'),
+        headers: {'Content-Type': 'application/json'},
+      );
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        print('✅ Response: $data');
+        if (data['details'] != null) {
+          locationDetails.value = LocationDetailsModel.fromJson(data);
+          print('✅ Location details loaded for place_id: $placeId');
+        } else {
+          throw Exception('Invalid response format: "details" missing');
         }
-      };
-      locationDetails.value = LocationDetailsModel.fromJson(mockData);
+      } else {
+        throw Exception(
+            'Failed to load location details (Status: ${response.statusCode})');
+      }
     } catch (e) {
-      print("Error parsing location details: $e");
+      print("❌ Error fetching location details: $e");
+      Get.snackbar(
+        'Error',
+        'Failed to load location details. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red[100],
+        colorText: Colors.red[900],
+      );
     } finally {
       isLoading(false);
     }
   }
+
 
 
   var savedLocations = <String>[

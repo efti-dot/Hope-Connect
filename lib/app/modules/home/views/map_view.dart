@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
 // Note: Assuming shelter_controller.dart is in the correct relative path
+import '../../../routes/app_pages.dart';
 import '../controllers/shelter_controller.dart';
 
 class ServicesPage extends StatelessWidget {
@@ -11,6 +13,7 @@ class ServicesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ShelterController controller = Get.put(ShelterController());
+    final HomeController controllerHome = Get.put(HomeController());
 
     return Scaffold(
       backgroundColor: const Color(0xffF5F1E6),
@@ -102,28 +105,32 @@ class ServicesPage extends StatelessWidget {
 
                       // Content Header
                       if (controller.hasSearched.value && controller.filteredShelters.isNotEmpty)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                          child: Row(
-                            children: [
-                              Text(
-                                '${controller.filteredShelters.length} ',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFFD4654E),
-                                ),
+                        Builder(
+                          builder: (context) {
+                            return Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    '${controller.filteredShelters.length} ',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFFD4654E),
+                                    ),
+                                  ),
+                                  Text(
+                                    'place${controller.filteredShelters.length > 1 ? 's' : ''} found',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.grey[700],
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Text(
-                                'place${controller.filteredShelters.length > 1 ? 's' : ''} found',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.grey[700],
-                                ),
-                              ),
-                            ],
-                          ),
+                            );
+                          }
                         ),
 
                       // Divider
@@ -133,7 +140,7 @@ class ServicesPage extends StatelessWidget {
                       // Content Area
                       Obx(() {
                         return Expanded(
-                            child: _buildBottomSheetContent(controller, scrollController),
+                            child: _buildBottomSheetContent(controller,controllerHome, scrollController),
                           );
                         }
                       ),
@@ -148,7 +155,7 @@ class ServicesPage extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomSheetContent(ShelterController controller, ScrollController scrollController) {
+  Widget _buildBottomSheetContent(ShelterController controller, HomeController homeController, ScrollController scrollController) {
     // Obx is NOT needed here because the parent DraggableScrollableSheet is already wrapped in Obx,
     // and all internal widgets rely on Rx variables which are checked in the logic below.
 
@@ -173,7 +180,12 @@ class ServicesPage extends StatelessWidget {
         final shelter = controller.filteredShelters[index];
         return ShelterCard(
           shelter: shelter,
-          onTap: () => controller.animateToShelter(shelter),
+          onTap: () async {
+            print("place id is : ${shelter.id}");
+            controller.animateToShelter(shelter);
+            await homeController.fetchLocationDetails(shelter.id);
+            Get.toNamed(Routes.LOCATIONDETAILS);
+          }
         );
       },
     );
@@ -397,7 +409,8 @@ class ShelterCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Main content
+          
+
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -515,7 +528,6 @@ class ShelterCard extends StatelessWidget {
                 ],
               ),
             ),
-
 
           ],
         ),

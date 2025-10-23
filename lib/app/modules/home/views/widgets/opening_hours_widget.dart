@@ -30,46 +30,51 @@ class _OpeningHoursWidgetState extends State<OpeningHoursWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Header Row
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Open status + until time
-                Row(
-                  children: [
-                    Text(openText,
-                        style: TextStyle(
-                            color: openColor,
-                            fontWeight: FontWeight.w600)),
-                    const SizedBox(width: 4),
-                    Text("Until ${widget.closingTime}",
-                        style: const TextStyle(
-                            color: Colors.black87,
-                            fontWeight: FontWeight.w600)),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  widget.closingIn,
-                  style: const TextStyle(color: Colors.black54),
-                ),
-              ],
-            ),
-            // Expand/collapse arrow
-            InkWell(
-              onTap: () {
-                setState(() => _isExpanded = !_isExpanded);
-              },
-              child: Icon(
-                _isExpanded
-                    ? Icons.keyboard_arrow_up
-                    : Icons.keyboard_arrow_down,
-                color: Colors.black,
+        InkWell(
+          onTap: (){
+            setState(() => _isExpanded = !_isExpanded);
+          },
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Open status + until time
+                  Row(
+                    children: [
+                      Text(openText,
+                          style: TextStyle(
+                              color: openColor,
+                              fontWeight: FontWeight.w600)),
+                      const SizedBox(width: 4),
+                      Text("Until ${widget.closingTime}",
+                          style: const TextStyle(
+                              color: Colors.black87,
+                              fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    widget.closingIn,
+                    style: const TextStyle(color: Colors.black54),
+                  ),
+                ],
               ),
-            )
-          ],
+              // Expand/collapse arrow
+              InkWell(
+                onTap: () {
+                  setState(() => _isExpanded = !_isExpanded);
+                },
+                child: Icon(
+                  _isExpanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  color: Colors.black,
+                ),
+              )
+            ],
+          ),
         ),
 
         // Expanded content

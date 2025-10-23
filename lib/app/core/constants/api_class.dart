@@ -26,4 +26,5 @@ class ApiService {
   static String chatSessions = '/api/chatbot/sessions/';
   static String specificChatSessions = '/api/chatbot/sessions/';
   static String deleteChatSession = '/api/chatbot/sessions/';
+  static String placeDetailsEndpoint = '/api/accounts/profile/';
 }

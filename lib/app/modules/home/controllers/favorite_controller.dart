@@ -1,3 +1,4 @@
+/*
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:geolocator/geolocator.dart';
@@ -143,4 +144,4 @@ class FavoritesController extends GetxController {
       Get.snackbar('Error', 'Failed to clear favorites');
     }
   }
-}
+}*/

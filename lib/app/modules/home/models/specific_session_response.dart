@@ -85,7 +85,6 @@ class Message {
   final String id;
   final String role; // "user" or "assistant"
   final String content;
-  final String? location;
   final List<String> keywords;
   final DateTime timestamp;
   final bool contextUsed;
@@ -95,7 +94,6 @@ class Message {
     required this.id,
     required this.role,
     required this.content,
-    this.location,
     required this.keywords,
     required this.timestamp,
     required this.contextUsed,
@@ -106,7 +104,7 @@ class Message {
     id: json["id"],
     role: json["role"],
     content: json["content"],
-    location: json["location"],
+
     keywords: List<String>.from(json["keywords"].map((x) => x)),
     timestamp: DateTime.parse(json["timestamp"]),
     contextUsed: json["context_used"],
@@ -119,7 +117,6 @@ class Message {
     "id": id,
     "role": role,
     "content": content,
-    "location": location,
     "keywords": List<dynamic>.from(keywords.map((x) => x)),
     "timestamp": timestamp.toIso8601String(),
     "context_used": contextUsed,
@@ -140,7 +137,6 @@ class Message {
       id: id ?? this.id,
       role: role ?? this.role,
       content: content ?? this.content,
-      location: location ?? this.location,
       keywords: keywords ?? this.keywords,
       timestamp: timestamp ?? this.timestamp,
       contextUsed: contextUsed ?? this.contextUsed,

@@ -44,6 +44,8 @@ class ChatPageView extends GetView<HomeController> {
                       Expanded(
                         child: Row(
 
+                          mainAxisAlignment: MainAxisAlignment.center,
+
                           children: [
                             Container(
                               width: 44.w,
@@ -65,7 +67,7 @@ class ChatPageView extends GetView<HomeController> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'Connect AI',
+                                  'ChatConnect',
                                   style: GoogleFonts.poppins(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w600,
@@ -99,7 +101,6 @@ class ChatPageView extends GetView<HomeController> {
                               ],
                             ),
                           ],
-                          mainAxisAlignment: MainAxisAlignment.center,
                         ),
                       ),
                       InkWell(

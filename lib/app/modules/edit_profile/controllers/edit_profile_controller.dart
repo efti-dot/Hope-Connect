@@ -9,6 +9,7 @@ import '../../../core/constants/api_class.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
 import '../../../routes/app_pages.dart';
+import '../../../utils/utils.dart';
 import '../../auth/controllers/auth_controller.dart';
 
 class EditProfileController extends GetxController {
@@ -31,21 +32,26 @@ class EditProfileController extends GetxController {
   // For user profile response
   var userProfileResponse = Rxn<UserProfile>();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  var isLoggedIn = false.obs; // Reactive login state
 
   @override
-  void onInit() {
+  void onInit() async{
     super.onInit();
-    profileResponse(); // Fetch user profile data on init
-    //Future.delayed(Duration(milliseconds: 100)); // Optional, to wait for initial setup
-    ever(userProfileResponse, (UserProfile? profile) {
-      if (profile != null) {
-        // Set the fields from the fetched profile
-        nameController.value.text = profile.name ?? '';
-        emailController.value.text = profile.email ?? '';
-        phoneController.text = profile.mobileNumber ?? '';
-        dobController.text = profile.dateOfBirth ?? '';
-      }
-    });
+    isLoggedIn.value = await Utils.isLogin();
+    if(isLoggedIn.value){
+      profileResponse(); // Fetch user profile data on init
+      //Future.delayed(Duration(milliseconds: 100)); // Optional, to wait for initial setup
+      ever(userProfileResponse, (UserProfile? profile) {
+        if (profile != null) {
+          // Set the fields from the fetched profile
+          nameController.value.text = profile.name ?? '';
+          emailController.value.text = profile.email ?? '';
+          phoneController.text = profile.mobileNumber ?? '';
+          dobController.text = profile.dateOfBirth ?? '';
+        }
+      });
+    }
+
   }
 
   // Fetch profile details from the server

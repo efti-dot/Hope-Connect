@@ -14,6 +14,6 @@ class HomeBinding extends Bindings {
     Get.lazyPut<BottomNavController>(() => BottomNavController());
     Get.lazyPut<NotificationController>(() => NotificationController());
     Get.lazyPut<EditProfileController>(() => EditProfileController());
-    Get.lazyPut<FavoritesController>(() => FavoritesController());
+    //Get.lazyPut<FavoritesController>(() => FavoritesController());
   }
 }

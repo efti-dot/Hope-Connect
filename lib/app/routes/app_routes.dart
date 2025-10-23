@@ -25,6 +25,7 @@ abstract class Routes {
   static const CHATHISTORY = _Paths.CHATHISTORY;
   static const PROFILEVIEW = _Paths.PROFILEVIEW;
   static const SAVEDLOCATION = _Paths.SAVEDLOCATION;
+  static const LOCATIONDETAILS = _Paths.LOCATIONDETAILS;
 }
 
 abstract class _Paths {
@@ -50,4 +51,5 @@ abstract class _Paths {
   static const PROFILEVIEW = '/profile-view';
   static const CHATHISTORY = '/chat-history';
   static const SAVEDLOCATION = '/saved-location';
+  static const LOCATIONDETAILS = '/location-details';
 }

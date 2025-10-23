@@ -54,12 +54,19 @@ class MainHomeView extends GetView<HomeController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'We are here to help',
-                        style: GoogleFonts.poppins(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF0C0722),
+                      InkWell(
+
+                        onTap: ()async{
+                          await controller.fetchLocationDetails();
+                          Get.toNamed(Routes.LOCATIONDETAILS);
+                        },
+                        child: Text(
+                          'We are here to help',
+                          style: GoogleFonts.poppins(
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF0C0722),
+                          ),
                         ),
                       ),
                       SizedBox(height: 12.h),

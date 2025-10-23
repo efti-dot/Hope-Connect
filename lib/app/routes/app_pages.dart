@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/profile_page.dart';
+import 'package:hope_connect_ai_app/app/modules/home/models/location_details_model.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/location_details_page.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/saved_location.dart';
 
 import '../modules/auth/bindings/auth_binding.dart';
@@ -82,6 +84,11 @@ class AppPages {
     GetPage(
       name: _Paths.SAVEDLOCATION,
       page: () => SavedLocation(),
+      binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOCATIONDETAILS,
+      page: () => LocationDetailsPage(),
       binding: HomeBinding(),
     ),
 

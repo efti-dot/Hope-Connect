@@ -1,4 +1,4 @@
-class LocationDetails {
+class LocationDetailsModel {
   String? name;
   String? formattedAddress;
   String? phoneNumber;
@@ -6,7 +6,7 @@ class LocationDetails {
   bool? openNow;
   List<String>? weekdayText;
 
-  LocationDetails({
+  LocationDetailsModel({
     this.name,
     this.formattedAddress,
     this.phoneNumber,
@@ -15,10 +15,10 @@ class LocationDetails {
     this.weekdayText,
   });
 
-  factory LocationDetails.fromJson(Map<String, dynamic> json) {
+  factory LocationDetailsModel.fromJson(Map<String, dynamic> json) {
     final details = json['details'] ?? {};
 
-    return LocationDetails(
+    return LocationDetailsModel(
       name: details['name'],
       formattedAddress: details['formatted_address'],
       phoneNumber: details['formatted_phone_number'],

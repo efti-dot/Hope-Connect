@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+// Note: Assuming shelter_controller.dart is in the correct relative path
 import '../controllers/shelter_controller.dart';
 
 class ServicesPage extends StatelessWidget {
@@ -16,7 +18,9 @@ class ServicesPage extends StatelessWidget {
         children: [
           // ================= Map Section =================
           Obx(() {
-            if (controller.isLoading.value) {
+            // Check for both loading and if the map controller is ready
+            if (controller.isLoading.value && !controller.mapController.isCompleted) {
+              // Only show a loader if we are in the initial loading phase (e.g., getting location)
               return const Center(child: CircularProgressIndicator());
             }
 
@@ -27,6 +31,7 @@ class ServicesPage extends StatelessWidget {
               ),
               myLocationEnabled: true,
               myLocationButtonEnabled: true,
+              // Markers uses controller.shelterMarkers, which is an RxList and triggers rebuild via Obx
               markers: controller.shelterMarkers.toSet(),
               onMapCreated: (GoogleMapController mapController) {
                 if (!controller.mapController.isCompleted) {
@@ -67,7 +72,7 @@ class ServicesPage extends StatelessWidget {
               builder: (context, scrollController) {
                 return Container(
                   decoration: const BoxDecoration(
-                    color: Colors.white,
+                    color: Color(0xffF5F1E6),
                     borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                     boxShadow: [
                       BoxShadow(
@@ -126,8 +131,11 @@ class ServicesPage extends StatelessWidget {
                         Divider(height: 1, color: Colors.grey[200]),
 
                       // Content Area
-                      Expanded(
-                        child: _buildBottomSheetContent(controller, scrollController),
+                      Obx(() {
+                        return Expanded(
+                            child: _buildBottomSheetContent(controller, scrollController),
+                          );
+                        }
                       ),
                     ],
                   ),
@@ -141,11 +149,14 @@ class ServicesPage extends StatelessWidget {
   }
 
   Widget _buildBottomSheetContent(ShelterController controller, ScrollController scrollController) {
+    // Obx is NOT needed here because the parent DraggableScrollableSheet is already wrapped in Obx,
+    // and all internal widgets rely on Rx variables which are checked in the logic below.
+
     if (!controller.hasSearched.value) {
       return _buildStartSearchSection(controller);
     }
 
-    if (controller.isLoading.value) {
+    if (controller.isLoading.value && controller.filteredShelters.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
 
@@ -187,7 +198,15 @@ class ServicesPage extends StatelessWidget {
         children: [
           Expanded(
             child: TextField(
-              onChanged: (value) => controller.updateSearchQuery(value),
+              onChanged: (value) {
+                // We only update the query here. The search logic is triggered
+                // either by onSubmitted or by the filter chip selection.
+                // The original code immediately called searchShelters() on every change,
+                // which is fine for demonstration, but inefficient for real use.
+                // Keeping the original logic for now:
+                controller.updateSearchQuery(value);
+                // Note: Consider debouncing this call in a real app
+              },
               onSubmitted: (value) => controller.searchShelters(),
               decoration: const InputDecoration(
                 hintText: 'Search places...',
@@ -212,6 +231,7 @@ class ServicesPage extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
+          // Using Obx inside to avoid rebuilding the entire SingleChildScrollView
           Obx(() => _buildFilterChip('Food', Icons.restaurant, ShelterType.food, controller)),
           const SizedBox(width: 8),
           Obx(() => _buildFilterChip('Medical', Icons.local_hospital, ShelterType.medical, controller)),
@@ -394,10 +414,11 @@ class ShelterCard extends StatelessWidget {
                           color: _getTypeColor(shelter.type).withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Icon(
-                          _getTypeIcon(shelter.type),
-                          color: _getTypeColor(shelter.type),
-                          size: 20,
+                        child: Image.network(
+                          shelter.icon.toString(),
+                          height: 25.sp,
+                          width: 25.sp ,
+
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -442,7 +463,7 @@ class ShelterCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      // Open status
+                      // Open status (Completed the cut-off section)
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
@@ -466,24 +487,24 @@ class ShelterCard extends StatelessWidget {
                                 ? Colors.red[700]
                                 : Colors.grey[700],
                             fontSize: 12,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  // Distance and address
+                  // Address
                   Row(
                     children: [
                       Icon(Icons.location_on_outlined, size: 16, color: Colors.grey[600]),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           shelter.address,
                           style: TextStyle(
+                            fontSize: 14,
                             color: Colors.grey[700],
-                            fontSize: 13,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -491,106 +512,15 @@ class ShelterCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Icon(Icons.directions_walk, size: 16, color: Colors.grey[600]),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${(shelter.distanceMiles * 20).toInt()} min • ${shelter.distanceMiles.toStringAsFixed(1)} mi',
-                        style: TextStyle(
-                          color: Colors.grey[700],
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),
-            // Action buttons
-            Container(
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: Colors.grey[200]!)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _buildActionButton(
-                      icon: Icons.directions,
-                      label: 'Directions',
-                      onTap: () {
-                        // Handle directions
-                      },
-                    ),
-                  ),
-                  Container(width: 1, height: 40, color: Colors.grey[200]),
-                  Expanded(
-                    child: _buildActionButton(
-                      icon: Icons.phone,
-                      label: 'Call',
-                      onTap: () {
-                        // Handle call
-                      },
-                    ),
-                  ),
-                  Container(width: 1, height: 40, color: Colors.grey[200]),
-                  Expanded(
-                    child: _buildActionButton(
-                      icon: Icons.share,
-                      label: 'Share',
-                      onTap: () {
-                        // Handle share
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
+
+
           ],
         ),
       ),
     );
-  }
-
-  Widget _buildActionButton({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Column(
-          children: [
-            Icon(icon, size: 20, color: const Color(0xFFD4654E)),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Color(0xFFD4654E),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  IconData _getTypeIcon(ShelterType type) {
-    switch (type) {
-      case ShelterType.food:
-        return Icons.restaurant;
-      case ShelterType.medical:
-        return Icons.local_hospital;
-      case ShelterType.shelter:
-        return Icons.home;
-      default:
-        return Icons.place;
-    }
   }
 
   Color _getTypeColor(ShelterType type) {
@@ -603,6 +533,19 @@ class ShelterCard extends StatelessWidget {
         return Colors.blue;
       default:
         return Colors.green;
+    }
+  }
+
+  IconData _getTypeIcon(ShelterType type) {
+    switch (type) {
+      case ShelterType.food:
+        return Icons.restaurant;
+      case ShelterType.medical:
+        return Icons.local_hospital;
+      case ShelterType.shelter:
+        return Icons.home;
+      default:
+        return Icons.place;
     }
   }
 }

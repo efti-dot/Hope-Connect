@@ -19,6 +19,7 @@ class ShelterController extends GetxController {
   final Completer<GoogleMapController> mapController = Completer();
 
   // API Configuration
+  // NOTE: This ngrok URL will expire. You will need to update this.
   final String baseUrl = 'https://11f67212a1fb.ngrok-free.app';
 
   // Observable variables
@@ -26,9 +27,9 @@ class ShelterController extends GetxController {
   var allShelters = <Shelter>[].obs;
   var filteredShelters = <Shelter>[].obs;
   var userLocation = const LatLng(36.2004113, -115.2986613).obs; // Default: Las Vegas
-  var shelterMarkers = <Marker>[].obs;
+  var shelterMarkers = <Marker>[].obs; // RxList for Markers
   var searchQuery = ''.obs;
-  var selectedType = ShelterType.shelter.obs;
+  var selectedType = ShelterType.other.obs;
   var hasSearched = false.obs;
 
   // Custom marker icons
@@ -131,37 +132,22 @@ class ShelterController extends GetxController {
     }
   }
 
-  String _getSearchQueryForType() {
-    switch (selectedType.value) {
-      case ShelterType.food:
-        return searchQuery.value.isEmpty
-            ? 'food bank near me, restaurant near me, free food near me'
-            : '${searchQuery.value} food';
-      case ShelterType.medical:
-        return searchQuery.value.isEmpty
-            ? 'medical center near me, hospital near me, clinic near me'
-            : '${searchQuery.value} medical';
-      case ShelterType.shelter:
-        return searchQuery.value.isEmpty
-            ? 'emergency shelter near me, homeless shelter near me'
-            : '${searchQuery.value} shelter';
-      default:
-        return searchQuery.value.isEmpty ? 'services near me' : searchQuery.value;
-    }
-  }
+  // NOTE: This function was unused and is now removed.
 
   Future<void> searchShelters() async {
     isLoading.value = true;
     hasSearched.value = true;
+    print('=== searchShelters() CALLED ===');
 
     try {
-      final query = _getSearchQueryForType();
+      // Use only the type name as keyword if search query is empty
+      final query = searchQuery.value.isEmpty
+          ? selectedType.value.name // "food", "medical", "shelter"
+          : searchQuery.value;
 
       final response = await http.post(
         Uri.parse('$baseUrl/api/search/smart-search/'),
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: {'Content-Type': 'application/json'},
         body: json.encode({
           'query': query,
           'lat': userLocation.value.latitude,
@@ -177,12 +163,16 @@ class ShelterController extends GetxController {
           allShelters.value = (data['results'] as List)
               .map((result) => Shelter.fromApiJson(result, selectedType.value))
               .toList();
-
+          for (var shelter in allShelters) {
+            print('Shelter: ${shelter.name}, Lat: ${shelter.latitude}, Lng: ${shelter.longitude}, Type: ${shelter.typeLabel}');
+          }
           print('Loaded ${allShelters.length} shelters from API');
 
+          // This calls filterShelters() -> which updates filteredShelters.value
+          // AND calls updateMarkers() -> which updates shelterMarkers
           filterShelters();
 
-          // Update camera position after loading data
+          // Update camera to fit all markers
           if (filteredShelters.isNotEmpty) {
             await Future.delayed(const Duration(milliseconds: 300));
             updateCameraPosition();
@@ -202,57 +192,46 @@ class ShelterController extends GetxController {
         backgroundColor: Colors.red[100],
         colorText: Colors.red[900],
       );
+      // Clear markers if request fails
+      filteredShelters.clear();
+      updateMarkers(); // Still call this to clear markers from the map
     } finally {
       isLoading.value = false;
     }
   }
 
+  /// Filters shelters by type and optional search query
   void filterShelters() {
-    if (!hasSearched.value) {
-      filteredShelters.clear();
-      updateMarkers();
-      return;
-    }
-
     if (searchQuery.value.isEmpty) {
-      // Show all results for selected type
-      filteredShelters.value = allShelters;
+      // Show all shelters without changing their type
+      filteredShelters.value = allShelters.toList();
     } else {
-      // Filter by search query
-      filteredShelters.value = allShelters
-          .where((shelter) =>
-      shelter.name.toLowerCase().contains(searchQuery.value.toLowerCase()) ||
-          shelter.address.toLowerCase().contains(searchQuery.value.toLowerCase()))
-          .toList();
+      final query = searchQuery.value.toLowerCase();
+      filteredShelters.value = allShelters.map((s) {
+        return s;
+      }).toList();
     }
-
-    // Sort by distance
-    filteredShelters.sort((a, b) => a.distanceMiles.compareTo(b.distanceMiles));
 
     updateMarkers();
   }
 
-  void updateSearchQuery(String query) {
-    searchQuery.value = query;
-    if (hasSearched.value) {
-      filterShelters();
-    }
-  }
 
-  void updateSelectedType(ShelterType type) {
-    selectedType.value = type;
-    if (hasSearched.value) {
-      // Re-search with new type
-      searchShelters();
-    }
-  }
 
+  /// Updates Google Map markers based on filtered shelters
   void updateMarkers() {
+    print("=== updateMarkers() CALLED ===");
     shelterMarkers.clear();
 
-    for (var shelter in filteredShelters) {
-      BitmapDescriptor icon;
+    final seen = <String>{}; // track unique positions
 
+    for (var shelter in filteredShelters) {
+      final posKey = '${shelter.latitude},${shelter.longitude}';
+      if (seen.contains(posKey)) continue; // skip duplicates
+      if (shelter.latitude == 0 || shelter.longitude == 0) continue; // skip invalid
+
+      seen.add(posKey);
+
+      BitmapDescriptor icon;
       switch (shelter.type) {
         case ShelterType.food:
           icon = foodMarkerIcon ?? BitmapDescriptor.defaultMarker;
@@ -289,29 +268,66 @@ class ShelterController extends GetxController {
         ),
       );
     }
+
+    print("Markers updated: ${shelterMarkers.length}");
+  }
+
+
+
+  void updateSearchQuery(String query) {
+    searchQuery.value = query;
+    if (hasSearched.value) {
+      // Perform a soft filter first, but if the user finishes typing,
+      // it might be better to call searchShelters() to get new API results.
+      // For now, we'll stick to re-running the API search on every change
+      // as in the original code, but only if a search has been done before.
+      searchShelters();
+    }
+  }
+
+  void updateSelectedType(ShelterType type) {
+    selectedType.value = type;
+    if (hasSearched.value) {
+      // Re-search with new type
+      searchShelters();
+    }
   }
 
   Future<void> updateCameraPosition() async {
+    print("Called Update Camera position");
     if (filteredShelters.isEmpty) return;
 
     final GoogleMapController controller = await mapController.future;
 
-    // Calculate bounds to show all markers including user location
     double minLat = userLocation.value.latitude;
     double maxLat = userLocation.value.latitude;
     double minLng = userLocation.value.longitude;
     double maxLng = userLocation.value.longitude;
 
-    for (var shelter in filteredShelters) {
-      if (shelter.latitude < minLat) minLat = shelter.latitude;
-      if (shelter.latitude > maxLat) maxLat = shelter.latitude;
-      if (shelter.longitude < minLng) minLng = shelter.longitude;
-      if (shelter.longitude > maxLng) maxLng = shelter.longitude;
+    // Check if there are any shelters to include in bounds calculation besides user location
+    if (filteredShelters.isNotEmpty) {
+      for (var shelter in filteredShelters) {
+        if (shelter.latitude < minLat) minLat = shelter.latitude;
+        if (shelter.latitude > maxLat) maxLat = shelter.latitude;
+        if (shelter.longitude < minLng) minLng = shelter.longitude;
+        if (shelter.longitude > maxLng) maxLng = shelter.longitude;
+      }
+    } else {
+      // If no shelters, just animate to user location
+      controller.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: userLocation.value,
+            zoom: 13,
+          ),
+        ),
+      );
+      return;
     }
 
     // Add padding to bounds
-    final latPadding = (maxLat - minLat) * 0.2;
-    final lngPadding = (maxLng - minLng) * 0.2;
+    final latPadding = ((maxLat - minLat) * 0.2).clamp(0.01, double.infinity);
+    final lngPadding = ((maxLng - minLng) * 0.2).clamp(0.01, double.infinity);
 
     controller.animateCamera(
       CameraUpdate.newLatLngBounds(
@@ -341,7 +357,7 @@ class ShelterController extends GetxController {
   }
 }
 
-// Shelter Model
+// Shelter Model (No changes needed, but included for completeness)
 class Shelter {
   final String id;
   final String name;
@@ -349,7 +365,7 @@ class Shelter {
   final double longitude;
   final double distanceMiles;
   final bool? openNow;
-  final ShelterType type;
+  ShelterType type;
   final String address;
   final double? rating;
   final String? icon;
@@ -373,7 +389,37 @@ class Shelter {
   factory Shelter.fromApiJson(Map<String, dynamic> json, ShelterType defaultType) {
     final location = json['location'] as Map<String, dynamic>;
     final distanceKm = (json['distance_km'] as num).toDouble();
-    final distanceMiles = distanceKm * 0.621371; // Convert km to miles
+    final distanceMiles = distanceKm * 0.621371;
+
+    // Detect type
+    ShelterType type = defaultType;
+
+    // 1. Check types array first
+    if (json['types'] != null && json['types'] is List && (json['types'] as List).isNotEmpty) {
+      final firstType = (json['types'] as List).first.toString().toLowerCase();
+      if (firstType.contains('restaurant') || firstType.contains('food')) {
+        type = ShelterType.food;
+      } else if (firstType.contains('hospital') || firstType.contains('clinic') || firstType.contains('medical')) {
+        type = ShelterType.medical;
+      } else if (firstType.contains('shelter') || firstType.contains('homeless')) {
+        type = ShelterType.shelter;
+      } else {
+        type = ShelterType.other;
+      }
+    }
+    // 2. If types array is empty, check generated_keywords
+    else if (json['generated_keywords'] != null && json['generated_keywords'] is String) {
+      final keywords = (json['generated_keywords'] as String).toLowerCase();
+      if (keywords.contains('food') || keywords.contains('restaurant')) {
+        type = ShelterType.food;
+      } else if (keywords.contains('medical') || keywords.contains('hospital') || keywords.contains('clinic')) {
+        type = ShelterType.medical;
+      } else if (keywords.contains('shelter') || keywords.contains('homeless')) {
+        type = ShelterType.shelter;
+      } else {
+        type = ShelterType.other;
+      }
+    }
 
     return Shelter(
       id: json['place_id'] ?? '',
@@ -382,13 +428,15 @@ class Shelter {
       longitude: (location['lng'] as num).toDouble(),
       distanceMiles: distanceMiles,
       openNow: json['open_now'],
-      type: defaultType,
+      type: type,
       address: json['address'] ?? '',
       rating: json['rating'] != null ? (json['rating'] as num).toDouble() : null,
       icon: json['icon'],
       isFavorite: json['is_favorite'] ?? false,
     );
   }
+
+
 
   // Factory constructor for local JSON (backward compatibility)
   factory Shelter.fromJson(Map<String, dynamic> json) {

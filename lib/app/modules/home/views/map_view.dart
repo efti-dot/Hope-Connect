@@ -228,18 +228,15 @@ class ServicesPage extends StatelessWidget {
                 // Note: Consider debouncing this call in a real app
               },
               onSubmitted: (value) => controller.searchShelters(),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Search places...',
-                prefixIcon: Icon(Icons.search, color: Colors.grey),
+                prefixIcon: Image.asset('assets/icons/ic_search.png'),
                 border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               ),
             ),
           ),
-          IconButton(
-            icon: const Icon(Icons.my_location, color: Color(0xFFD4654E)),
-            onPressed: () => controller.searchShelters(),
-          ),
+
           const SizedBox(width: 8),
         ],
       ),
@@ -274,7 +271,7 @@ class ServicesPage extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFD4654E) : Colors.white,
+          color: isSelected ? Colors.white: Colors.white,
           borderRadius: BorderRadius.circular(25),
           boxShadow: [
             BoxShadow(
@@ -287,14 +284,14 @@ class ServicesPage extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18, color: isSelected ? Colors.white : Colors.grey[700]),
+            Icon(icon, size: 18, color:  Color(0xff4D5166)),
             const SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.grey[700],
+                color: Color(0xff4D5166),
               ),
             ),
           ],

@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/edit_profile_view.dart';
-import 'package:hope_connect_ai_app/app/modules/home/views/home_view.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/chat_page_view.dart';
 import 'package:hope_connect_ai_app/app/modules/notification/views/notification_view.dart';
 
 import '../../../core/constants/app_constants.dart';
@@ -20,7 +20,7 @@ class BottomNavController extends GetxController {
     MainHomeView(),
     ServicesPage(),
     NotificationView(),
-    ProfileScreen(),
+    ChatPageView(),
   ];
   final titles = [
     Text('Home', style: GoogleFonts.poppins(

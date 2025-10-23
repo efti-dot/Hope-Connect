@@ -1,81 +1,175 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:hope_connect_ai_app/app/modules/notification/views/widgets/notification_card.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/modules/notification/views/widgets/event_card.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controllers/notification_controller.dart';
 
-class NotificationView extends GetView<NotificationController> {
+class NotificationView extends StatefulWidget {
   const NotificationView({super.key});
+
+  @override
+  State<NotificationView> createState() => _NotificationViewState();
+}
+
+class _NotificationViewState extends State<NotificationView>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+  final NotificationController controller = Get.find<NotificationController>();
+
+  final List<String> tabs = ["All", "Events", "Resources", "Safety"];
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: tabs.length, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
-          }
+      body: Column(
+        children: [
+          // ------------------- AppBar ------------------- //
+          Container(
+            padding: EdgeInsets.only(top: 10.h),
+            height: 100,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              image: const DecorationImage(
+                image: AssetImage('assets/images/status_bar.png'),
+                fit: BoxFit.fitWidth,
+              ),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(20.r),
+                bottomRight: Radius.circular(20.r),
+              ),
+            ),
+            child: Center(
+              child: Text(
+                "Alerts",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18.sp,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
 
-          if (controller.groupedNotifications.isEmpty) {
-            return const Center(child: Text('No notifications available.'));
-          }
+          // ------------------- Tabs ------------------- //
+          Container(
+            margin: const EdgeInsets.only(left: 12, right: 12, top: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 4,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: TabBar(
+              controller: _tabController,
+              //labelColor: AppColors.buttonColor,
+              unselectedLabelColor: Colors.grey[600],
+              labelStyle:
+              const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+              unselectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w400),
+              indicator: BoxDecoration(
+                color: const Color(0xFFECE5D6),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              indicatorPadding: const EdgeInsets.symmetric(horizontal: -10, vertical: 5),
+              tabs: tabs.map((tab) => Tab(text: tab)).toList(),
+            ),
+          ),
 
-          return ListView.builder(
-            itemCount: controller.groupedNotifications.keys.length,
-            itemBuilder: (context, index) {
-              // Get the date category (e.g., Today, Yesterday, or a specific date)
-              String dateCategory = controller.groupedNotifications.keys.elementAt(index);
-              List<Event> events = controller.groupedNotifications[dateCategory]!;
+          // ------------------- TabBarView ------------------- //
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: tabs.map((tab) {
+                return Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Section header with date category
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8.0),
-                    child: Text(
-                      dateCategory,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.grey[600]),
+                  if (controller.groupedNotifications.isEmpty) {
+                    return const Center(child: Text("No alerts available."));
+                  }
+
+                  // ✅ You can filter based on tab if API provides categories later
+                  final grouped = controller.groupedNotifications.entries.toList();
+
+                  return Padding(
+                    padding:
+                    const EdgeInsets.only(left: 20, right: 20, ),
+                    child: ListView(
+                      children: grouped.map((entry) {
+                        String dateCategory = entry.key;
+                        List<Event> alerts = entry.value;
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              dateCategory,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF3C3C3C),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            ...alerts.map((event) {
+                              final time = DateTimeUtils.timeDifference(
+                                event.createdAt,
+                              );
+                              return AlertCard(event: event, time: time);
+                            }),
+                            const SizedBox(height: 16),
+                          ],
+                        );
+                      }).toList(),
                     ),
-                  ),
-                  // Notification cards for the current date category
-                  ...events.map((notification) {
-                    return Padding(
-                      padding: EdgeInsetsGeometry.only(bottom: 8.h),
-                      child: NotificationCard(
-                        image: 'assets/icons/alert_icon.png',
-                        title: notification.headline,
-                        body: notification.description,
-                        time: DateTimeUtils.timeDifference(notification.createdAt),
-                      ),
-                    );
-                  }).toList(),
-                ],
-              );
-            },
-          );
-        }),
+                  );
+                });
+              }).toList(),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
+// ---------------- DateTime Utils ---------------- //
+
 class DateTimeUtils {
   static String timeDifference(DateTime dateTime) {
     final now = DateTime.now();
-    final difference = now.difference(dateTime);
+    final diff = now.difference(dateTime);
 
-    if (difference.inDays > 0) {
-      return '${difference.inDays} day${difference.inDays > 1 ? 's' : ''} ago';
-    } else if (difference.inHours > 0) {
-      return '${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago';
-    } else if (difference.inMinutes > 0) {
-      return '${difference.inMinutes} minute${difference.inMinutes > 1 ? 's' : ''} ago';
+    if (diff.inDays > 0) {
+      return '${diff.inDays} day${diff.inDays > 1 ? 's' : ''} ago';
+    } else if (diff.inHours > 0) {
+      return '${diff.inHours} hour${diff.inHours > 1 ? 's' : ''} ago';
+    } else if (diff.inMinutes > 0) {
+      return '${diff.inMinutes} minute${diff.inMinutes > 1 ? 's' : ''} ago';
     } else {
-      return 'Just now'; // For seconds (if needed)
+      return 'Just now';
     }
   }
 }

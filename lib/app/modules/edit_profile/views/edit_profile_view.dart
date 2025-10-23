@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_country_code_picker.dart';
 import 'package:hope_connect_ai_app/app/modules/edit_profile/views/widgets/custom_logout_button.dart';
@@ -22,11 +23,14 @@ class EditProfileView extends GetView<EditProfileController> {
       backgroundColor: AppColors.background,
 
       appBar: AppBar(
+        leading: Icon(Icons.arrow_back_ios_new),
         backgroundColor: AppColors.background,
-        elevation: 0,
-        title: const Text('Edit Profile', style: TextStyle(color: Colors.black)),
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.black),
+        title: Text('Edit Profile', style: GoogleFonts.poppins(
+          fontSize: 18.sp,
+          fontWeight: FontWeight.w600,
+
+        ),),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -44,7 +48,7 @@ class EditProfileView extends GetView<EditProfileController> {
                           ? FileImage(File(controller.pickedImage.value!.path)) as ImageProvider
                           : controller.userProfileResponse.value?.profilePicture != null
                           ? NetworkImage('http://86.38.204.185${controller.userProfileResponse.value!.profilePicture!}')
-                          : const AssetImage('assets/profile.jpg'),
+                          : const AssetImage('assets/images/profile_pic.png'),
                     )),
                     Positioned(
                       bottom: 0,

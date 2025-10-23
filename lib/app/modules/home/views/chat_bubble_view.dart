@@ -33,8 +33,7 @@ class ChatBubbleView extends StatelessWidget {
         if (!message.isUser) ...[
           // 👈 Avatar only for bot
           Container(
-            width: 32.w,
-            height: 32.h,
+
             margin: EdgeInsets.only(
               right: 8.w,
               top: 12.h,
@@ -45,8 +44,8 @@ class ChatBubbleView extends StatelessWidget {
             ),
             child: Image.asset(
               ImagePath.chatBotIcon,
-              width: 12.w,
-              height: 12.h,
+              width: 40.w,
+              height: 40.h,
             ),
           ),
         ],

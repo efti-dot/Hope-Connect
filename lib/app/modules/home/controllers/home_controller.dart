@@ -17,6 +17,7 @@ import '../../../core/http_client/client.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
+import '../models/location_details_model.dart';
 import '../models/specific_session_response.dart';
 import '../utils/address_utils.dart';
 import 'favorite_controller.dart';
@@ -26,6 +27,7 @@ class HomeController extends GetxController {
   final chatMessages = <ChatMessageModel>[].obs;
   final TextEditingController textController = TextEditingController();
   final ScrollController scrollController = ScrollController();
+  var locationDetails = LocationDetailsModel().obs;
 
   final chatSpecificSessions = <ChatSession>[].obs;
 
@@ -54,6 +56,46 @@ class HomeController extends GetxController {
       await profileResponse(); // Fetch profile data if logged in
       fetchPreviousSessions(); // Fetch chat sessions
     }
+  }
+
+
+  Future<void> fetchLocationDetails() async {
+    try {
+      isLoading(true);
+      // Normally you’d make an API call here
+      final mockData = {
+        "details": {
+          "name": "HomeAid Southern Nevada",
+          "formatted_address": "4175 S Riley St Suite 100, Las Vegas, NV 89147, USA",
+          "formatted_phone_number": "(702) 794-0117 ext. 5",
+          "website": "https://homeaidsn.org/",
+          "opening_hours": {
+            "open_now": true,
+            "weekday_text": [
+              "Monday: 8:00 AM – 5:00 PM",
+              "Tuesday: 8:00 AM – 5:00 PM",
+            ]
+          }
+        }
+      };
+      locationDetails.value = LocationDetailsModel.fromJson(mockData);
+    } catch (e) {
+      print("Error parsing location details: $e");
+    } finally {
+      isLoading(false);
+    }
+  }
+
+
+  var savedLocations = <String>[
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas"
+  ].obs;
+
+  void deleteLocation(int index) {
+    savedLocations.removeAt(index);
   }
 
   @override

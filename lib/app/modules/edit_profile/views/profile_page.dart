@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 import '../controllers/edit_profile_controller.dart';
@@ -12,16 +15,30 @@ class ProfileScreen extends GetView<EditProfileController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F1E8), // Light beige
+      appBar: AppBar(
+        leading: InkWell(
+          onTap: ()=>Get.back(),
+          child: Icon(Icons.arrow_back_ios_new),
+        ),
+        backgroundColor: AppColors.background,
+        centerTitle: true,
+        title: Text('Profile', style: GoogleFonts.poppins(
+          fontSize: 18.sp,
+          fontWeight: FontWeight.w600,
+
+        ),),
+      ),
       body: SafeArea(
         child: Center(
           child: Column(
             children: [
+
               const SizedBox(height: 20),
 
               // Profile picture
               const CircleAvatar(
                 radius: 45,
-                backgroundImage: AssetImage('assets/images/profile_avatar.png'),
+                backgroundImage: AssetImage('assets/images/profile_pic.png'),
               ),
               const SizedBox(height: 12),
 
@@ -72,14 +89,15 @@ class ProfileScreen extends GetView<EditProfileController> {
                 icon: Icons.edit,
                 label: 'Edit profile information',
                 onTap: (){
-                  print('fuck you ');
                   Get.toNamed(Routes.EDIT_PROFILE);
                 },
               ),
               ProfileActionButton(
                 icon: Icons.location_on_outlined,
                 label: 'Saved Locations',
-                onTap: (){},
+                onTap: (){
+                  Get.toNamed(Routes.SAVEDLOCATION);
+                },
               ),
               ProfileActionButton(
                 icon: Icons.lock_outline,

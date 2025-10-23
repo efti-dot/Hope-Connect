@@ -11,7 +11,7 @@ class ImagePath {
   static const String sendIcon = 'assets/icons/send_button_icon.png';
 
   static const String bellIcon = 'assets/icons/bell_icon.png';
-  static const String chatBotIcon = 'assets/icons/chatbot_icon.png';
+  static const String chatBotIcon = 'assets/icons/robot.png';
   static const String dropdownIcon = 'assets/icons/dropdown_icon.png';
   static const String locationIcon = 'assets/icons/location_icon.png';
   static const String email = 'assets/icons/email.png';

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
+import 'package:hope_connect_ai_app/app/modules/home/views/widgets/opening_hours_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 
 class LocationDetailsPage extends GetView<HomeController> {
   const LocationDetailsPage({super.key});
@@ -15,16 +17,18 @@ class LocationDetailsPage extends GetView<HomeController> {
         backgroundColor: const Color(0xFFF8F3E7),
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          "Location Details",
-          style: TextStyle(
-            color: Colors.black87,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        actions: [
+          InkWell(onTap: (){
+
+          }, child: Icon(Icons.favorite_border)),
+          SizedBox(width: 10.w,),
+          InkWell(onTap: (){}, child: Icon(Icons.share)),
+          SizedBox(width: 20.w,),
+        ],
+
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
@@ -53,7 +57,9 @@ class LocationDetailsPage extends GetView<HomeController> {
                   if (details.openNow != null)
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: details.openNow!
                             ? Colors.green[600]
@@ -74,8 +80,8 @@ class LocationDetailsPage extends GetView<HomeController> {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  SizedBox(width: 5,),
-                  Image.asset('assets/icons/alert.png', width: 12, height: 12,),
+                  SizedBox(width: 5),
+                  Image.asset('assets/icons/alert.png', width: 12, height: 12),
                   const Text(
                     "Need to contact first before visiting",
                     style: TextStyle(color: Colors.black54),
@@ -95,7 +101,9 @@ class LocationDetailsPage extends GetView<HomeController> {
                     );
                   }),
                   _buildIconButton(Icons.call, "Call", () {
-                    _makePhoneCall(controller.locationDetails.value.phoneNumber);
+                    _makePhoneCall(
+                      controller.locationDetails.value.phoneNumber,
+                    );
                     //_makePhoneCall("70279401175");
                   }),
                   _buildIconButton(Icons.link, "Website", () {
@@ -104,61 +112,259 @@ class LocationDetailsPage extends GetView<HomeController> {
                 ],
               ),
 
-
               const SizedBox(height: 20),
 
               // Outline Section
               const SizedBox(height: 8),
               _buildInfoCard([
                 _buildSectionTitle("Outline"),
-                SizedBox(height: 10,),
-                _buildRowItem(Icons.location_city,
-                    details.formattedAddress ?? "Address not available"),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
+                _buildRowItem(
+                  Icons.location_city,
+                  Text(
+                    details.formattedAddress ?? "Address not available",
+                    style: const TextStyle(fontSize: 13, color: Colors.black87),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+                Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Divider()),
+                const SizedBox(height: 8),
+
                 if (details.weekdayText != null &&
                     details.weekdayText!.isNotEmpty)
+                  _buildRowItem(
+                    Icons.timer_outlined,
+                    OpeningHoursWidget(
+                      openNow: details.openNow ?? false,
+                      closingTime: extractClosingTime(details.weekdayText ?? [])??'',
+                      // You can dynamically compute this later
+                      closingIn: extractClosingTime(details.weekdayText ?? []) != null ? getClosingIn(extractClosingTime(details.weekdayText ?? [])??'') : "No schedule",
+                      // or compute from current time
+                      weekdayText: details.weekdayText ?? [],
+                    ),
+                  ),
+                const SizedBox(height: 8),
+                Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Divider()),
+                const SizedBox(height: 8),
+
+                _buildRowItem(
+                  Icons.next_plan_outlined,
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: 'Next Step ',
+                            style: GoogleFonts.notoSans(
+                              color: Color(0xFFE74D50),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          TextSpan(
+                            text: 'Call Before Visit',
+                            style: GoogleFonts.notoSans(
+                              color: Color(0xFF4D5166),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+
+                ),
+
+
+              ]),
+              const SizedBox(height: 20),
+
+
+
+
+
+
+
+
+
+              // Contact Section
+
+
+              _buildInfoCard([
+                _buildSectionTitle("Contact Information"),
+                const SizedBox(height: 8),
+                _buildRowItem(
+                  Icons.phone,
                   Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        details.weekdayText!.join("\n"),
-                        style: const TextStyle(fontSize: 13, color: Colors.black54),
+                        details.phoneNumber ?? "N/A",
+                        style:  GoogleFonts.notoSans(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF0C0722), height: 1.1),
+                      ),
+                      SizedBox(height: 3,),
+                      Text(
+                        'Need to call before visit',
+                        style: GoogleFonts.notoSans(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF4D5166), height: 1.5),
                       ),
                     ],
                   ),
-              ]),
-              const SizedBox(height: 20),
-
-              // Contact Section
-              _buildSectionTitle("Contact Information"),
-              const SizedBox(height: 8),
-              _buildInfoCard([
-                _buildRowItem(Icons.phone, details.phoneNumber ?? "N/A"),
-                _buildRowItem(Icons.link, details.website ?? "N/A"),
-              ]),
-
-              const SizedBox(height: 20),
-
-              // Suggest Button
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFD9534F),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25)),
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
-                onPressed: () {},
-                child: const Center(
-                  child: Text(
-                    "Suggest New Information",
-                    style: TextStyle(fontSize: 16, color: Colors.white),
+                const SizedBox(height: 8),
+                Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Divider()),
+                const SizedBox(height: 8),
+
+                _buildRowItem(
+                  Icons.link,
+                  Text(
+                    details.website ?? "N/A",
+                    style: GoogleFonts.notoSans(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF0C0722)),
                   ),
                 ),
+              ]),
+
+              const SizedBox(height: 20),
+              SizedBox(height: 10.h),
+              Text(
+                'Need Emergency help?',
+                style: GoogleFonts.poppins(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF0C0722),
+                ),
               ),
+              SizedBox(height: 10.h),
+              buildCard(
+                'assets/icons/all-time.png',
+                '24/7 Hotline',
+                'Reach out anytime for support',
+              ),
+              SizedBox(height: 10.h),
+              buildCard(
+                'assets/icons/phone-fill.png',
+                'Local outreach team',
+                'Connect with your local agency',
+              ),
+              SizedBox(height: 20.h),
             ],
           ),
         );
       }),
+    );
+  }
+  String? extractClosingTime(List<String> weekdayText) {
+    if (weekdayText.isEmpty) return null;
+
+    final now = DateTime.now();
+    final currentWeekday = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ][now.weekday - 1];
+
+    // Find today's schedule line
+    final todayLine = weekdayText.firstWhere(
+          (text) => text.startsWith(currentWeekday),
+      orElse: () => '',
+    );
+
+    if (todayLine.isEmpty) return null;
+
+    // Extract time range: "8:00 AM – 5:00 PM"
+    final parts = todayLine.split(': ');
+    if (parts.length < 2) return null;
+
+    final timeRange = parts[1];
+    final times = timeRange.split('–').map((e) => e.trim()).toList();
+
+    if (times.length < 2) return null;
+
+    return times[1]; // return closing time (e.g., "5:00 PM")
+  }
+  String getClosingIn(String closingTime) {
+    final now = DateTime.now();
+
+    // Parse closing time (e.g., "5:00 PM")
+    final closing = _parseTimeToDateTime(closingTime, now);
+
+    if (closing.isBefore(now)) {
+      return "Closed";
+    }
+
+    final diff = closing.difference(now);
+    final hours = diff.inHours;
+    final minutes = diff.inMinutes % 60;
+
+    if (hours > 0) {
+      return "Closing in ${hours}h ${minutes}m";
+    } else {
+      return "Closing in ${minutes} minutes";
+    }
+  }
+  Container buildCard(String icon, String title, String detail) {
+    return Container(
+      height: 120.h,
+      width: 344.w,
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset(icon, width: 25.sp, height: 25.sp),
+          SizedBox(height: 10.h),
+          Text(
+            title,
+            style: GoogleFonts.poppins(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.black,
+            ),
+          ),
+          SizedBox(height: 10.h),
+          Text(
+            detail,
+            style: GoogleFonts.poppins(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w400,
+              color: Colors.black,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+// Helper to parse "5:00 PM" into DateTime today
+  DateTime _parseTimeToDateTime(String timeStr, DateTime referenceDate) {
+    final regex = RegExp(r'(\d{1,2}):(\d{2})\s*(AM|PM)', caseSensitive: false);
+    final match = regex.firstMatch(timeStr);
+    if (match == null) return referenceDate;
+
+    int hour = int.parse(match.group(1)!);
+    int minute = int.parse(match.group(2)!);
+    final period = match.group(3)!.toUpperCase();
+
+    if (period == 'PM' && hour != 12) hour += 12;
+    if (period == 'AM' && hour == 12) hour = 0;
+
+    return DateTime(
+      referenceDate.year,
+      referenceDate.month,
+      referenceDate.day,
+      hour,
+      minute,
     );
   }
 
@@ -189,12 +395,13 @@ class LocationDetailsPage extends GetView<HomeController> {
     }
   }
 
-
-
   Future<void> _openWebsite(String? url) async {
     if (url == null || url.isEmpty) {
-      Get.snackbar("Unavailable", "No website available for this location",
-          snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Unavailable",
+        "No website available for this location",
+        snackPosition: SnackPosition.BOTTOM,
+      );
       return;
     }
 
@@ -216,26 +423,35 @@ class LocationDetailsPage extends GetView<HomeController> {
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.inAppWebView);
       } else {
-        Get.snackbar("Error", "Could not open the website",
-            snackPosition: SnackPosition.BOTTOM);
+        Get.snackbar(
+          "Error",
+          "Could not open the website",
+          snackPosition: SnackPosition.BOTTOM,
+        );
       }
     } catch (e) {
-      Get.snackbar("Error", "Failed to launch: $e",
-          snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Error",
+        "Failed to launch: $e",
+        snackPosition: SnackPosition.BOTTOM,
+      );
     }
   }
 
-
   Future<void> _openMap(String? address, String? name) async {
     if (address == null || address.isEmpty) {
-      Get.snackbar("Unavailable", "No address available for this location",
-          snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Unavailable",
+        "No address available for this location",
+        snackPosition: SnackPosition.BOTTOM,
+      );
       return;
     }
 
     final query = Uri.encodeComponent(name ?? address);
-    final Uri googleMapsUrl =
-    Uri.parse("https://www.google.com/maps/search/?api=1&query=$query");
+    final Uri googleMapsUrl = Uri.parse(
+      "https://www.google.com/maps/search/?api=1&query=$query",
+    );
 
     if (await canLaunchUrl(googleMapsUrl)) {
       await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
@@ -247,25 +463,17 @@ class LocationDetailsPage extends GetView<HomeController> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-      ),
+      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
     );
   }
 
-  Widget _buildRowItem(IconData icon, String text) {
+  Widget _buildRowItem(IconData icon, Widget content) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 18, color: Colors.black54),
         const SizedBox(width: 6),
-        Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(fontSize: 13, color: Colors.black87),
-          ),
-        ),
+        Expanded(child: content),
       ],
     );
   }
@@ -283,8 +491,10 @@ class LocationDetailsPage extends GetView<HomeController> {
           children: [
             Icon(icon, color: Colors.white),
             const SizedBox(height: 6),
-            Text(label,
-                style: const TextStyle(fontSize: 12, color: Colors.white)),
+            Text(
+              label,
+              style: const TextStyle(fontSize: 12, color: Colors.white),
+            ),
           ],
         ),
       ),
@@ -303,7 +513,7 @@ class LocationDetailsPage extends GetView<HomeController> {
             color: Colors.black.withOpacity(0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
-          )
+          ),
         ],
       ),
       child: Column(

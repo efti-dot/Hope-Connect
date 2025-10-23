@@ -25,13 +25,6 @@ class Validator {
         return "Password must be at least $minLength characters";
       }
 
-      // Simplified password regex: At least one lowercase, one uppercase, and one special character
-      final strongRegex = RegExp(r'^(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$');
-
-      if (!strongRegex.hasMatch(value)) {
-        return "must contain uppercase letter,lowercase letter,special character";
-      }
-
       return null;
     };
   }

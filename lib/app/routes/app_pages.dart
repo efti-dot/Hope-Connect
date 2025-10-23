@@ -9,7 +9,6 @@ import '../modules/auth/views/auth_view.dart';
 import '../modules/auth/views/login_reg.dart';
 import '../modules/auth/views/login_view.dart';
 import '../modules/auth/views/register_email_view.dart';
-import '../modules/auth/views/register_otp_view.dart';
 import '../modules/auth/views/register_pass_view.dart';
 import '../modules/auth/views/register_sucess_view.dart';
 import '../modules/edit_profile/bindings/edit_profile_binding.dart';
@@ -35,7 +34,7 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.NAVBAR;///todo make it splash
+  static const INITIAL = Routes.SPLASH;///todo make it splash
 
 
   static final routes = [
@@ -55,11 +54,7 @@ class AppPages {
       page: () => const RegisterEmailView(),
       binding: AuthBinding(),
     ),
-    GetPage(
-      name: _Paths.REGOTP,
-      page: () => const RegisterOtpView(),
-      binding: AuthBinding(),
-    ),
+
     GetPage(
       name: _Paths.REGPASS,
       page: () => const RegisterPassView(),

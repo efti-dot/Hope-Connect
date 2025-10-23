@@ -112,15 +112,23 @@ class ServicesPage extends StatelessWidget {
                               child: Row(
                                 children: [
                                   Text(
-                                    '${controller.filteredShelters.length} ',
-                                    style: const TextStyle(
+                                    "We found's",
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.grey[700],
+                                    ),
+                                  ),
+                                  Text(
+                                    ' ${controller.filteredShelters.length} connections ',
+                                    style:  TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
                                       color: Color(0xFFD4654E),
                                     ),
                                   ),
                                   Text(
-                                    'place${controller.filteredShelters.length > 1 ? 's' : ''} found',
+                                    'nearby',
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w500,

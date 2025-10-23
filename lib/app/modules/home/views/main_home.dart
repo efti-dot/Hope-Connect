@@ -44,7 +44,6 @@ class MainHomeView extends GetView<HomeController> {
       children: [
         _buildTopSection(),
         Expanded(
-          
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -55,7 +54,6 @@ class MainHomeView extends GetView<HomeController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       InkWell(
-
                         onTap: ()async{
                           await controller.fetchLocationDetails();
                           Get.toNamed(Routes.LOCATIONDETAILS);
@@ -143,13 +141,13 @@ class MainHomeView extends GetView<HomeController> {
                         ),
                       ),
                       SizedBox(height: 10.h),
-                      _buildCard(
+                      buildCard(
                         'assets/icons/all-time.png',
                         '24/7 Hotline',
                         'Reach out anytime for support',
                       ),
                       SizedBox(height: 10.h),
-                      _buildCard(
+                      buildCard(
                         'assets/icons/phone-fill.png',
                         'Local outreach team',
                         'Connect with your local agency',
@@ -167,7 +165,7 @@ class MainHomeView extends GetView<HomeController> {
     );
   }
 
-  Container _buildCard(String icon, String title, String detail) {
+  Container buildCard(String icon, String title, String detail) {
     return Container(
       height: 120.h,
       width: 344.w,

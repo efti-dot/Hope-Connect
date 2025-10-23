@@ -53,70 +53,15 @@ class AuthController extends GetxController {
         Get.toNamed(Routes.REGPASS); // Navigate to OTP page
       });
 
-      // Send request to API for OTP generation
-      /*final response = await client.post(///todo uncomment and use this pare
-        endPoint: ApiService.registerOtpRequest,
-        data: {"email": regEmailController.text.trim()},
-      );
 
-      print("Signup Success: $response");
-
-      if (response["message"] != null) {
-        AuthSnackbarUtils.showSuccess(
-          response['message'] ?? "Verify the OTP sent to your email",
-        );
-        Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGPASS); // Navigate to OTP page
-        });
-      }*/
     } catch (e) {
-      print("Signup Failed: $e");
-      Get.snackbar(
-          backgroundColor: AppColors.background,
-        "Error",
-        'Check your email',
-        snackPosition: SnackPosition.TOP,
-      );
+
     } finally {
       isLoading.value = false; // End loading state
     }
   }
 
-  // Method for submit otp request
-  Future<void> submitOtp() async {
-    if (otpValue.length != 4) return; // Form validation
-    isLoading.value = true; // Start loading state
 
-    try {
-      // Send request to API for OTP generation
-      final response = await client.post(
-        endPoint: ApiService.registerOtpVerify,
-        data: {"email": regEmailController.text, "otp": otpValue},
-      );
-      print('response: ${response}');
-
-      if (response["message"] != null) {
-        AuthSnackbarUtils.showSuccess(
-          response['message'] ?? "Otp Verification Successful",
-        );
-        print('if is calling');
-        Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGPASS); // Navigate to OTP page
-        });
-      }
-    } catch (e) {
-      //print("Signup Failed: $e");
-      print('calling exception');
-      Get.snackbar(
-          backgroundColor: AppColors.background,
-        "Error",
-        'Invalid or expired OTP',
-        snackPosition: SnackPosition.TOP,
-      );
-    } finally {
-      isLoading.value = false; // End loading state
-    }
-  }
 
   // Method for password signup request
   Future<void> setupPassword() async {
@@ -125,10 +70,10 @@ class AuthController extends GetxController {
 
     try {
 
-      Get.toNamed(Routes.REGSUCESS);
+      //Get.toNamed(Routes.REGSUCESS);
       // Send request to API for OTP generation
-      /*final response = await client.post(///todo uncomment this logic
-        endPoint: ApiService.registerSetPassword,
+      final response = await client.post(///todo uncomment this logic
+        endPoint: ApiService.registerEndpoint,
         data: {
           "email": regEmailController.text.trim(),
           "password": regPasswordController.text,
@@ -137,21 +82,20 @@ class AuthController extends GetxController {
       );
 
       print("Signup Success: $response");
-
-      if (response["message"] != null) {
-        *//*AuthSnackbarUtils.showSuccess(
-          response['message'] ?? "Verify the OTP sent to your email",
-        );*//*
+      if (response["message"] !=null) {
+        /*AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Account created successfully",
+        );*/
         Future.delayed(const Duration(milliseconds: 200), () {
           Get.toNamed(Routes.REGSUCESS);
         });
-      }*/
+      }
     } catch (e) {
       print("Password Setup Failed: $e");
       Get.snackbar(
           backgroundColor: AppColors.background,
         "Error",
-        "Password Couldn't setup",
+        "Check your email",
         snackPosition: SnackPosition.TOP,
       );
     } finally {
@@ -161,7 +105,7 @@ class AuthController extends GetxController {
 
   // Method for email signup request
   Future<void> signInWithEmail() async {
-    Get.offAndToNamed(Routes.NAVBAR);
+    //Get.offAndToNamed(Routes.NAVBAR);
     // Get.toNamed(Routes.HOME);
     if (!signInKey.currentState!.validate()) return; // Form validation
     isLoading.value = true; // Start loading state
@@ -174,7 +118,7 @@ class AuthController extends GetxController {
           "password": loginPasswordController.text.trim(),
         },
       );
-
+      print('login response: $response');
       // Check if the response is successful
       if (response["success"] == true && response["data"] != null) {
         final box = GetStorage();
@@ -185,34 +129,41 @@ class AuthController extends GetxController {
         final String? accessToken = data["access"];
         final String? refreshToken = data["refresh"];
 
-        if (accessToken != null && refreshToken != null) {
-          // Save tokens in local storage
-          await box.write("access", accessToken);
-          await box.write("refresh", refreshToken);
+        if (response["success"] == true && response["data"] != null) {
+          final box = GetStorage();
+          final data = response["data"];
+          print('the response is success');
 
-          print("Saved token: ${box.read('access')} && ${box.read('refresh')}");
+          // ✅ Correct way to access tokens
+          final tokens = data["tokens"];
+          final String? accessToken = tokens?["access"];
+          final String? refreshToken = tokens?["refresh"];
 
-          // Show success message
-          Get.snackbar(
-          backgroundColor: AppColors.background,
-            "Success",
-            "✅ Login successful",
-            snackPosition: SnackPosition.TOP,
-          );
+          if (accessToken != null && refreshToken != null) {
+            await box.write("access", accessToken);
+            await box.write("refresh", refreshToken);
 
-          // Navigate to the home page
-          Get.offAndToNamed(Routes.NAVBAR);
-          // Get.offAndToNamed(Routes.BOTTOM_NAVBAR);
-        } else {
-          // Handle case where tokens are missing from the 'data' map
-          print("Login Failed: Tokens not found in response data.");
-          Get.snackbar(
-          backgroundColor: AppColors.background,
-            "Error",
-            "Authentication failed. Tokens not provided.",
-            snackPosition: SnackPosition.TOP,
-          );
+            print("✅ Saved token: ${box.read('access')} && ${box.read('refresh')}");
+
+            Get.snackbar(
+              "Success",
+              "✅ Login successful",
+              backgroundColor: AppColors.background,
+              snackPosition: SnackPosition.TOP,
+            );
+
+            Get.offAndToNamed(Routes.NAVBAR);
+          } else {
+            print("Login Failed: Tokens not found in response data.");
+            Get.snackbar(
+              "Error",
+              "Authentication failed. Tokens not provided.",
+              backgroundColor: AppColors.background,
+              snackPosition: SnackPosition.TOP,
+            );
+          }
         }
+
       } else {
         // Handle cases where login status is not 'success'
         final String message = response["message"] ?? "Unknown login error.";

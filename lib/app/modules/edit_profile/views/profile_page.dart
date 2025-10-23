@@ -108,7 +108,9 @@ class ProfileScreen extends GetView<EditProfileController> {
                 icon: Icons.logout,
                 label: 'Logout',
                 isLogout: true,
-                onTap: (){},
+                onTap: (){
+                  controller.logOut();
+                },
               ),
             ],
           ),

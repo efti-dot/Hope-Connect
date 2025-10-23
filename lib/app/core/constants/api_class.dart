@@ -1,5 +1,5 @@
 class ApiService {
-  static String baseUrl = 'http://86.38.204.185';
+  static String baseUrl = 'https://c8ff5d0baef8.ngrok-free.app';
   static String token = 'access';
   static String refreshToken = 'refresh';
 
@@ -7,9 +7,8 @@ class ApiService {
   static String logoutEndpoint = '/api/accounts/logout/';
   static String googleSignupEndpoint = '/api/accounts/google-signup/';
 
-  static String registerOtpRequest = '/api/accounts/signup/request-otp/';
-  static String registerOtpVerify = '/api/accounts/signup/verify-otp/';
-  static String registerSetPassword = '/api/accounts/signup/set-password/';
+  static String registerEndpoint = '/api/accounts/signup/';
+
 
   static String userProfileEndpoint = '/api/accounts/profile/';
   static String updateProfileEndpoint = '/api/accounts/profile/';

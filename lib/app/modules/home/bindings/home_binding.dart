@@ -5,6 +5,7 @@ import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controll
 import 'package:hope_connect_ai_app/app/modules/notification/controllers/notification_controller.dart';
 
 import '../controllers/home_controller.dart';
+import '../controllers/shelter_controller.dart';
 
 class HomeBinding extends Bindings {
   @override
@@ -15,5 +16,6 @@ class HomeBinding extends Bindings {
     Get.lazyPut<NotificationController>(() => NotificationController());
     Get.lazyPut<EditProfileController>(() => EditProfileController());
     Get.lazyPut<FavoritesController>(() => FavoritesController());
+    Get.lazyPut<ShelterController>(() => ShelterController());
   }
 }

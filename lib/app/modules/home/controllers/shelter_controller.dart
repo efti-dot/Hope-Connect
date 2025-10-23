@@ -18,18 +18,15 @@ enum ShelterType {
 class ShelterController extends GetxController {
   final Completer<GoogleMapController> mapController = Completer();
 
-  // API Configuration
-  // NOTE: This ngrok URL will expire. You will need to update this.
-  final String baseUrl = 'https://11f67212a1fb.ngrok-free.app';
+  final String baseUrl = 'https://c8ff5d0baef8.ngrok-free.app';
 
-  // Observable variables
   var isLoading = false.obs;
   var allShelters = <Shelter>[].obs;
   var filteredShelters = <Shelter>[].obs;
-  var userLocation = const LatLng(36.2004113, -115.2986613).obs; // Default: Las Vegas
-  var shelterMarkers = <Marker>[].obs; // RxList for Markers
+  var userLocation = const LatLng(36.2004113, -115.2986613).obs;
+  var shelterMarkers = <Marker>[].obs;
   var searchQuery = ''.obs;
-  var selectedType = ShelterType.other.obs;
+  var selectedType = ShelterType.food.obs;
   var hasSearched = false.obs;
 
   // Custom marker icons
@@ -42,7 +39,13 @@ class ShelterController extends GetxController {
   void onInit() {
     super.onInit();
     loadCustomMarkers();
-    getUserLocation();
+    initializeApp();
+  }
+
+
+  Future<void> initializeApp() async {
+    await getUserLocation();
+    await searchShelters();
   }
 
   Future<void> loadCustomMarkers() async {
@@ -58,14 +61,12 @@ class ShelterController extends GetxController {
     final paint = Paint()..color = color;
     const double size = 70.0;
 
-    // Draw circle background
     canvas.drawCircle(
       const Offset(size / 2, size / 2),
       size / 2,
       paint,
     );
 
-    // Draw white circle inside
     paint.color = Colors.white;
     canvas.drawCircle(
       const Offset(size / 2, size / 2),
@@ -132,17 +133,14 @@ class ShelterController extends GetxController {
     }
   }
 
-  // NOTE: This function was unused and is now removed.
-
   Future<void> searchShelters() async {
     isLoading.value = true;
     hasSearched.value = true;
     print('=== searchShelters() CALLED ===');
 
     try {
-      // Use only the type name as keyword if search query is empty
       final query = searchQuery.value.isEmpty
-          ? selectedType.value.name // "food", "medical", "shelter"
+          ? selectedType.value.name
           : searchQuery.value;
 
       final response = await http.post(
@@ -187,7 +185,7 @@ class ShelterController extends GetxController {
       print('Error loading shelters: $e');
       Get.snackbar(
         'Error',
-        'Failed to load shelters. Please try again.',
+        'Failed to load. Please try again.',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Colors.red[100],
         colorText: Colors.red[900],
@@ -215,19 +213,17 @@ class ShelterController extends GetxController {
     updateMarkers();
   }
 
-
-
   /// Updates Google Map markers based on filtered shelters
   void updateMarkers() {
     print("=== updateMarkers() CALLED ===");
     shelterMarkers.clear();
 
-    final seen = <String>{}; // track unique positions
+    final seen = <String>{};
 
     for (var shelter in filteredShelters) {
       final posKey = '${shelter.latitude},${shelter.longitude}';
-      if (seen.contains(posKey)) continue; // skip duplicates
-      if (shelter.latitude == 0 || shelter.longitude == 0) continue; // skip invalid
+      if (seen.contains(posKey)) continue;
+      if (shelter.latitude == 0 || shelter.longitude == 0) continue;
 
       seen.add(posKey);
 
@@ -271,8 +267,6 @@ class ShelterController extends GetxController {
 
     print("Markers updated: ${shelterMarkers.length}");
   }
-
-
 
   void updateSearchQuery(String query) {
     searchQuery.value = query;
@@ -357,7 +351,7 @@ class ShelterController extends GetxController {
   }
 }
 
-// Shelter Model (No changes needed, but included for completeness)
+// Shelter Model
 class Shelter {
   final String id;
   final String name;
@@ -435,8 +429,6 @@ class Shelter {
       isFavorite: json['is_favorite'] ?? false,
     );
   }
-
-
 
   // Factory constructor for local JSON (backward compatibility)
   factory Shelter.fromJson(Map<String, dynamic> json) {

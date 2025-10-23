@@ -102,28 +102,32 @@ class ServicesPage extends StatelessWidget {
 
                       // Content Header
                       if (controller.hasSearched.value && controller.filteredShelters.isNotEmpty)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                          child: Row(
-                            children: [
-                              Text(
-                                '${controller.filteredShelters.length} ',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFFD4654E),
-                                ),
+                        Builder(
+                          builder: (context) {
+                            return Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    '${controller.filteredShelters.length} ',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFFD4654E),
+                                    ),
+                                  ),
+                                  Text(
+                                    'place${controller.filteredShelters.length > 1 ? 's' : ''} found',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.grey[700],
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Text(
-                                'place${controller.filteredShelters.length > 1 ? 's' : ''} found',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.grey[700],
-                                ),
-                              ),
-                            ],
-                          ),
+                            );
+                          }
                         ),
 
                       // Divider
@@ -397,7 +401,8 @@ class ShelterCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Main content
+          
+
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -515,7 +520,6 @@ class ShelterCard extends StatelessWidget {
                 ],
               ),
             ),
-
 
           ],
         ),

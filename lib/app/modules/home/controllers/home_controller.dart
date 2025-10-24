@@ -14,6 +14,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/constants/api_class.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
+import '../../../routes/app_pages.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
@@ -153,6 +154,41 @@ class HomeController extends GetxController {
     }
   }
 
+  Future<void> addFavorite()async{
+    isLoading.value = true; // Start loading state
+
+    try {
+      //Get.toNamed(Routes.REGSUCESS);
+      // Send request to API for OTP generation
+      print('response data send: ${locationDetails.toJson()}');
+      final response = await client.post(
+        endPoint: ApiService.addFavoriteEndpoint,
+        data: locationDetails.toJson(), // ✅ call instance method
+      );
+
+      print('response:: ${response.body}');
+
+      if (response["message"] !=null) {
+        /*AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "Account created successfully",
+        );*/
+        Future.delayed(const Duration(milliseconds: 200), () {
+          Get.toNamed(Routes.REGSUCESS);
+        });
+      }
+    } catch (e) {
+      print("Password Setup Failed: $e");
+      Get.snackbar(
+        backgroundColor: AppColors.background,
+        "Error",
+        "Check your email",
+        snackPosition: SnackPosition.TOP,
+      );
+    } finally {
+      isLoading.value = false; // End loading state
+    }
+
+  }
 
   // Fetch user profile details from the server
   // Fetch profile details from the server
@@ -227,15 +263,11 @@ class HomeController extends GetxController {
     }
   }
 
-
-
-
   // Handle initial prompt from the user
   void handleInitialPrompt(String prompt) {
     textController.text = prompt;
     sendMessage();
   }
-
 
   void sendMessage() async {
     final messageContent = textController.text.trim();

@@ -4,16 +4,8 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hive/hive.dart';
-import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
-import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controller.dart';
-import 'package:hope_connect_ai_app/app/modules/home/views/favourite_screen_view.dart';
-import 'package:url_launcher/url_launcher.dart';
-
 import '../../../routes/app_pages.dart';
-import '../controllers/favorite_controller.dart';
 import '../controllers/home_controller.dart';
-import '../hive_database/favorite_location.dart';
 
 class FeatureModel {
   String icon;

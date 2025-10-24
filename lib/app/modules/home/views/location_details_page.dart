@@ -22,7 +22,7 @@ class LocationDetailsPage extends GetView<HomeController> {
         ),
         actions: [
           InkWell(onTap: (){
-
+            controller.addFavorite();
           }, child: Icon(Icons.favorite_border)),
           SizedBox(width: 10.w,),
           InkWell(onTap: (){}, child: Icon(Icons.share)),
@@ -43,6 +43,29 @@ class LocationDetailsPage extends GetView<HomeController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Name and Status
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: details.placePhoto != null && details.placePhoto!.isNotEmpty
+                    ? Image.network(
+                  details.placePhoto!,
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    'assets/images/placeholder.png',
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                )
+                    : Image.asset(
+                  'assets/images/placeholder.png',
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+
               Row(
                 children: [
                   Expanded(
@@ -188,12 +211,7 @@ class LocationDetailsPage extends GetView<HomeController> {
 
 
 
-
-
-
               // Contact Section
-
-
               _buildInfoCard([
                 _buildSectionTitle("Contact Information"),
                 const SizedBox(height: 8),

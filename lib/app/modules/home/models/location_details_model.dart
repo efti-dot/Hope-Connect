@@ -1,3 +1,5 @@
+///my new location model for location details page
+
 class LocationDetailsModel {
   String? name;
   String? formattedAddress;

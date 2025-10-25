@@ -84,16 +84,20 @@ class ChatResponse {
   }
 
   factory ChatResponse.fromJson(Map<String, dynamic> json) {
+    final assistantMessage = json['assistant_message'];
     return ChatResponse(
-      response: json['response'] as String,
+      response: assistantMessage['content'] as String,
       sessionId: json['session_id'] as String,
-      keywords: json['keywords'] != null
-          ? List<String>.from(json['keywords'])
+      keywords: assistantMessage['keywords'] != null
+          ? List<String>.from(assistantMessage['keywords'])
           : null,
-      contextUsed: json['context_used'] as bool,
-      responseTime: (json['response_time'] as num).toDouble(),
+      contextUsed: assistantMessage['context_used'] as bool,
+      responseTime: assistantMessage['response_time'] != null
+          ? (assistantMessage['response_time'] as num).toDouble()
+          : 0.0, // or null if you make responseTime nullable
     );
   }
+
 
   Map<String, dynamic> toJson() {
     return {

@@ -41,7 +41,7 @@ class HomeController extends GetxController {
   var isLoggedIn = false.obs; // Reactive login state
   String? currentSessionId = null;
 
-  final FavoritesController favoritesController = Get.put(FavoritesController());
+  //final FavoritesController favoritesController = Get.put(FavoritesController());
 
   @override
   void onInit() async {
@@ -121,26 +121,38 @@ class HomeController extends GetxController {
   // Fetch chat sessions from the server
   void fetchPreviousSessions() async {
     isLoading.value = true;
+    print('hello 1');
 
     try {
       final response = await client.get(endPoint: ApiService.chatSessions);
+      print('hello 2');
+      print('Response Body-> $response');
 
-      if (response is List && response.isNotEmpty) {
-        final fetchedSessions = response.map<ChatSessionModel>((json) {
+      // Extract sessions list
+      final sessionsList = response['data']['sessions'] as List<dynamic>;
+
+      if (sessionsList.isNotEmpty) {
+        print('hello 3');
+
+        final fetchedSessions = sessionsList.map<ChatSessionModel>((json) {
           return ChatSessionModel.fromJson(json);
         }).toList();
-        chatSessions.assignAll(fetchedSessions);
-        print("Fetched ${fetchedSessions.length} chat sessions");
-        print('Fetched Chat session deleted successfully: $chatSessions');
-      } else {
+        print('hello 4');
 
+        chatSessions.assignAll(fetchedSessions);
+        print('hello 5');
+
+        print("Fetched ${fetchedSessions.length} chat sessions");
+        print('Fetched Chat session successfully: $chatSessions');
       }
+
     } catch (e) {
       print("Error fetching chat sessions: $e");
     } finally {
       isLoading.value = false;
     }
   }
+
 
   // Fetch user profile details from the server
   // Fetch profile details from the server
@@ -176,59 +188,47 @@ class HomeController extends GetxController {
     chatMessages.clear();
   }
 
-  // Select a chat session from the list
   Future<void> onSelectSession(String sessionId) async {
-
-    final c = Get.put(BottomNavController());
-    //c.currentIndex = 1;
-    if(c.currentIndex != 1){
-      c.changeIndex(1);
-      await Future.delayed(Duration(milliseconds: 50));
-    }
-
     chatMessages.clear();
     isLoading.value = true;
+    currentSessionId = sessionId;
+
     try {
-      currentSessionId = sessionId;
-      // If your ApiClient already decodes JSON, just call it directly
       final response = await client.get(
         endPoint: "${ApiService.specificChatSessions}$sessionId",
       );
 
-      if (response != null && response['messages'] != null) {
-        final messages = response['messages'] as List;
+      print("Response Body-> ${response}");
 
-        chatMessages.assignAll(
-          messages.map(
-            (m) => ChatMessageModel(
-              content: m['content'] ?? '',
-              isUser: m['role'] == 'user',
-              type: _detectMessageType(m['content'] ?? ''),
-            ),
+      // FIX HERE:
+      final messages = response['data']?['messages'] as List?;
+
+      if (messages != null && messages.isNotEmpty) {
+        final chatList = messages.map(
+              (m) => ChatMessageModel(
+            content: m['content'] ?? '',
+            isUser: m['role'] == 'user',
           ),
-        );
+        ).toList();
+
+        chatMessages.assignAll(chatList);
+        print('✅ Loaded ${chatList.length} old messages');
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          scrollToBottom();
+        });
+      } else {
+        print("⚠️ No messages found for session $sessionId");
       }
     } catch (e) {
       print("❌ Error loading session: $e");
-      isLoading.value = false;
     } finally {
       isLoading.value = false;
-      scrollToBottom();
     }
   }
 
-  MessageType _detectMessageType(String content) {
-    final urlRegex = RegExp(r'https?://[^\s]+');
-    final mapRegex = RegExp(r'https:\/\/www\.google\.com\/maps');
 
-    if (mapRegex.hasMatch(content)) {
-      return MessageType.map;
-    } else if (urlRegex.hasMatch(content)) {
-      return MessageType.map; // or create another type if you want
-    } else {
-      return MessageType.text;
-    }
-  }
+
 
   // Handle initial prompt from the user
   void handleInitialPrompt(String prompt) {
@@ -258,15 +258,23 @@ class HomeController extends GetxController {
         body["session_id"] = currentSessionId!;
       }
 
+      print('sending content: body: ${jsonEncode(body)}');
       final response = await http.post(
         Uri.parse(ApiService.baseUrl + ApiService.chat),
         headers: await setHeader(),
         body: jsonEncode(body),
       );
+      print('sending content: x ${response.body}');
 
       if (response.statusCode == 200) {
+        print('hello1');
         final decoded = jsonDecode(response.body);
+        print('hello2: $decoded');
+
         final chatResponse = ChatResponse.fromJson(decoded['data']);
+        print('hello3');
+
+        print('receiving content: ${chatResponse}');
 
         currentSessionId = chatResponse.sessionId;
         String currentText = '';
@@ -297,9 +305,9 @@ class HomeController extends GetxController {
   }
 
 
-  void saveLocationToFavorites(LocationInfo locationInfo) {
+  /*void saveLocationToFavorites(LocationInfo locationInfo) {///todo implement add favorite logic
     favoritesController.addToFavorites(locationInfo);
-  }
+  }*/
 
   void deleteSession(String id) async {
     isLoading.value = true; // Show loading indicator
@@ -333,6 +341,7 @@ class HomeController extends GetxController {
     //var token = GetStorage().read(ApiService.token);
     final box = GetStorage();
     var token = box.read(ApiService.token);
+    print('sending content:token $token');
 
     if (token != null) {
       return {

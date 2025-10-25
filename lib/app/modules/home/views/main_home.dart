@@ -25,9 +25,9 @@ class FeatureModel {
 class MainHomeView extends GetView<HomeController> {
   MainHomeView({super.key});
 
-  final FavoritesController favoritesController = Get.put(
+  /*final FavoritesController favoritesController = Get.put(
     FavoritesController(),
-  );
+  );*/
   List<FeatureModel> features = [
     FeatureModel('assets/icons/food.png', 'Searching for Food'),
     FeatureModel('assets/icons/shelther.png', 'Looking for Shelter'),

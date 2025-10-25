@@ -1,4 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -6,8 +8,20 @@ import 'package:http/http.dart' as http;
 import '../../../routes/app_pages.dart';
 import '../../notification/controllers/notification_controller.dart';
 
+// 🌙 Background message handler (must be top-level)
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  print("🔔 Background message received: ${message.messageId}");
+  print("Title: ${message.notification?.title}");
+  print("Body: ${message.notification?.body}");
+}
+
+// 🪄 Notification plugin instance
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+FlutterLocalNotificationsPlugin();
+
 class SplashController extends GetxController {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
+
   @override
   void onInit() {
     super.onInit();
@@ -17,40 +31,47 @@ class SplashController extends GetxController {
   void onReady() async {
     super.onReady();
 
-    // Now, all the asynchronous logic lives here
     final box = GetStorage();
     final token = box.read('access');
     final firstTime = box.read('isFirstTime');
-    print("first time is: $firstTime");
-
     final loggedIn = token != null;
-    final isFirstTime = firstTime == null; // isFirstTime should be true if it's null
-    print("token is: $token");
+    final isFirstTime = firstTime == null;
 
-    // Now, perform the navigation
-    await Future.delayed(Duration(seconds: 2));
+    print("🧠 First time: $firstTime");
+    print("🔐 Access token: $token");
+
+    await Future.delayed(const Duration(seconds: 2));
+
+    // Request FCM permissions
     await messaging.requestPermission();
 
-    String? token_firebase = await messaging.getToken();
-    final response = await http.post(
-      Uri.parse(
-        "https://c19bc023edf7.ngrok-free.app/api/accounts/firebase-token/",
-      ),
-      headers: {"Authorization": "Bearer $token"},
-      body: {"firebase_token": token_firebase},
-    );
+    // 🔥 Initialize notification plugin
+    await _initLocalNotifications();
 
-    // Print response
-    print("Status code: ${response.statusCode}");
-    print("Body: ${response.body}");
+    // 🔥 Register background handler
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print("Notification received: ${message.notification?.title}");
-      // Optionally, refresh your notification list
-      final controller = Get.find<NotificationController>();
-      controller.fetchNotifications();
-    });
+    // 🔥 Get Firebase token
+    String? tokenFirebase = await messaging.getToken();
+    print("📱 Firebase Token: $tokenFirebase");
 
+    // Send to backend if logged in
+    if (token != null && tokenFirebase != null) {
+      final response = await http.post(
+        Uri.parse(
+          "https://c19bc023edf7.ngrok-free.app/api/accounts/firebase-token/",
+        ),
+        headers: {"Authorization": "Bearer $token"},
+        body: {"firebase_token": tokenFirebase},
+      );
+      print("📡 Token send status: ${response.statusCode}");
+      print("Response: ${response.body}");
+    }
+
+    // Setup all message listeners
+    setupInteractedMessage();
+
+    // 🌍 Navigation logic
     if (loggedIn) {
       Get.offAllNamed(Routes.NAVBAR);
     } else {
@@ -63,7 +84,84 @@ class SplashController extends GetxController {
     }
   }
 
-  // ⭐️ This is no longer async, as it only performs a synchronous read.
+  // ✅ Foreground / Background / Terminated setup
+  void setupInteractedMessage() async {
+    // 1️⃣ App opened from terminated state
+    RemoteMessage? initialMessage =
+    await FirebaseMessaging.instance.getInitialMessage();
+    if (initialMessage != null) {
+      _handleMessage(initialMessage);
+    }
+
+    // 2️⃣ App in background, user taps notification
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleMessage);
+
+    // 3️⃣ App in foreground
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print("🔔 Foreground message: ${message.notification?.title}");
+      final controller = Get.find<NotificationController>();
+      controller.fetchNotifications();
+
+      // Show as local notification
+      _showLocalNotification(message);
+    });
+  }
+
+  // ✅ Handle message tap navigation
+  void _handleMessage(RemoteMessage message) {
+    print("📩 Notification tapped: ${message.notification?.title}");
+    final data = message.data;
+
+    if (data['type'] == 'chat') {
+      Get.toNamed('/chat', arguments: data);
+    } else if (data['type'] == 'alert') {
+      Get.toNamed('/alerts');
+    } else {
+      Get.toNamed('/notifications');
+    }
+  }
+
+  // ✅ Initialize local notifications
+  Future<void> _initLocalNotifications() async {
+    const AndroidInitializationSettings initializationSettingsAndroid =
+    AndroidInitializationSettings('@mipmap/ic_launcher');
+
+    const InitializationSettings initializationSettings =
+    InitializationSettings(android: initializationSettingsAndroid);
+
+    await flutterLocalNotificationsPlugin.initialize(
+      initializationSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
+        print("User tapped local notification: ${response.payload}");
+      },
+    );
+  }
+
+  // ✅ Show notification when app is in foreground
+  Future<void> _showLocalNotification(RemoteMessage message) async {
+    const AndroidNotificationDetails androidDetails =
+    AndroidNotificationDetails(
+      'default_channel',
+      'General Notifications',
+      importance: Importance.max,
+      priority: Priority.high,
+      playSound: true,
+      ticker: 'ticker',
+    );
+
+    const NotificationDetails platformDetails =
+    NotificationDetails(android: androidDetails);
+
+    await flutterLocalNotificationsPlugin.show(
+      message.hashCode,
+      message.notification?.title ?? 'New Notification',
+      message.notification?.body ?? '',
+      platformDetails,
+      payload: message.data.toString(),
+    );
+  }
+
+  // ✅ Simple logged-in check
   bool loggedIN() {
     final box = GetStorage();
     final token = box.read('access');

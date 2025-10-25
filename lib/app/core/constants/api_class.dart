@@ -5,7 +5,12 @@ class ApiService {
 
   static String loginEndpoint = '/api/accounts/login/';
   static String logoutEndpoint = '/api/accounts/logout/';
-  static String googleSignupEndpoint = '/api/accounts/google-signup/';
+  static String googleSignupEndpoint = '/api/accounts/social/google/';
+
+
+
+
+
 
   static String registerEndpoint = '/api/accounts/signup/';
 

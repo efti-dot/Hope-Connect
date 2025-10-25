@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controller.dart';
-import 'package:hope_connect_ai_app/app/modules/home/hive_database/favorite_location.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_session_model.dart';
 import 'package:hope_connect_ai_app/app/utils/utils.dart';
 import 'package:http/http.dart' as http;
@@ -15,12 +14,9 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/constants/api_class.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
-import '../../../routes/app_pages.dart';
-import '../../auth/controllers/auth_controller.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
-import '../models/favorite_model.dart';
 import '../models/location_details_model.dart';
 import '../models/specific_session_response.dart';
 import '../utils/address_utils.dart';
@@ -28,7 +24,6 @@ import 'favorite_controller.dart';
 
 class HomeController extends GetxController {
   final chatSessions = <ChatSessionModel>[].obs;
-  final fetchedFavoriteList = <FavoriteResponse>[].obs;
   final chatMessages = <ChatMessageModel>[].obs;
   final TextEditingController textController = TextEditingController();
   final ScrollController scrollController = ScrollController();
@@ -150,6 +145,63 @@ class HomeController extends GetxController {
       );
     } finally {
       isLoading(false);
+    }
+  }
+
+
+
+  var savedLocations = <String>[
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas",
+    "City Mission of Las Vegas"
+  ].obs;
+
+  void deleteLocation(int index) {
+    savedLocations.removeAt(index);
+  }
+
+  @override
+  void onClose() {
+    textController.dispose();
+    scrollController.dispose();
+    isLoggedIn.value = false;
+    chatSessions.clear();
+    super.onClose();
+  }
+
+  // Fetch chat sessions from the server
+  void fetchPreviousSessions() async {
+    isLoading.value = true;
+    print('hello 1');
+
+    try {
+      final response = await client.get(endPoint: ApiService.chatSessions);
+      print('hello 2');
+      print('Response Body-> $response');
+
+      // Extract sessions list
+      final sessionsList = response['data']['sessions'] as List<dynamic>;
+
+      if (sessionsList.isNotEmpty) {
+        print('hello 3');
+
+        final fetchedSessions = sessionsList.map<ChatSessionModel>((json) {
+          return ChatSessionModel.fromJson(json);
+        }).toList();
+        print('hello 4');
+
+        chatSessions.assignAll(fetchedSessions);
+        print('hello 5');
+
+        print("Fetched ${fetchedSessions.length} chat sessions");
+        print('Fetched Chat session successfully: $chatSessions');
+      }
+
+    } catch (e) {
+      print("Error fetching chat sessions: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
   void fetchFavoriteList() async {

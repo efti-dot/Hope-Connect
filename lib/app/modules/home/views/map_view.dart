@@ -271,7 +271,7 @@ class ServicesPage extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white: Colors.white,
+          color: isSelected ? Color(0xffB35646): Colors.white,
           borderRadius: BorderRadius.circular(25),
           boxShadow: [
             BoxShadow(
@@ -284,14 +284,14 @@ class ServicesPage extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18, color:  Color(0xff4D5166)),
+            Icon(icon, size: 18, color: isSelected ?Colors.white: Color(0xff4D5166)),
             const SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xff4D5166),
+                color: isSelected ?Colors.white: Color(0xff4D5166),
               ),
             ),
           ],

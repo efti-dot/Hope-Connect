@@ -53,8 +53,8 @@ class HomeController extends GetxController {
     startNewSession(); // Start new session on app launch
     print('User Address is: $userAddress');
     if (isLoggedIn.value) {
-      await profileResponse(); // Fetch profile data if logged in
-      fetchPreviousSessions(); // Fetch chat sessions
+      await profileResponse();
+      fetchPreviousSessions();
     }
   }
 

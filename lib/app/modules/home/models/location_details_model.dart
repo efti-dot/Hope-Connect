@@ -1,4 +1,5 @@
 class LocationDetailsModel {
+  String? placeId;
   String? name;
   String? formattedAddress;
   String? phoneNumber;
@@ -8,6 +9,7 @@ class LocationDetailsModel {
   List<String>? weekdayText;
 
   LocationDetailsModel({
+    this.placeId,
     this.name,
     this.formattedAddress,
     this.phoneNumber,
@@ -21,6 +23,7 @@ class LocationDetailsModel {
     final details = json['details'] ?? {};
 
     return LocationDetailsModel(
+      placeId: details['place_id'],
       name: details['name'],
       formattedAddress: details['formatted_address'],
       phoneNumber: details['formatted_phone_number'],
@@ -36,16 +39,14 @@ class LocationDetailsModel {
   /// ✅ Convert model to JSON
   Map<String, dynamic> toJson() {
     return {
-      'details': {
-        'name': name,
-        'main_photo_url': placePhoto,
-        'formatted_address': formattedAddress,
-        'formatted_phone_number': phoneNumber,
-        'website': website,
-        'opening_hours': {
-          'open_now': openNow,
-          'weekday_text': weekdayText ?? [],
-        },
+      'place_id': placeId,
+      'name': name,
+      //'main_photo_url': placePhoto,
+      'formatted_address': formattedAddress,
+      'formatted_phone_number': phoneNumber,
+      'website': website,
+      'opening_hours': {
+        'open_now': openNow,
       },
     };
   }

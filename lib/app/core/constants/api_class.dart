@@ -30,5 +30,6 @@ class ApiService {
 
 
   static String addFavoriteEndpoint = '/api/search/favorites/add/';
+  static String fetchFavoriteEndpoint = '/api/search/favorites/';
 
 }

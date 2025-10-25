@@ -32,6 +32,9 @@ class BaseApiClient {
 
   Future<dynamic> post({required String endPoint, dynamic data}) async {
     final uri = Uri.parse(ApiService.baseUrl + endPoint);
+    print('end point xxx: $uri');
+    print('data point xxx: $data');
+
 
     try {
       log('\x1B[92m(post) requesting URL: $uri');

@@ -191,7 +191,7 @@ class ServicesPage extends StatelessWidget {
           onTap: () async {
             print("place id is : ${shelter.id}");
             controller.animateToShelter(shelter);
-            await homeController.fetchLocationDetails(shelter.id);
+            await homeController.fetchLocationDetails(shelter.id??'');
             Get.toNamed(Routes.LOCATIONDETAILS);
           }
         );
@@ -426,7 +426,7 @@ class ShelterCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Icon
-                      Container(
+                      /*Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: _getTypeColor(shelter.type).withOpacity(0.1),
@@ -438,7 +438,7 @@ class ShelterCard extends StatelessWidget {
                           width: 25.sp ,
 
                         ),
-                      ),
+                      ),*/
                       const SizedBox(width: 12),
                       // Name and address
                       Expanded(
@@ -446,7 +446,7 @@ class ShelterCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              shelter.name,
+                              shelter.name??'',
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -519,7 +519,7 @@ class ShelterCard extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          shelter.address,
+                          shelter.address??'',
                           style: TextStyle(
                             fontSize: 14,
                             color: Colors.grey[700],
@@ -540,7 +540,7 @@ class ShelterCard extends StatelessWidget {
     );
   }
 
-  Color _getTypeColor(ShelterType type) {
+  Color _getTypeColor(ShelterType? type) {
     switch (type) {
       case ShelterType.food:
         return Colors.orange;

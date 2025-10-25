@@ -3,12 +3,40 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
+import 'package:hope_connect_ai_app/app/modules/home/models/favorite_model.dart';
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/opening_hours_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:share_plus/share_plus.dart';
+import '../models/location_details_model.dart';
 
 class LocationDetailsPage extends GetView<HomeController> {
   const LocationDetailsPage({super.key});
 
+
+  void shareLocationDetails(LocationDetailsModel details) {
+    if (details == null) return;
+
+    // Prepare the share text
+    final buffer = StringBuffer();
+    buffer.writeln("Check out this place:");
+    if (details.name != null) buffer.writeln("Name: ${details.name}");
+    if (details.formattedAddress != null) buffer.writeln("Address: ${details.formattedAddress}");
+    if (details.phoneNumber != null) buffer.writeln("Phone: ${details.phoneNumber}");
+    if (details.website != null) buffer.writeln("Website: ${details.website}");
+    if (details.openNow != null) {
+      buffer.writeln("Open Now: ${details.openNow! ? "Yes" : "No"}");
+    }
+    if (details.weekdayText != null && details.weekdayText!.isNotEmpty) {
+      buffer.writeln("Opening Hours:");
+      details.weekdayText!.forEach((day) => buffer.writeln("  $day"));
+    }
+    if (details.placePhoto != null) {
+      buffer.writeln("Photo URL: ${details.placePhoto}");
+    }
+
+    // Share the text
+    Share.share(buffer.toString(), subject: details.name ?? "Location Details");
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,10 +50,31 @@ class LocationDetailsPage extends GetView<HomeController> {
         ),
         actions: [
           InkWell(onTap: (){
-            controller.addFavorite();
-          }, child: Icon(Icons.favorite_border)),
-          SizedBox(width: 10.w,),
-          InkWell(onTap: (){}, child: Icon(Icons.share)),
+            (context as Element).markNeedsBuild();
+
+            if(controller.fetchedFavoriteList
+                .any((fav) {
+                  return fav.placeId == controller.locationDetails.value.placeId;
+                })){
+            }else{
+
+              controller.addFavorite();
+              controller.fetchedFavoriteList.add(FavoriteResponse(placeId: controller.locationDetails.value.placeId));
+            }
+
+          }, child: Icon(
+            controller.fetchedFavoriteList
+                .any((fav) => fav.placeId == controller.locationDetails.value.placeId)
+                ? Icons.favorite
+                : Icons.favorite_border,
+          ),),
+
+            SizedBox(width: 10.w,),
+          InkWell(onTap: (){
+            final details = controller.locationDetails.value;
+            shareLocationDetails(details);
+
+          }, child: Icon(Icons.share)),
           SizedBox(width: 20.w,),
         ],
 

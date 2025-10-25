@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/navbar_controller.dart';
+import 'package:hope_connect_ai_app/app/modules/home/hive_database/favorite_location.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/chat_session_model.dart';
 import 'package:hope_connect_ai_app/app/utils/utils.dart';
 import 'package:http/http.dart' as http;
@@ -15,9 +16,11 @@ import '../../../core/constants/api_class.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
 import '../../../routes/app_pages.dart';
+import '../../auth/controllers/auth_controller.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
+import '../models/favorite_model.dart';
 import '../models/location_details_model.dart';
 import '../models/specific_session_response.dart';
 import '../utils/address_utils.dart';
@@ -25,6 +28,7 @@ import 'favorite_controller.dart';
 
 class HomeController extends GetxController {
   final chatSessions = <ChatSessionModel>[].obs;
+  final fetchedFavoriteList = <FavoriteResponse>[].obs;
   final chatMessages = <ChatMessageModel>[].obs;
   final TextEditingController textController = TextEditingController();
   final ScrollController scrollController = ScrollController();
@@ -47,6 +51,7 @@ class HomeController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
+
     // Initialize login status on app startup
     isLoggedIn.value = await Utils.isLogin();
     userAddress = await fetchUserAddress();
@@ -54,60 +59,17 @@ class HomeController extends GetxController {
     startNewSession(); // Start new session on app launch
     print('User Address is: $userAddress');
     if (isLoggedIn.value) {
+      fetchFavoriteList();
       await profileResponse(); // Fetch profile data if logged in
       fetchPreviousSessions(); // Fetch chat sessions
     }
   }
 
 
-  Future<void> fetchLocationDetails(String placeId) async {
-    print("Base url is : $baseUrl");
-    try {
-      isLoading(true);
+  void deleteLocation(String id) {
+    removeFavorite(id);
+    fetchedFavoriteList.removeWhere((element) => element.id==id,);
 
-      final response = await http.get(
-        Uri.parse('${ApiService.baseUrl}/api/search/place-details/?place_id=$placeId'),
-        headers: {'Content-Type': 'application/json'},
-      );
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        print('✅ Response: $data');
-        if (data['details'] != null) {
-          locationDetails.value = LocationDetailsModel.fromJson(data);
-          print('✅ Location details loaded for place_id: $placeId');
-        } else {
-          throw Exception('Invalid response format: "details" missing');
-        }
-      } else {
-        throw Exception(
-            'Failed to load location details (Status: ${response.statusCode})');
-      }
-    } catch (e) {
-      print("❌ Error fetching location details: $e");
-      Get.snackbar(
-        'Error',
-        'Failed to load location details. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red[100],
-        colorText: Colors.red[900],
-      );
-    } finally {
-      isLoading(false);
-    }
-  }
-
-
-
-  var savedLocations = <String>[
-    "City Mission of Las Vegas",
-    "City Mission of Las Vegas",
-    "City Mission of Las Vegas",
-    "City Mission of Las Vegas"
-  ].obs;
-
-  void deleteLocation(int index) {
-    savedLocations.removeAt(index);
   }
 
   @override
@@ -154,34 +116,132 @@ class HomeController extends GetxController {
     }
   }
 
+  Future<void> fetchLocationDetails(String placeId) async {
+    print("Base url is : $baseUrl");
+    try {
+      isLoading(true);
+
+      final response = await http.get(
+        Uri.parse('${ApiService.baseUrl}/api/search/place-details/?place_id=$placeId'),
+        headers: {'Content-Type': 'application/json'},
+      );
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        print('✅ Response: $data');
+        if (data['details'] != null) {
+          locationDetails.value = LocationDetailsModel.fromJson(data);
+          print('✅ Location details loaded for place_id: $placeId');
+        } else {
+          throw Exception('Invalid response format: "details" missing');
+        }
+      } else {
+        throw Exception(
+            'Failed to load location details (Status: ${response.statusCode})');
+      }
+    } catch (e) {
+      print("❌ Error fetching location details: $e");
+      Get.snackbar(
+        'Error',
+        'Failed to load location details. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red[100],
+        colorText: Colors.red[900],
+      );
+    } finally {
+      isLoading(false);
+    }
+  }
+  void fetchFavoriteList() async {
+    isLoading.value = true;
+    print('hello 1');
+
+    try {
+      final response = await client.get(endPoint: ApiService.fetchFavoriteEndpoint);
+      print('hello 2');
+      print('Response Body-> $response');
+
+      // Extract sessions list
+      final favoriteList = response['data']['favorites'] as List<dynamic>;
+
+      if (favoriteList.isNotEmpty) {
+        print('hello 3');
+
+        final fetchedFavorites = favoriteList.map<FavoriteResponse>((json) {
+          return FavoriteResponse.fromJson(json);
+        }).toList();
+        print('hello 4');
+
+        fetchedFavoriteList.assignAll(fetchedFavorites);
+        print('hello 5');
+
+        print("Fetched ${fetchedFavorites.length} chat sessions");
+        print('Fetched Chat session successfully: $chatSessions');
+      }
+
+    } catch (e) {
+      print("Error fetching chat sessions: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> addFavorite()async{
     isLoading.value = true; // Start loading state
+    print('location details: ${locationDetails.toJson()}');
 
     try {
       //Get.toNamed(Routes.REGSUCESS);
       // Send request to API for OTP generation
-      print('response data send: ${locationDetails.toJson()}');
+      print('response data send: ${locationDetails.toJson()}\n\n');
+      print('hello1');
       final response = await client.post(
         endPoint: ApiService.addFavoriteEndpoint,
         data: locationDetails.toJson(), // ✅ call instance method
       );
+      print('hello2');
 
-      print('response:: ${response.body}');
+      //print('response:: ${response.body}');
+      print('response: message: ${response['message']}');
 
       if (response["message"] !=null) {
-        /*AuthSnackbarUtils.showSuccess(
-          response['message'] ?? "Account created successfully",
-        );*/
-        Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGSUCESS);
-        });
+        AuthSnackbarUtils.showSuccess(
+          response['message'] ?? "added to Saved Locations",
+        );
       }
     } catch (e) {
-      print("Password Setup Failed: $e");
+      //print("Password Setup Failed: $e");
       Get.snackbar(
         backgroundColor: AppColors.background,
         "Error",
-        "Check your email",
+        "Location save not successful",
+        snackPosition: SnackPosition.TOP,
+      );
+    } finally {
+      isLoading.value = false; // End loading state
+    }
+
+  }
+  Future<void> removeFavorite(String id)async{
+    isLoading.value = true; // Start loading state
+    try {
+      final response = await client.delete(
+        endPoint: '${ApiService.fetchFavoriteEndpoint}$id/',
+      );
+      print('delete request');
+
+      //print('response:: ${response.body}');
+      print('response: message: ${response['message']}');
+
+      if (response["message"] !=null) {
+
+      }
+    } catch (e) {
+      //print("Password Setup Failed: $e");
+      Get.snackbar(
+        backgroundColor: AppColors.background,
+        "Error",
+        "Check your connection",
         snackPosition: SnackPosition.TOP,
       );
     } finally {

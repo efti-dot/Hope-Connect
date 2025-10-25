@@ -244,17 +244,17 @@ class ShelterController extends GetxController {
 
       shelterMarkers.add(
         Marker(
-          markerId: MarkerId(shelter.id),
-          position: LatLng(shelter.latitude, shelter.longitude),
+          markerId: MarkerId(shelter.id??''),
+          position: LatLng(shelter.latitude??0, shelter.longitude??0),
           infoWindow: InfoWindow(
             title: shelter.name,
-            snippet: '${shelter.distanceMiles.toStringAsFixed(1)} miles away',
+            snippet: '${shelter.distanceMiles!.toStringAsFixed(1)} miles away',
           ),
           icon: icon,
           onTap: () {
             Get.snackbar(
-              shelter.name,
-              shelter.address,
+              shelter.name??'',
+              shelter.address??'',
               snackPosition: SnackPosition.BOTTOM,
               duration: const Duration(seconds: 2),
               backgroundColor: Colors.white,
@@ -301,10 +301,10 @@ class ShelterController extends GetxController {
     // Check if there are any shelters to include in bounds calculation besides user location
     if (filteredShelters.isNotEmpty) {
       for (var shelter in filteredShelters) {
-        if (shelter.latitude < minLat) minLat = shelter.latitude;
-        if (shelter.latitude > maxLat) maxLat = shelter.latitude;
-        if (shelter.longitude < minLng) minLng = shelter.longitude;
-        if (shelter.longitude > maxLng) maxLng = shelter.longitude;
+        if (shelter.latitude! < minLat) minLat = shelter.latitude??0;
+        if (shelter.latitude! > maxLat) maxLat = shelter.latitude??0;
+        if (shelter.longitude! < minLng) minLng = shelter.longitude??0;
+        if (shelter.longitude! > maxLng) maxLng = shelter.longitude??0;
       }
     } else {
       // If no shelters, just animate to user location
@@ -339,7 +339,7 @@ class ShelterController extends GetxController {
     controller.animateCamera(
       CameraUpdate.newCameraPosition(
         CameraPosition(
-          target: LatLng(shelter.latitude, shelter.longitude),
+          target: LatLng(shelter.latitude??0.0, shelter.longitude??0.0),
           zoom: 16,
         ),
       ),
@@ -353,47 +353,52 @@ class ShelterController extends GetxController {
 
 // Shelter Model
 class Shelter {
-  final String id;
-  final String name;
-  final double latitude;
-  final double longitude;
-  final double distanceMiles;
+  final String? id;
+  final String? name;
+  final double? latitude;
+  final double? longitude;
+  final double? distanceMiles;
   final bool? openNow;
-  ShelterType type;
-  final String address;
+  ShelterType? type;
+  final String? address;
   final double? rating;
   final String? icon;
-  final bool isFavorite;
+  final bool? isFavorite;
 
   Shelter({
-    required this.id,
-    required this.name,
-    required this.latitude,
-    required this.longitude,
-    required this.distanceMiles,
+    this.id,
+    this.name,
+    this.latitude,
+    this.longitude,
+    this.distanceMiles,
     this.openNow,
-    required this.type,
-    required this.address,
+    this.type,
+    this.address,
     this.rating,
     this.icon,
     this.isFavorite = false,
   });
 
   // Factory constructor for API response
-  factory Shelter.fromApiJson(Map<String, dynamic> json, ShelterType defaultType) {
-    final location = json['location'] as Map<String, dynamic>;
-    final distanceKm = (json['distance_km'] as num).toDouble();
+  factory Shelter.fromApiJson(Map<String, dynamic> json, ShelterType? defaultType) {
+    final location = json['location'] as Map<String, dynamic>?;
+
+    final distanceKm = (json['distance_km'] != null)
+        ? (json['distance_km'] as num).toDouble()
+        : 0.0;
     final distanceMiles = distanceKm * 0.621371;
 
     // Detect type
-    ShelterType type = defaultType;
+    ShelterType? type = defaultType;
 
     // 1. Check types array first
     if (json['types'] != null && json['types'] is List && (json['types'] as List).isNotEmpty) {
       final firstType = (json['types'] as List).first.toString().toLowerCase();
       if (firstType.contains('restaurant') || firstType.contains('food')) {
         type = ShelterType.food;
-      } else if (firstType.contains('hospital') || firstType.contains('clinic') || firstType.contains('medical')) {
+      } else if (firstType.contains('hospital') ||
+          firstType.contains('clinic') ||
+          firstType.contains('medical')) {
         type = ShelterType.medical;
       } else if (firstType.contains('shelter') || firstType.contains('homeless')) {
         type = ShelterType.shelter;
@@ -406,7 +411,9 @@ class Shelter {
       final keywords = (json['generated_keywords'] as String).toLowerCase();
       if (keywords.contains('food') || keywords.contains('restaurant')) {
         type = ShelterType.food;
-      } else if (keywords.contains('medical') || keywords.contains('hospital') || keywords.contains('clinic')) {
+      } else if (keywords.contains('medical') ||
+          keywords.contains('hospital') ||
+          keywords.contains('clinic')) {
         type = ShelterType.medical;
       } else if (keywords.contains('shelter') || keywords.contains('homeless')) {
         type = ShelterType.shelter;
@@ -416,14 +423,14 @@ class Shelter {
     }
 
     return Shelter(
-      id: json['place_id'] ?? '',
-      name: json['name'] ?? 'Unknown',
-      latitude: (location['lat'] as num).toDouble(),
-      longitude: (location['lng'] as num).toDouble(),
+      id: json['place_id'],
+      name: json['name'],
+      latitude: (location?['lat'] as num?)?.toDouble(),
+      longitude: (location?['lng'] as num?)?.toDouble(),
       distanceMiles: distanceMiles,
       openNow: json['open_now'],
       type: type,
-      address: json['address'] ?? '',
+      address: json['address'],
       rating: json['rating'] != null ? (json['rating'] as num).toDouble() : null,
       icon: json['icon'],
       isFavorite: json['is_favorite'] ?? false,
@@ -435,13 +442,13 @@ class Shelter {
     return Shelter(
       id: json['id'],
       name: json['name'],
-      latitude: json['latitude'],
-      longitude: json['longitude'],
-      distanceMiles: json['distanceMiles'],
+      latitude: (json['latitude'] as num?)?.toDouble(),
+      longitude: (json['longitude'] as num?)?.toDouble(),
+      distanceMiles: (json['distanceMiles'] as num?)?.toDouble(),
       openNow: json['openNow'],
       type: _getShelterType(json['type']),
-      address: json['address'] ?? '',
-      rating: json['rating'],
+      address: json['address'],
+      rating: (json['rating'] as num?)?.toDouble(),
       icon: json['icon'],
       isFavorite: json['is_favorite'] ?? false,
     );
@@ -483,15 +490,15 @@ class Shelter {
 }
 
 class Location {
-  final double lat;
-  final double lng;
+  final double? lat;
+  final double? lng;
 
-  Location({required this.lat, required this.lng});
+  Location({this.lat, this.lng});
 
   factory Location.fromJson(Map<String, dynamic> json) {
     return Location(
-      lat: json['lat'].toDouble(),
-      lng: json['lng'].toDouble(),
+      lat: (json['lat'] as num?)?.toDouble(),
+      lng: (json['lng'] as num?)?.toDouble(),
     );
   }
 }

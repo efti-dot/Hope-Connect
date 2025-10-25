@@ -189,6 +189,12 @@ class EditProfileController extends GetxController {
       print("SignOut Failed: $e");
       Get.snackbar(
           backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
+      Future.delayed(const Duration(milliseconds: 200), () {
+        box.remove('refresh');
+        box.remove('access');
+
+        Get.offAllNamed(Routes.AUTH);
+      });
     } finally {
       isLoading.value = false;
     }

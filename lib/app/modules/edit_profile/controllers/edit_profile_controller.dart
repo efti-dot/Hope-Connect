@@ -119,6 +119,8 @@ class EditProfileController extends GetxController {
       // Add name, email to fields
       addIfNotEmpty("name", nameController.value.text);
       //addIfNotEmpty("email", emailController.value.text);
+      addIfNotEmpty("address", addressController.value.text);
+      //addIfNotEmpty("gender", genderController.value.text);
 
       // Send the request with the fields
       final response = await client.patchMultipart(

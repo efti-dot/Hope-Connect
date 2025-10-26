@@ -86,11 +86,11 @@ class ProfileScreen extends GetView<EditProfileController> {
                   label: 'Saved Locations',
                   onTap: () => Get.toNamed(Routes.SAVEDLOCATION),
                 ),
-                ProfileActionButton(
+                /*ProfileActionButton(
                   icon: Icons.lock_outline,
                   label: 'Change Password',
                   onTap: () {},
-                ),
+                ),*/
                 ProfileActionButton(
                   icon: Icons.logout,
                   label: 'Logout',

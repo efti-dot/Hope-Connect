@@ -116,7 +116,7 @@ class EditProfileView extends GetView<EditProfileController> {
                   onTap: () => _selectDate(context),
                 ),
                 _buildTextField(label: "Address", controller: controller.addressController),
-                _buildTextField(label: "Gender", controller: controller.genderController),
+                //_buildTextField(label: "Gender", controller: controller.genderController),
 
                 const SizedBox(height: 30),
 

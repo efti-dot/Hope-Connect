@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,6 +8,7 @@ import 'package:hope_connect_ai_app/app/modules/home/models/favorite_model.dart'
 import 'package:hope_connect_ai_app/app/modules/home/views/widgets/opening_hours_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../../core/constants/app_strings.dart';
 import '../models/location_details_model.dart';
 
 class LocationDetailsPage extends GetView<HomeController> {
@@ -37,6 +39,7 @@ class LocationDetailsPage extends GetView<HomeController> {
     // Share the text
     Share.share(buffer.toString(), subject: details.name ?? "Location Details");
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -307,16 +310,22 @@ class LocationDetailsPage extends GetView<HomeController> {
                 ),
               ),
               SizedBox(height: 10.h),
-              buildCard(
-                'assets/icons/all-time.png',
-                '24/7 Hotline',
-                'Reach out anytime for support',
+              InkWell(
+                onTap: ()=>_makePhoneCall(AppStrings.emergencyPhoneNo),
+                child: buildCard(
+                  'assets/icons/all-time.png',
+                  '24/7 Hotline',
+                  'Reach out anytime for support',
+                ),
               ),
               SizedBox(height: 10.h),
-              buildCard(
-                'assets/icons/phone-fill.png',
-                'Local outreach team',
-                'Connect with your local agency',
+              InkWell(
+                onTap: ()=>_sendEmail(AppStrings.emergencyEmail),
+                child: buildCard(
+                  'assets/icons/phone-fill.png',
+                  'Local outreach team',
+                  'Connect with your local agency',
+                ),
               ),
               SizedBox(height: 20.h),
             ],
@@ -324,6 +333,40 @@ class LocationDetailsPage extends GetView<HomeController> {
         );
       }),
     );
+  }
+  Future<void> _sendEmail(String? email) async {
+    if (email == null || email.isEmpty) {
+      Get.snackbar("Unavailable", "No email address found for this location");
+      return;
+    }
+
+    final Uri emailUri = Uri(
+      scheme: 'mailto',
+      path: email,
+      // Optional: add default subject/body
+      // queryParameters: {
+      //   'subject': 'Hello',
+      //   'body': 'I wanted to contact you regarding...'
+      // },
+    );
+
+    try {
+      // Directly try to launch without canLaunchUrl
+      await launchUrl(emailUri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      // Fallback dialog if launching fails
+      Get.defaultDialog(
+        title: "Email Client Unavailable",
+        middleText: "No email client found on this device.\nYou can copy this email address:\n\n$email",
+        textConfirm: "Copy",
+        onConfirm: () {
+          Clipboard.setData(ClipboardData(text: email));
+          Get.back();
+          Get.snackbar("Copied", "Email address copied to clipboard");
+        },
+        textCancel: "Close",
+      );
+    }
   }
   String? extractClosingTime(List<String> weekdayText) {
     if (weekdayText.isEmpty) return null;

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hope_connect_ai_app/app/core/constants/app_strings.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/home_controller.dart';
 
@@ -28,6 +31,68 @@ class MainHomeView extends GetView<HomeController> {
     FeatureModel('assets/icons/home-heart-fill.png', 'Getting Medical relief'),
   ];
 
+  Future<void> _sendEmail(String? email) async {
+    if (email == null || email.isEmpty) {
+      Get.snackbar("Unavailable", "No email address found for this location");
+      return;
+    }
+
+    final Uri emailUri = Uri(
+      scheme: 'mailto',
+      path: email,
+      // Optional: add default subject/body
+      // queryParameters: {
+      //   'subject': 'Hello',
+      //   'body': 'I wanted to contact you regarding...'
+      // },
+    );
+
+    try {
+      // Directly try to launch without canLaunchUrl
+      await launchUrl(emailUri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      // Fallback dialog if launching fails
+      Get.defaultDialog(
+        title: "Email Client Unavailable",
+        middleText: "No email client found on this device.\nYou can copy this email address:\n\n$email",
+        textConfirm: "Copy",
+        onConfirm: () {
+          Clipboard.setData(ClipboardData(text: email));
+          Get.back();
+          Get.snackbar("Copied", "Email address copied to clipboard");
+        },
+        textCancel: "Close",
+      );
+    }
+  }
+
+
+
+  Future<void> _makePhoneCall(String? phoneNumber) async {
+    if (phoneNumber == null || phoneNumber.isEmpty) {
+      Get.snackbar("Unavailable", "No phone number found for this location");
+      return;
+    }
+
+    final cleanedNumber = phoneNumber.replaceAll(RegExp(r'[^0-9+]'), '');
+    final Uri uri = Uri(scheme: 'tel', path: cleanedNumber);
+
+    if (await canLaunchUrl(uri)) {
+      try {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        Get.snackbar("Error", "Could not launch dialer");
+      }
+    } else {
+      // Emulator fallback
+      Get.defaultDialog(
+        title: "Call Simulation",
+        middleText: "Dialer not available.\nWould call: $cleanedNumber",
+        textConfirm: "OK",
+        onConfirm: () => Get.back(),
+      );
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -132,16 +197,22 @@ class MainHomeView extends GetView<HomeController> {
                         ),
                       ),
                       SizedBox(height: 10.h),
-                      buildCard(
-                        'assets/icons/all-time.png',
-                        '24/7 Hotline',
-                        'Reach out anytime for support',
+                      InkWell(
+                        onTap: ()=>_makePhoneCall(AppStrings.emergencyPhoneNo),
+                        child: buildCard(
+                          'assets/icons/all-time.png',
+                          '24/7 Hotline',
+                          'Reach out anytime for support',
+                        ),
                       ),
                       SizedBox(height: 10.h),
-                      buildCard(
-                        'assets/icons/phone-fill.png',
-                        'Local outreach team',
-                        'Connect with your local agency',
+                      InkWell(
+                        onTap: ()=>_sendEmail(AppStrings.emergencyEmail),
+                        child: buildCard(
+                          'assets/icons/phone-fill.png',
+                          'Local outreach team',
+                          'Connect with your local agency',
+                        ),
                       ),
                       SizedBox(height: 20.h),
                     ],

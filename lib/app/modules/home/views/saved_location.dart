@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/favorite_model.dart';
+import '../../../routes/app_pages.dart';
 import '../controllers/home_controller.dart';
 
 class SavedLocation extends GetView<HomeController> {
@@ -66,7 +67,14 @@ class SavedLocation extends GetView<HomeController> {
           itemCount: controller.fetchedFavoriteList.length,
           itemBuilder: (context, index) {
             final location = controller.fetchedFavoriteList[index];
-            return _buildLocationCard(context, location, index);
+
+            return InkWell(
+                onTap: ()async{
+
+                  await controller.fetchLocationDetails(location.placeId??'');
+                  Get.toNamed(Routes.LOCATIONDETAILS);
+                },
+                child: _buildLocationCard(context, location, index));
           },
         ),
       ),

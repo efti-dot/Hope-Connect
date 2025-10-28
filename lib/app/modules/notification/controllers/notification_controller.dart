@@ -1,12 +1,14 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
+import 'package:hope_connect_ai_app/app/modules/notification/views/notification_view.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/http_client/client.dart';
+import '../../../core/constants/api_class.dart';
 
 class NotificationController extends GetxController {
   final isLoading = false.obs;
-  // final client = BaseApiClient(); // Uncomment later when using API
-  var notifications = <Event>[].obs;
-  var groupedNotifications = <String, List<Event>>{}.obs;
+  final BaseApiClient client = BaseApiClient();
+  var notifications = <AlertItem>[].obs;
+  var groupedNotifications = <String, List<AlertItem>>{}.obs;
 
   @override
   void onInit() {
@@ -16,43 +18,16 @@ class NotificationController extends GetxController {
 
   Future<void> fetchNotifications() async {
     isLoading.value = true;
-    await Future.delayed(const Duration(seconds: 1)); // simulate loading
 
     try {
-      // 🔹 FAKE API RESPONSE
-      final response = {
-        "results": [
-          {
-            "headline": "Severe weather warning",
-            "description":
-            "Heavy rain and thunderstorms expected this afternoon. Stay safe and find a warm shelter!",
-            "created_at": DateTime.now().subtract(const Duration(hours: 3)).toIso8601String(),
-          },
-          {
-            "headline": "New food pop-up nearby!",
-            "description":
-            "Come grab a hot meal today at Central Park, near the East Entrance. Available until 3:00 PM!",
-            "created_at": DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
-          },
-          {
-            "headline": "Community gathering",
-            "description":
-            "Join our social event this weekend at Riverside Hall to connect with your neighbors.",
-            "created_at": DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
-          },
-          {
-            "headline": "Fresh meals available!",
-            "description":
-            "Stop by Riverside Park near the West Pavilion today until 3:00 PM for a warm, nutritious meal.",
-            "created_at": DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
-          },
-        ]
-      };
-
-      // Parse fake response
-      final eventResponse = EventResponse.fromJson(response);
-      notifications.value = eventResponse.results;
-      groupNotificationsByDate();
+      final response = await client.get(endPoint: ApiService.notificationEndpoint); // Adjust endpoint as needed
+      final notificationResponse = AlertResponse.fromJson(response);
+      if (notificationResponse.success) {
+        notifications.value = notificationResponse.data.notifications;
+        groupNotificationsByDate();
+      } else {
+        throw Exception(notificationResponse.message);
+      }
     } catch (e) {
       Get.snackbar(
         "Error",
@@ -67,10 +42,10 @@ class NotificationController extends GetxController {
 
   // Group notifications by date
   void groupNotificationsByDate() {
-    Map<String, List<Event>> grouped = {};
+    Map<String, List<AlertItem>> grouped = {};
 
     for (var notification in notifications) {
-      String dateCategory = getDateCategory(notification.createdAt);
+      String dateCategory = DateTimeUtils.getDateCategory(notification.createdAt);
       if (grouped.containsKey(dateCategory)) {
         grouped[dateCategory]!.add(notification);
       } else {
@@ -80,51 +55,118 @@ class NotificationController extends GetxController {
 
     groupedNotifications.value = grouped;
   }
-
-  String getDateCategory(DateTime createdAt) {
-    final now = DateTime.now();
-    final difference = now.difference(createdAt);
-
-    if (difference.inDays == 0) {
-      return 'Today';
-    } else if (difference.inDays == 1) {
-      return 'Yesterday';
-    } else {
-      return DateFormat('MMM dd, yyyy').format(createdAt);
-    }
-  }
 }
 
 // ------------------ Models ------------------
 
-class EventResponse {
-  final List<Event> results;
+class AlertResponse {
+  final bool success;
+  final int statusCode;
+  final String message;
+  final AlertData data;
+  final String timestamp;
 
-  EventResponse({required this.results});
+  AlertResponse({
+    required this.success,
+    required this.statusCode,
+    required this.message,
+    required this.data,
+    required this.timestamp,
+  });
 
-  factory EventResponse.fromJson(Map<String, dynamic> json) {
-    return EventResponse(
-      results: List<Event>.from(json['results'].map((x) => Event.fromJson(x))),
+  factory AlertResponse.fromJson(Map<String, dynamic> json) {
+    return AlertResponse(
+      success: json['success'] as bool,
+      statusCode: json['statusCode'] as int,
+      message: json['message'] as String,
+      data: AlertData.fromJson(json['data'] as Map<String, dynamic>),
+      timestamp: json['timestamp'] as String,
     );
   }
 }
 
-class Event {
-  final String headline;
-  final String description;
-  final DateTime createdAt;
+class AlertData {
+  final List<AlertItem> notifications;
+  final Pagination pagination;
 
-  Event({
-    required this.headline,
-    required this.description,
-    required this.createdAt,
+  AlertData({
+    required this.notifications,
+    required this.pagination,
   });
 
-  factory Event.fromJson(Map<String, dynamic> json) {
-    return Event(
-      headline: json['headline'],
-      description: json['description'],
-      createdAt: DateTime.parse(json['created_at']),
+  factory AlertData.fromJson(Map<String, dynamic> json) {
+    return AlertData(
+      notifications: (json['notifications'] as List)
+          .map((item) => AlertItem.fromJson(item as Map<String, dynamic>))
+          .toList(),
+      pagination: Pagination.fromJson(json['pagination'] as Map<String, dynamic>),
+    );
+  }
+}
+
+class AlertItem {
+  final String id;
+  final String category;
+  final String sourceId;
+  final String event;
+  final String severity;
+  final String headline;
+  final String description;
+  final String instruction;
+  final String area;
+  final DateTime createdAt;
+  final bool sent;
+
+  AlertItem({
+    required this.id,
+    required this.category,
+    required this.sourceId,
+    required this.event,
+    required this.severity,
+    required this.headline,
+    required this.description,
+    required this.instruction,
+    required this.area,
+    required this.createdAt,
+    required this.sent,
+  });
+
+  factory AlertItem.fromJson(Map<String, dynamic> json) {
+    return AlertItem(
+      id: json['id'] as String,
+      category: json['category'] as String,
+      sourceId: json['source_id'] as String,
+      event: json['event'] as String,
+      severity: json['severity'] as String,
+      headline: json['headline'] as String,
+      description: json['description'] as String,
+      instruction: json['instruction'] as String,
+      area: json['area'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      sent: json['sent'] as bool,
+    );
+  }
+}
+
+class Pagination {
+  final int page;
+  final int pageSize;
+  final int totalCount;
+  final int totalPages;
+
+  Pagination({
+    required this.page,
+    required this.pageSize,
+    required this.totalCount,
+    required this.totalPages,
+  });
+
+  factory Pagination.fromJson(Map<String, dynamic> json) {
+    return Pagination(
+      page: json['page'] as int,
+      pageSize: json['page_size'] as int,
+      totalCount: json['total_count'] as int,
+      totalPages: json['total_pages'] as int,
     );
   }
 }

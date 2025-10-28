@@ -24,7 +24,6 @@ class SavedLocation extends GetView<HomeController> {
           ),
           TextButton(
             onPressed: () {
-
               controller.deleteLocation(controller.fetchedFavoriteList[index].id!);
               Get.back();
             },
@@ -50,7 +49,7 @@ class SavedLocation extends GetView<HomeController> {
         backgroundColor: const Color(0xFFF8F3E7),
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87),
           onPressed: () => Get.back(),
         ),
         title: const Text(
@@ -69,12 +68,12 @@ class SavedLocation extends GetView<HomeController> {
             final location = controller.fetchedFavoriteList[index];
 
             return InkWell(
-                onTap: ()async{
-
-                  await controller.fetchLocationDetails(location.placeId??'');
-                  Get.toNamed(Routes.LOCATIONDETAILS);
-                },
-                child: _buildLocationCard(context, location, index));
+              onTap: () async {
+                await controller.fetchLocationDetails(location.placeId ?? '');
+                Get.toNamed(Routes.LOCATIONDETAILS);
+              },
+              child: _buildLocationCard(context, location, index),
+            );
           },
         ),
       ),
@@ -82,121 +81,154 @@ class SavedLocation extends GetView<HomeController> {
   }
 
   Widget _buildLocationCard(BuildContext context, FavoriteResponse item, int index) {
-    // Example: calculate distance text
-    /*final distanceText = (item.distanceMiles != null)
-        ? "${item.distanceMiles!.toStringAsFixed(1)} miles"
-        : "Distance N/A";*/
-
-    // Example: open status
     final isOpen = item.openingHours?.openNow ?? false;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: const Color(0xFFFDFBF8),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.brown.withOpacity(0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 6,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header row: Name & Open status
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  item.name ?? 'Unknown',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // --- Header Row ---
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8F3E7),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  overflow: TextOverflow.ellipsis,
+                  child: const Icon(Icons.location_pin, color: Colors.redAccent),
                 ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: isOpen ? Colors.green[600] : Colors.grey,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  isOpen ? "OPEN" : "CLOSED",
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    item.name ?? 'Unknown Location',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 16.5,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black87,
+                      letterSpacing: 0.2,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: isOpen ? const Color(0xFFDFEFE0) : const Color(0xFFEDECEC),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    isOpen ? 'Open' : 'Closed',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: isOpen ? Colors.green[800] : Colors.grey[700],
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                  onPressed: () => _showDeleteDialog(context, index),
+                ),
+              ],
+            ),
 
-          // Distance / walk time row
-          Row(
-            children: [
-              const Icon(Icons.directions_walk, size: 16, color: Colors.redAccent),
-              const SizedBox(width: 6),
-              Text(
-                "24 mins by walking ()", // you can calculate actual time if available
-                style: const TextStyle(fontSize: 13, color: Colors.black54),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
+            const SizedBox(height: 10),
+            Divider(color: Colors.grey.shade300, thickness: 0.6, height: 20),
 
-          // Accepting walk-ins / other info
-          Row(
-            children: [
-              const Icon(Icons.access_time, size: 16, color: Colors.orangeAccent),
-              const SizedBox(width: 6),
-              Text(
-                item.openingHours != null ? "Accepting walk-ins" : "No info available",
-                style: const TextStyle(fontSize: 13, color: Colors.black54),
+            // --- Address Section ---
+            if (item.formattedAddress != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.place_outlined, size: 18, color: Colors.brown),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        item.formattedAddress!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          color: Colors.black87,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
 
-          // Type tags and delete button
-          Row(
-            children: [
-              /*if (item.type != null)
-                _buildTag(item.type!.typeLabel),*/
-              const Spacer(),
-              IconButton(
-                onPressed: () => _showDeleteDialog(context, index),
-                icon: const Icon(Icons.delete, color: Colors.redAccent),
+            // --- Phone Section ---
+            if (item.formattedPhoneNumber != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  children: [
+                    const Icon(Icons.phone_outlined, size: 18, color: Colors.brown),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        item.formattedPhoneNumber!,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          color: Colors.black87,
+                          height: 1.3,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
-        ],
+
+            // --- Website Section ---
+            if (item.website != null)
+              Row(
+                children: [
+                  const Icon(Icons.language, size: 18, color: Colors.brown),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      item.website!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        color: Colors.blueGrey,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }
 
 
 
-  Widget _buildTag(String text) {
-    return Container(
-      margin: const EdgeInsets.only(right: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF3F3F3),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 12, color: Colors.black87),
-      ),
-    );
-  }
 }

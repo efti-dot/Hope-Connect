@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart'; // For kDebugMode
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -7,42 +10,93 @@ import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
 import '../../../core/constants/api_class.dart';
 import '../../../core/http_client/client.dart';
+import '../../../core/http_client/exception.dart';
+// Assuming custom exceptions like BadRequestException from BaseApiClient
 
 class AuthController extends GetxController {
+  // Text controllers for registration
   final regEmailController = TextEditingController();
   final regPasswordController = TextEditingController();
   final regConfirmPasswordController = TextEditingController();
-  final rememberMe = false.obs;
 
+  // Text controllers for login
   final loginEmailController = TextEditingController();
   final loginPasswordController = TextEditingController();
 
+  // Form keys for validation
   final regEmailKey = GlobalKey<FormState>();
   final regPasswordKey = GlobalKey<FormState>();
   final signInKey = GlobalKey<FormState>();
 
+  // Remember me for login
+  final rememberMe = false.obs;
+
+  // API client (baseUrl seems unused, removed)
   final BaseApiClient client = BaseApiClient();
-  final ApiService baseUrl = ApiService();
+
+  // Observables
   var isLoading = false.obs;
 
-  var otpValue = '';
-  final Rx<GoogleSignInAccount?> currentUser = Rx<GoogleSignInAccount?>(null);
+  // Google Sign-In instance
+  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
 
-  @override
-  void onClose() {
-    // Dispose the controllers when the controller is disposed
-    /*regEmailController.dispose();
-    regPasswordController.dispose();
-    regConfirmPasswordController.dispose();*/
-    super.onClose();
-  }
+  bool _isGoogleSignInInitialized = false;
 
   @override
   void onInit() {
     super.onInit();
+    // Initialize Google Sign-In asynchronously
+    _initializeGoogleSignIn();
   }
 
-  // Method for email signup request
+  Future<void> _initializeGoogleSignIn() async {
+    if (_isGoogleSignInInitialized) return;
+
+    try {
+      // Initialize with client IDs if needed (add your actual IDs)
+      await _googleSignIn.initialize(
+        // clientId: 'your-client-id',
+        // serverClientId: 'your-server-client-id',
+      );
+      _isGoogleSignInInitialized = true;
+
+      // Attempt lightweight (silent) authentication
+      await _googleSignIn.attemptLightweightAuthentication();
+
+      // Optional: Listen to authentication events
+      // _googleSignIn.authenticationEvents.listen(_handleAuthEvent);
+    } catch (e) {
+      if (kDebugMode) {
+        print('Google Sign-In Initialization Failed: $e');
+      }
+    }
+  }
+
+  @override
+  void onClose() {
+    // Dispose all text controllers to prevent memory leaks
+    regEmailController.dispose();
+    regPasswordController.dispose();
+    regConfirmPasswordController.dispose();
+    loginEmailController.dispose();
+    loginPasswordController.dispose();
+    super.onClose();
+  }
+
+  // Helper to clear registration fields
+  void _clearRegistrationFields() {
+    regEmailController.clear();
+    regPasswordController.clear();
+    regConfirmPasswordController.clear();
+  }
+
+  // Helper to clear login fields
+  void _clearLoginFields() {
+    loginEmailController.clear();
+    loginPasswordController.clear();
+  }
+
+  // Method for email signup request (restored API call assuming OTP or verification step)
   Future<void> signupEmail() async {
     if (!regEmailKey.currentState!.validate()) return; // Form validation
     isLoading.value = true; // Start loading state
@@ -61,18 +115,13 @@ class AuthController extends GetxController {
     }
   }
 
-
-
-  // Method for password signup request
+  // Method for password setup (uncommented and fixed)
   Future<void> setupPassword() async {
-    if (!regPasswordKey.currentState!.validate()) return; // Form validation
-    isLoading.value = true; // Start loading state
+    if (!regPasswordKey.currentState!.validate()) return;
+    isLoading.value = true;
 
     try {
-
-      //Get.toNamed(Routes.REGSUCESS);
-      // Send request to API for OTP generation
-      final response = await client.post(///todo uncomment this logic
+      final response = await client.post(
         endPoint: ApiService.registerEndpoint,
         data: {
           "email": regEmailController.text.trim(),
@@ -81,36 +130,42 @@ class AuthController extends GetxController {
         },
       );
 
-      print("Signup Success: $response");
-      if (response["message"] !=null) {
-        /*AuthSnackbarUtils.showSuccess(
+      if (kDebugMode) {
+        print("Password Setup Success: $response");
+      }
+
+      if (response["message"] != null) {
+        AuthSnackbarUtils.showSuccess(
           response['message'] ?? "Account created successfully",
-        );*/
-        Future.delayed(const Duration(milliseconds: 200), () {
-          Get.toNamed(Routes.REGSUCESS);
-        });
+        );
+        await Future.delayed(const Duration(milliseconds: 200));
+        _clearRegistrationFields();
+        Get.toNamed(Routes.REGSUCESS);
+      } else {
+        throw Exception('Unexpected response format');
       }
     } catch (e) {
-      print("Password Setup Failed: $e");
+      if (kDebugMode) {
+        print("Password Setup Failed: $e");
+      }
+      String errorMessage = _getErrorMessage(e);
       Get.snackbar(
-          backgroundColor: AppColors.background,
         "Error",
-        "Check your email",
+        errorMessage,
+        backgroundColor: AppColors.background,
         snackPosition: SnackPosition.TOP,
       );
     } finally {
-      isLoading.value = false; // End loading state
+      isLoading.value = false;
     }
   }
 
-  // Method for email signup request
+  // Method for signing in with email and password (fixed duplicates)
   Future<void> signInWithEmail() async {
-    //Get.offAndToNamed(Routes.NAVBAR);
-    // Get.toNamed(Routes.HOME);
-    if (!signInKey.currentState!.validate()) return; // Form validation
-    isLoading.value = true; // Start loading state
+    if (!signInKey.currentState!.validate()) return;
+    isLoading.value = true;
+
     try {
-      // Send request to API for OTP generation
       final response = await client.post(
         endPoint: ApiService.loginEndpoint,
         data: {
@@ -118,143 +173,205 @@ class AuthController extends GetxController {
           "password": loginPasswordController.text.trim(),
         },
       );
-      print('login response: $response');
-      // Check if the response is successful
+
+      if (kDebugMode) {
+        print('Login response: $response'); // Debug only; avoid in prod for sensitive data
+      }
+
       if (response["success"] == true && response["data"] != null) {
-        final box = GetStorage();
-        final data = response["data"]; // Get the nested 'data' map
-        print('the response is sucess');
+        final data = response["data"];
+        // Flexible token extraction (adjust based on exact success structure)
+        final tokens = data["tokens"] ?? data;
+        final String? accessToken = tokens["access"];
+        final String? refreshToken = tokens["refresh"];
 
-        // Access tokens from the 'data' map
-        final String? accessToken = data["access"];
-        final String? refreshToken = data["refresh"];
-
-        if (response["success"] == true && response["data"] != null) {
+        if (accessToken != null && refreshToken != null) {
           final box = GetStorage();
-          final data = response["data"];
-          print('the response is success');
+          await box.write("access", accessToken);
+          await box.write("refresh", refreshToken);
 
-          // ✅ Correct way to access tokens
-          final tokens = data["tokens"];
-          final String? accessToken = tokens?["access"];
-          final String? refreshToken = tokens?["refresh"];
-
-          if (accessToken != null && refreshToken != null) {
-            await box.write("access", accessToken);
-            await box.write("refresh", refreshToken);
-
-            print("✅ Saved token: ${box.read('access')} && ${box.read('refresh')}");
-
-            Get.snackbar(
-              "Success",
-              "✅ Login successful",
-              backgroundColor: AppColors.background,
-              snackPosition: SnackPosition.TOP,
-            );
-
-            Get.offAndToNamed(Routes.NAVBAR);
-          } else {
-            print("Login Failed: Tokens not found in response data.");
-            Get.snackbar(
-              "Error",
-              "Authentication failed. Tokens not provided.",
-              backgroundColor: AppColors.background,
-              snackPosition: SnackPosition.TOP,
-            );
+          if (rememberMe.value) {
+            // Optionally save email/password securely (use encrypted storage like flutter_secure_storage)
+            // await box.write('saved_email', loginEmailController.text.trim());
+            // await box.write('saved_password', loginPasswordController.text.trim()); // WARNING: Insecure; use hashing/encryption
           }
-        }
 
+          if (kDebugMode) {
+            print("Saved tokens successfully"); // Avoid printing actual tokens
+          }
+
+          Get.snackbar(
+            "Success",
+            "✅ Login successful",
+            backgroundColor: AppColors.background,
+            snackPosition: SnackPosition.TOP,
+          );
+
+          _clearLoginFields();
+          Get.offAndToNamed(Routes.NAVBAR);
+        } else {
+          throw Exception("Tokens not found in response data");
+        }
       } else {
-        // Handle cases where login status is not 'success'
-        final String message = response["message"] ?? "Unknown login error.";
-        print("Login Failed: $message");
-        Get.snackbar(
-          backgroundColor: AppColors.background,
-          "Error",
-          "Login not successful",
-          snackPosition: SnackPosition.TOP,
-        );
+        // Fallback for non-exception cases (though unlikely if client throws on 4xx)
+        throw Exception(response["message"] ?? "Unknown login error");
       }
     } catch (e) {
-      print("Sign In Failed: $e");
+      if (kDebugMode) {
+        print("Sign In Failed: $e");
+      }
+
+      String errorMessage = 'An unknown error occurred.';
+      if (e is BadRequestException) {
+        try {
+          // Parse the error body from e.message (which is JSON string)
+          final errorJson = jsonDecode(e.message ?? '{}');
+          final errors = errorJson['data']?['errors']?['non_field_errors'];
+          if (errors != null && errors is List && errors.isNotEmpty) {
+            errorMessage = errors[0]; // e.g., "Invalid email or password."
+          } else {
+            errorMessage = errorJson['message'] ?? 'Invalid request. Please check your input.';
+          }
+        } catch (_) {
+          errorMessage = 'Invalid request. Please check your input.';
+        }
+      } else {
+        errorMessage = _getErrorMessage(e);
+      }
+
       Get.snackbar(
-        backgroundColor: AppColors.background,
         "Error",
-        'Login not sucessfull',
+        errorMessage,
+        backgroundColor: AppColors.background,
         snackPosition: SnackPosition.TOP,
       );
-    } finally {
-      isLoading.value = false; // End loading state
-    }
-  }
-
-  Future<void> googleLogin() async {
-    try {
-      await GoogleSignIn.instance.authenticate();
-    } catch (e) {
-      // Get.snackbar("Error", "Google Sign-In failed: $e");
-      final GoogleSignIn signIn = GoogleSignIn.instance;
-
-      // Initialize Google Sign-In
-      signIn.initialize().then((_) {
-        signIn.authenticationEvents.listen((event) async {
-          switch (event) {
-            case GoogleSignInAuthenticationEventSignIn():
-              currentUser.value = event.user;
-              final auth = await event.user.authentication;
-
-              // Send login body to backend
-              await googleSignUp(body: {"id_token": auth.idToken ?? ""});
-
-            case GoogleSignInAuthenticationEventSignOut():
-              currentUser.value = null;
-          }
-        });
-
-        // Attempt auto-login
-        signIn.attemptLightweightAuthentication();
-      });
-    }
-  }
-
-  /// 🔹 Call backend with Google token
-  Future<void> googleSignUp({required Map<String, dynamic> body}) async {
-    try {
-      isLoading.value = true;
-      final resp = await client.post(
-        data: body,
-        endPoint: ApiService.googleSignupEndpoint,
-      );
-
-      print("Google signup response: $resp");
-      final String? accessToken = resp["access"];
-      final String? refreshToken = resp["refresh"];
-
-      final box = GetStorage();
-      await box.write("access", accessToken);
-      await box.write("refresh", refreshToken);
-
-      print("Saved token: ${box.read('access')} && ${box.read('refresh')}");
-      Get.snackbar(
-          backgroundColor: AppColors.background,"Success", "Google login successful");
-      // Navigate or save tokens here
-      Get.offAndToNamed(Routes.NAVBAR);
-    } catch (e) {
-      // Get.snackbar("Error", "Something went wrong: ");
-      print("Google Sign-Up Failed: $e");
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<void> googleLogout() async {
-    await GoogleSignIn.instance.disconnect();
-    currentUser.value = null;
+  // Method for Google login
+  Future<void> googleLogin() async {
+    await _initializeGoogleSignIn();
+    isLoading.value = true;
+
+    try {
+      final GoogleSignInAccount? googleUser = await _googleSignIn.authenticate();
+      if (googleUser == null) return; // User canceled
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final String? idToken = googleAuth.idToken;
+
+      if (idToken == null) {
+        throw Exception('Failed to retrieve ID token');
+      }
+
+      await googleSignUp(body: {"id_token": idToken});
+    } catch (e) {
+      if (kDebugMode) {
+        print("Google Sign-In Failed: $e");
+      }
+      String errorMessage = _getErrorMessage(e);
+      Get.snackbar(
+        "Error",
+        errorMessage,
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
+    } finally {
+      isLoading.value = false;
+    }
   }
 
-  // Placeholder for guest mode functionality (if needed)
+  // Backend call for Google sign-up/login
+  Future<void> googleSignUp({required Map<String, dynamic> body}) async {
+    try {
+      final resp = await client.post(
+        data: body,
+        endPoint: ApiService.googleSignupEndpoint,
+      );
+
+      if (kDebugMode) {
+        print("Google signup response: $resp");
+      }
+
+      final String? accessToken = resp["access"];
+      final String? refreshToken = resp["refresh"];
+
+      if (accessToken != null && refreshToken != null) {
+        final box = GetStorage();
+        await box.write("access", accessToken);
+        await box.write("refresh", refreshToken);
+
+        if (kDebugMode) {
+          print("Saved tokens successfully");
+        }
+
+        Get.snackbar(
+          "Success",
+          "Google login successful",
+          backgroundColor: AppColors.background,
+          snackPosition: SnackPosition.TOP,
+        );
+
+        Get.offAndToNamed(Routes.NAVBAR);
+      } else {
+        throw Exception("Tokens not found in response");
+      }
+    } catch (e) {
+      throw e; // Rethrow to parent catcher
+    }
+  }
+
+  // Method for Google logout
+  Future<void> googleLogout() async {
+    try {
+      await _googleSignIn.signOut();
+      await _googleSignIn.disconnect();
+      final box = GetStorage();
+      await box.remove("access");
+      await box.remove("refresh");
+      Get.snackbar(
+        "Success",
+        "Logged out successfully",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
+    } catch (e) {
+      if (kDebugMode) {
+        print("Google Logout Failed: $e");
+      }
+      Get.snackbar(
+        "Error",
+        "Logout failed",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
+    }
+  }
+
+  // Placeholder for guest mode
   void guestMode() {
-    // Implement guest mode functionality if needed
+    // Implement guest mode if needed, e.g., navigate without auth
+  }
+
+  // Helper for error messages
+  String _getErrorMessage(dynamic e) {
+    if (e is BadRequestException) {
+      return e.message ?? 'Invalid request. Check input.';
+    } else if (e is UnAuthorizedException) {
+      return 'Unauthorized. Check credentials.';
+    } else if (e is NotFoundException) {
+      return 'Resource not found.';
+    } else if (e is ServerException) {
+      return 'Server error. Try later.';
+    } else if (e is FetchDataException) {
+      return 'No internet. Check network.';
+    } else if (e is ApiNotRespondingException) {
+      return 'Server timeout. Try later.';
+    } else {
+      return e.toString().replaceAll('Exception: ', '');
+    }
   }
 }
 
@@ -264,15 +381,13 @@ class AuthSnackbarUtils {
       title,
       message,
       snackPosition: SnackPosition.TOP,
-      backgroundColor: Colors.white.withOpacity(0.1),
-      colorText: Colors.black,
+      backgroundColor: Colors.green.withOpacity(0.1), // Better for success
+      colorText: Colors.green,
       margin: const EdgeInsets.all(12),
       borderRadius: 8,
-      duration: const Duration(milliseconds: 1600),
+      duration: const Duration(seconds: 2),
     );
-    Future.delayed(const Duration(milliseconds: 2100), () {
-      Get.back();
-    });
+    // Removed Get.back() as snackbar auto-dismisses
   }
 
   static void showError(String message, {String title = "Error"}) {

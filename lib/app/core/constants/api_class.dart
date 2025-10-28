@@ -8,10 +8,6 @@ class ApiService {
   static String googleSignupEndpoint = '/api/accounts/social/google/';
 
 
-
-
-
-
   static String registerEndpoint = '/api/accounts/signup/';
 
 

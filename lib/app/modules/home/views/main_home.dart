@@ -7,6 +7,7 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_strings.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/constants/api_class.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/home_controller.dart';
 
@@ -65,9 +66,6 @@ class MainHomeView extends GetView<HomeController> {
       );
     }
   }
-
-
-
   Future<void> _makePhoneCall(String? phoneNumber) async {
     if (phoneNumber == null || phoneNumber.isEmpty) {
       Get.snackbar("Unavailable", "No phone number found for this location");
@@ -93,138 +91,148 @@ class MainHomeView extends GetView<HomeController> {
       );
     }
   }
+
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildTopSection(),
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(height: 20.h),
-                Padding(
-                  padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      InkWell(
-                        onTap: ()async{
-                 
-                        },
-                        child: Text(
-                          'We are here to help',
-                          style: GoogleFonts.poppins(
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF0C0722),
+    if (controller.isLoading.value) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    else{
+      return Obx(() {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildTopSection(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(height: 20.h),
+                    Padding(
+                      padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: ()async{
+
+                            },
+                            child: Text(
+                              'We are here to help',
+                              style: GoogleFonts.poppins(
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF0C0722),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      SizedBox(height: 12.h),
-                      SizedBox(
-                        height: 148.h,
-                        width: double.infinity,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: features.length,
-                          itemBuilder: (context, index) {
-                            return Container(
-                              margin: EdgeInsets.only(right: 10.w),
-                              width: 116.w,
-                              height: 145.h,
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.sp,
-                                vertical: 18.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(14.r),
-                              ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: Color(0xFFD9D9D9)),
-                                    ),
-                                    padding: EdgeInsets.all(3.sp),
-                                    height: 45.sp,
-                                    width: 45.sp,
-                                    child: Image.asset(features[index].icon),
+                          SizedBox(height: 12.h),
+                          SizedBox(
+                            height: 148.h,
+                            width: double.infinity,
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: features.length,
+                              itemBuilder: (context, index) {
+                                return Container(
+                                  margin: EdgeInsets.only(right: 10.w),
+                                  width: 116.w,
+                                  height: 145.h,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12.sp,
+                                    vertical: 18.h,
                                   ),
-                                  Spacer(),
-                                  Text(
-                                    features[index].title,
-                                    style: GoogleFonts.notoSans(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 14.sp,
-                                      //height: 18.sp,
-                                      //letterSpacing: -5.sp,
-                                    ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(14.r),
                                   ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          border: Border.all(color: Color(0xFFD9D9D9)),
+                                        ),
+                                        padding: EdgeInsets.all(3.sp),
+                                        height: 45.sp,
+                                        width: 45.sp,
+                                        child: Image.asset(features[index].icon),
+                                      ),
+                                      Spacer(),
+                                      Text(
+                                        features[index].title,
+                                        style: GoogleFonts.notoSans(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 14.sp,
+                                          //height: 18.sp,
+                                          //letterSpacing: -5.sp,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          SizedBox(height: 10.h),
+
+                          Text(
+                            'Alerts',
+                            style: GoogleFonts.poppins(
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF0C0722),
+                            ),
+                          ),
+
+                          SizedBox(height: 12.h),
+
+                          WeatherAlertCard(),
+                          SizedBox(height: 10.h),
+                          Text(
+                            'Need Emergency help?',
+                            style: GoogleFonts.poppins(
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF0C0722),
+                            ),
+                          ),
+                          SizedBox(height: 10.h),
+                          InkWell(
+                            onTap: ()=>_makePhoneCall(AppStrings.emergencyPhoneNo),
+                            child: buildCard(
+                              'assets/icons/all-time.png',
+                              '24/7 Hotline',
+                              'Reach out anytime for support',
+                            ),
+                          ),
+                          SizedBox(height: 10.h),
+                          InkWell(
+                            onTap: ()=>_sendEmail(AppStrings.emergencyEmail),
+                            child: buildCard(
+                              'assets/icons/phone-fill.png',
+                              'Local outreach team',
+                              'Connect with your local agency',
+                            ),
+                          ),
+                          SizedBox(height: 20.h),
+                        ],
                       ),
-                      SizedBox(height: 10.h),
-            
-                      Text(
-                        'Alerts',
-                        style: GoogleFonts.poppins(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF0C0722),
-                        ),
-                      ),
-            
-                      SizedBox(height: 12.h),
-            
-                      WeatherAlertCard(),
-                      SizedBox(height: 10.h),
-                      Text(
-                        'Need Emergency help?',
-                        style: GoogleFonts.poppins(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF0C0722),
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      InkWell(
-                        onTap: ()=>_makePhoneCall(AppStrings.emergencyPhoneNo),
-                        child: buildCard(
-                          'assets/icons/all-time.png',
-                          '24/7 Hotline',
-                          'Reach out anytime for support',
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      InkWell(
-                        onTap: ()=>_sendEmail(AppStrings.emergencyEmail),
-                        child: buildCard(
-                          'assets/icons/phone-fill.png',
-                          'Local outreach team',
-                          'Connect with your local agency',
-                        ),
-                      ),
-                      SizedBox(height: 20.h),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-        
-      ],
-    );
+
+          ],
+        );
+      },);
+    }
+
   }
 
   Container buildCard(String icon, String title, String detail) {
@@ -274,7 +282,7 @@ class MainHomeView extends GetView<HomeController> {
           bottomRight: Radius.circular(20.r),
         ),
         image: DecorationImage(
-          image: AssetImage('assets/images/status_bar.png'),
+          image: AssetImage('assets/images/status_bar.png',),fit: BoxFit.fill
         ),
       ),
       child: SafeArea(
@@ -285,6 +293,7 @@ class MainHomeView extends GetView<HomeController> {
               children: [
                 Expanded(
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Welcome Back,',
@@ -295,7 +304,7 @@ class MainHomeView extends GetView<HomeController> {
                         ),
                       ),
                       Text(
-                        'Arisa',
+                        controller.userProfileResponse.value?.name??'',
                         style: GoogleFonts.poppins(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w600,
@@ -303,21 +312,20 @@ class MainHomeView extends GetView<HomeController> {
                         ),
                       ),
                     ],
-                    crossAxisAlignment: CrossAxisAlignment.start,
                   ),
                 ),
                 InkWell(
 
                   onTap: ()=>Get.toNamed(Routes.PROFILEVIEW),
                   child: CircleAvatar(
-                    radius: 25,
-                    backgroundColor: Colors.white,
-                    child: const CircleAvatar(
-                      radius: 30,
-                      backgroundImage: AssetImage(
-                        'assets/images/profile_pic.png',
-                      ),
-                    ),
+                    radius: 35,
+                    backgroundColor: Colors.grey[300],
+                    backgroundImage: controller.userProfileResponse.value?.profilePicture != null
+                        ? NetworkImage(
+                      '${ApiService.baseUrl}${controller.userProfileResponse.value?.profilePicture}',
+                    )
+                        : const AssetImage('assets/images/profile_pic.png')
+                    as ImageProvider,
                   ),
                 ),
               ],

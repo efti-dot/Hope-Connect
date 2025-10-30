@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
+import '../../../core/constants/api_class.dart';
 import '../controllers/edit_profile_controller.dart';
 
 class ProfileScreen extends GetView<EditProfileController> {
@@ -52,7 +53,7 @@ class ProfileScreen extends GetView<EditProfileController> {
                   backgroundColor: Colors.grey[300],
                   backgroundImage: user?.profilePicture != null
                       ? NetworkImage(
-                    'http://86.38.204.185${user!.profilePicture!}',
+                    '${ApiService.baseUrl}${user!.profilePicture!}',
                   )
                       : const AssetImage('assets/images/profile_pic.png')
                   as ImageProvider,

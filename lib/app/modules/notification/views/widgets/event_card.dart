@@ -1,18 +1,39 @@
 import 'package:flutter/material.dart';
-import '../../controllers/notification_controller.dart'; // or wherever your Event class is defined
+import '../../controllers/notification_controller.dart'; // Assuming NotificationItem is defined here
 
 class AlertCard extends StatelessWidget {
-  final Event event;
+  final AlertItem notification;
   final String time;
 
   const AlertCard({
     super.key,
-    required this.event,
+    required this.notification,
     required this.time,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Customize icon based on severity
+    IconData icon;
+    Color iconColor;
+    switch (notification.severity.toLowerCase()) {
+      case 'minor':
+        icon = Icons.info_outline;
+        iconColor = Colors.blueAccent;
+        break;
+      case 'moderate':
+        icon = Icons.warning_amber_rounded;
+        iconColor = Colors.orangeAccent;
+        break;
+      case 'severe':
+        icon = Icons.error_outline;
+        iconColor = Colors.redAccent;
+        break;
+      default:
+        icon = Icons.notifications;
+        iconColor = Colors.grey;
+    }
+
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
@@ -37,9 +58,9 @@ class AlertCard extends StatelessWidget {
               color: const Color(0xFFF9F3EB),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
-              Icons.warning_amber_rounded,
-              color: Colors.redAccent,
+            child: Icon(
+              icon,
+              color: iconColor,
               size: 28,
             ),
           ),
@@ -56,7 +77,7 @@ class AlertCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        event.headline,
+                        notification.headline,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -68,12 +89,12 @@ class AlertCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.redAccent,
+                        color: iconColor,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text(
-                        "Alert",
-                        style: TextStyle(
+                      child: Text(
+                        notification.severity,
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -85,13 +106,34 @@ class AlertCard extends StatelessWidget {
                 const SizedBox(height: 6),
 
                 Text(
-                  event.description,
+                  notification.description,
                   style: const TextStyle(
                     fontSize: 14,
                     height: 1.4,
                     color: Color(0xFF4A4A4A),
                   ),
                 ),
+                if (notification.instruction.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Instruction: ${notification.instruction}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Colors.blueGrey,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+                if (notification.area.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Area: ${notification.area}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Colors.blueGrey,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 8),
 
                 Text(

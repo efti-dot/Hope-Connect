@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -13,49 +14,80 @@ import '../../../utils/utils.dart';
 import '../../auth/controllers/auth_controller.dart';
 
 class EditProfileController extends GetxController {
-  // Controllers for fields
-  final nameController = TextEditingController().obs;
-  final dobController = TextEditingController();
-  final emailController = TextEditingController().obs;
-  final phoneController = TextEditingController();
+  // Controllers for fields (removed unnecessary .obs)
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController dobController = TextEditingController();
+  final TextEditingController addressController = TextEditingController();
 
+  // For gender dropdown
+  final RxString selectedGender = ''.obs;
 
-  final addressController = TextEditingController();
-  final genderController = TextEditingController();
   final RxBool isUpdating = false.obs;
-  //final Rxn<File> pickedImage = Rxn<File>();
   var pickedImage = Rx<XFile?>(null); // For profile image
   final isLoading = false.obs; // Loading state
   final BaseApiClient client = BaseApiClient();
-  final ApiService baseUrl = ApiService();
-
+  final ApiService baseUrl = ApiService(); // Note: Seems unused; consider removing
   // For user profile response
   var userProfileResponse = Rxn<UserProfile>();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   var isLoggedIn = false.obs; // Reactive login state
 
   @override
-  void onInit() async{
+  void onInit() {
     super.onInit();
-    isLoggedIn.value = await Utils.isLogin();
-    if(isLoggedIn.value){
-      profileResponse(); // Fetch user profile data on init
-      //Future.delayed(Duration(milliseconds: 100)); // Optional, to wait for initial setup
-      ever(userProfileResponse, (UserProfile? profile) {
-        if (profile != null) {
-          // Set the fields from the fetched profile
-          nameController.value.text = profile.name ?? '';
-          emailController.value.text = profile.email ?? '';
-          phoneController.text = profile.mobileNumber ?? '';
-          dobController.text = profile.dateOfBirth ?? '';
-        }
-      });
-    }
-
+    _initialize();
   }
 
+  Future<void> _initialize() async {
+    isLoggedIn.value = await Utils.isLogin();
+    if (isLoggedIn.value) {
+      await profileResponse(); // Fetch user profile data
+      print('profile fetch sucessfull');
+      if (userProfileResponse.value != null) {
+        _populateFormFields(userProfileResponse.value!);
+      }
+      // Set fields after profile is fetched
+      ever(userProfileResponse, (UserProfile? profile) {
+        if (profile != null) {
+          print('before set valuse: $profile');
+          nameController.text = profile.name ?? '';
+          emailController.text = profile.email ?? '';
+          phoneController.text = profile.mobileNumber ?? '';
+          dobController.text = _formatDateForDisplay(profile.dateOfBirth);
+          addressController.text = profile.address ?? '';
+          selectedGender.value = _capitalizeGender(profile.gender ?? '');
+        }
+      });
+    } else {
+      // Optionally redirect to login if not logged in
+      Get.offAllNamed(Routes.AUTH);
+    }
+  }
+
+  @override
+  void onClose() {
+    // Dispose controllers to prevent memory leaks
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    dobController.dispose();
+    addressController.dispose();
+    super.onClose();
+  }
+
+  void _populateFormFields(UserProfile profile) {
+    nameController.text = profile.name ?? '';
+    emailController.text = profile.email ?? '';
+    phoneController.text = profile.mobileNumber ?? '';
+    dobController.text = _formatDateForDisplay(profile.dateOfBirth);
+    addressController.text = profile.address ?? '';
+    selectedGender.value = _capitalizeGender(profile.gender ?? '');
+  }
   // Fetch profile details from the server
   Future<void> profileResponse() async {
+    print('fetching profile response: ');
     isLoading.value = true;
     try {
       final response = await client.get(endPoint: ApiService.userProfileEndpoint);
@@ -63,16 +95,25 @@ class EditProfileController extends GetxController {
       final profileResponse = ProfileResponse.fromJson(response);
       if (profileResponse.data != null) {
         userProfileResponse.value = profileResponse.data;
-        print('profile pic: ${userProfileResponse.value?.profilePicture}');
+        if (kDebugMode) {
 
-
+          print('profile pic: ${userProfileResponse.value?.profilePicture}');
+        }
       } else {
-        print("No profile data found");
+        if (kDebugMode) {
+          print("No profile data found");
+        }
       }
     } catch (e) {
-      print("Profile Fetch Failed: $e");
+      if (kDebugMode) {
+        print("Profile Fetch Failed: $e");
+      }
       Get.snackbar(
-          backgroundColor: AppColors.background,"Error", "Profile Fetch Failed: $e", snackPosition: SnackPosition.TOP);
+        "Error",
+        "Failed to fetch profile. Please try again.",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -80,11 +121,13 @@ class EditProfileController extends GetxController {
 
   // Update the profile details
   Future<void> updateProfile() async {
+    //if (!formKey.currentState!.validate()) return;
+    print('updating profile');
     isLoading.value = true;
     try {
       final Map<String, String> fields = {};
 
-      // Add fields only if they are not empty
+      // Add fields only if they are not empty or changed (optional: compare with original)
       void addIfNotEmpty(String key, String? value) {
         if (value != null && value.trim().isNotEmpty) {
           fields[key] = value.trim();
@@ -94,33 +137,34 @@ class EditProfileController extends GetxController {
       // Date formatting for dob
       if (dobController.text.isNotEmpty) {
         try {
-          if (dobController.text.contains('-')) {
-            addIfNotEmpty("date_of_birth", dobController.text);
-          } else {
-            final DateFormat inputFormat = DateFormat('dd MMMM, yyyy');
-            final DateFormat outputFormat = DateFormat('yyyy-MM-dd');
-            final DateTime parsedDate = inputFormat.parse(dobController.text);
-            final String formattedDate = outputFormat.format(parsedDate);
-            addIfNotEmpty("date_of_birth", formattedDate);
-
-          }
+          final DateFormat inputFormat = DateFormat('dd MMMM, yyyy');
+          final DateFormat outputFormat = DateFormat('yyyy-MM-dd');
+          final DateTime parsedDate = inputFormat.parse(dobController.text);
+          final String formattedDate = outputFormat.format(parsedDate);
+          addIfNotEmpty("date_of_birth", formattedDate);
         } catch (e) {
-          print("Error parsing the date: $e");
+          if (kDebugMode) {
+            print("Error parsing the date: $e");
+          }
           Get.snackbar(
-          backgroundColor: AppColors.background,"Error", "Invalid date format. Please use MM/dd/yyyy.", snackPosition: SnackPosition.TOP);
+            "Error",
+            "Invalid date format. Please use dd MMMM, yyyy.",
+            backgroundColor: AppColors.background,
+            snackPosition: SnackPosition.TOP,
+          );
           return;
         }
       }
 
-      // Ensure phone number format
-      if (phoneController.text.isNotEmpty) {
-        addIfNotEmpty("mobile_number", phoneController.text.trim());
+      // Add other fields
+      addIfNotEmpty("name", nameController.text);
+      // Email is typically not editable in profiles; commented as per original
+      // addIfNotEmpty("email", emailController.text);
+      addIfNotEmpty("mobile_number", phoneController.text);
+      addIfNotEmpty("address", addressController.text);
+      if (selectedGender.value.isNotEmpty) {
+        addIfNotEmpty("gender", selectedGender.value.toLowerCase());
       }
-      // Add name, email to fields
-      addIfNotEmpty("name", nameController.value.text);
-      //addIfNotEmpty("email", emailController.value.text);
-      addIfNotEmpty("address", addressController.value.text);
-      //addIfNotEmpty("gender", genderController.value.text);
 
       // Send the request with the fields
       final response = await client.patchMultipart(
@@ -130,21 +174,29 @@ class EditProfileController extends GetxController {
         fileFieldName: "profile_picture",
       );
 
-      print("Profile Edit Success: $response");
+      if (kDebugMode) {
+        print("Profile Edit Success: $response");
+      }
 
       final driverProfileResponse = ProfileResponse.fromJson(response);
       userProfileResponse.value = driverProfileResponse.data;
 
       Get.snackbar(
-          backgroundColor: AppColors.background,
         "Success",
-        "Profile Edit Successful",
+        "Profile updated successfully",
+        backgroundColor: AppColors.background,
         snackPosition: SnackPosition.TOP,
       );
     } catch (e) {
-      print("Profile Edit Failed: $e");
+      if (kDebugMode) {
+        print("Profile Edit Failed: $e");
+      }
       Get.snackbar(
-          backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
+        "Error",
+        "Failed to update profile. Please try again.",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -176,34 +228,50 @@ class EditProfileController extends GetxController {
         endPoint: ApiService.logoutEndpoint,
         data: {"refresh": refreshToken},
       );
-      print('signout response: $response');
+      if (kDebugMode) {
+        print('signout response: $response');
+      }
 
       if (response["message"] != null) {
         AuthSnackbarUtils.showSuccess(response['message'] ?? "Signed Out");
-        Future.delayed(const Duration(milliseconds: 200), () {
-          box.remove('refresh');
-          box.remove('access');
-
-          Get.offAllNamed(Routes.AUTH);
-        });
       }
     } catch (e) {
-      print("SignOut Failed: $e");
+      if (kDebugMode) {
+        print("SignOut Failed: $e");
+      }
       Get.snackbar(
-          backgroundColor: AppColors.background,"Error", e.toString(), snackPosition: SnackPosition.TOP);
-      Future.delayed(const Duration(milliseconds: 200), () {
-        box.remove('refresh');
-        box.remove('access');
-
-        Get.offAllNamed(Routes.AUTH);
-      });
+        "Error",
+        "Logout failed, but clearing local data.",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
     } finally {
+      box.remove('refresh');
+      box.remove('access');
+      Get.offAllNamed(Routes.AUTH);
       isLoading.value = false;
     }
   }
+
+  // Helper to format date for display (yyyy-MM-dd to dd MMMM, yyyy)
+  String _formatDateForDisplay(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) return '';
+    try {
+      final DateFormat inputFormat = DateFormat('yyyy-MM-dd');
+      final DateFormat outputFormat = DateFormat('dd MMMM, yyyy');
+      final DateTime parsedDate = inputFormat.parse(dateStr);
+      return outputFormat.format(parsedDate);
+    } catch (e) {
+      return dateStr; // Fallback to original if parsing fails
+    }
+  }
+
+  // Helper to capitalize gender (male -> Male)
+  String _capitalizeGender(String gender) {
+    if (gender.isEmpty) return '';
+    return '${gender[0].toUpperCase()}${gender.substring(1).toLowerCase()}';
+  }
 }
-
-
 
 class ProfileResponse {
   final String? status;
@@ -220,7 +288,6 @@ class ProfileResponse {
     );
   }
 }
-
 
 class UserProfile {
   final String? id;

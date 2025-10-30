@@ -8,10 +8,6 @@ class ApiService {
   static String googleSignupEndpoint = '/api/accounts/social/google/';
 
 
-
-
-
-
   static String registerEndpoint = '/api/accounts/signup/';
 
 
@@ -36,5 +32,8 @@ class ApiService {
 
   static String addFavoriteEndpoint = '/api/search/favorites/add/';
   static String fetchFavoriteEndpoint = '/api/search/favorites/';
+
+  static String notificationEndpoint = '/api/notifications/';
+
 
 }

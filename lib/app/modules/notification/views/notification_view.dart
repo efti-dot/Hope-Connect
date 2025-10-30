@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/modules/notification/views/widgets/event_card.dart';
+import 'package:intl/intl.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controllers/notification_controller.dart';
 
@@ -110,39 +111,62 @@ class _NotificationViewState extends State<NotificationView>
                     return const Center(child: Text("No alerts available."));
                   }
 
-                  // ✅ You can filter based on tab if API provides categories later
-                  final grouped = controller.groupedNotifications.entries.toList();
+                  // Filter based on tab
+                  final filteredNotifications = controller.notifications.where((notification) {
+                    if (tab == "All") return true;
+                    final categoryMap = {
+                      "Events": "event",
+                      "Resources": "resource", // Adjust based on actual categories
+                      "Safety": "safety",
+                    };
+                    return notification.category == categoryMap[tab];
+                  }).toList();
+
+                  // Group filtered notifications
+                  final grouped = <String, List<AlertItem>>{};
+                  for (var notification in filteredNotifications) {
+                    String dateCategory = DateTimeUtils.getDateCategory(notification.createdAt);
+                    if (grouped.containsKey(dateCategory)) {
+                      grouped[dateCategory]!.add(notification);
+                    } else {
+                      grouped[dateCategory] = [notification];
+                    }
+                  }
+
+                  final groupedList = grouped.entries.toList();
 
                   return Padding(
-                    padding:
-                    const EdgeInsets.only(left: 20, right: 20, ),
-                    child: ListView(
-                      children: grouped.map((entry) {
-                        String dateCategory = entry.key;
-                        List<Event> alerts = entry.value;
+                    padding: const EdgeInsets.only(left: 20, right: 20),
+                    child: RefreshIndicator(
+                      onRefresh: controller.fetchNotifications,
+                      child: ListView(
+                        children: groupedList.map((entry) {
+                          String dateCategory = entry.key;
+                          List<AlertItem> alerts = entry.value;
 
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              dateCategory,
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF3C3C3C),
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                dateCategory,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF3C3C3C),
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            ...alerts.map((event) {
-                              final time = DateTimeUtils.timeDifference(
-                                event.createdAt,
-                              );
-                              return AlertCard(event: event, time: time);
-                            }),
-                            const SizedBox(height: 16),
-                          ],
-                        );
-                      }).toList(),
+                              const SizedBox(height: 10),
+                              ...alerts.map((notification) {
+                                final time = DateTimeUtils.timeDifference(
+                                  notification.createdAt,
+                                );
+                                return AlertCard(notification: notification, time: time);
+                              }),
+                              const SizedBox(height: 16),
+                            ],
+                          );
+                        }).toList(),
+                      ),
                     ),
                   );
                 });
@@ -170,6 +194,19 @@ class DateTimeUtils {
       return '${diff.inMinutes} minute${diff.inMinutes > 1 ? 's' : ''} ago';
     } else {
       return 'Just now';
+    }
+  }
+
+  static String getDateCategory(DateTime createdAt) {
+    final now = DateTime.now();
+    final difference = now.difference(createdAt);
+
+    if (difference.inDays == 0) {
+      return 'Today';
+    } else if (difference.inDays == 1) {
+      return 'Yesterday';
+    } else {
+      return DateFormat('MMM dd, yyyy').format(createdAt);
     }
   }
 }

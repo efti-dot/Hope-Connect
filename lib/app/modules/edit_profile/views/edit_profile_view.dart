@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import '../../../core/constants/api_class.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../auth/views/widgets/custom_button.dart';
 import '../controllers/edit_profile_controller.dart';
@@ -32,9 +33,8 @@ class EditProfileView extends GetView<EditProfileController> {
           ),
         ),
       ),
-
       body: Obx(() {
-        // ✅ Show loader while data is fetching or updating
+        // Show loader while data is fetching or updating
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -45,7 +45,7 @@ class EditProfileView extends GetView<EditProfileController> {
             key: controller.formKey,
             child: Column(
               children: [
-                // ✅ Profile picture section
+                // Profile picture section
                 Center(
                   child: Stack(
                     children: [
@@ -55,7 +55,8 @@ class EditProfileView extends GetView<EditProfileController> {
                             ? FileImage(File(controller.pickedImage.value!.path)) as ImageProvider
                             : controller.userProfileResponse.value?.profilePicture != null
                             ? NetworkImage(
-                            'http://86.38.204.185${controller.userProfileResponse.value!.profilePicture!}')
+                          '${ApiService.baseUrl}${controller.userProfileResponse.value!.profilePicture!}',
+                        )
                             : const AssetImage('assets/images/profile_pic.png'),
                       )),
                       Positioned(
@@ -75,19 +76,19 @@ class EditProfileView extends GetView<EditProfileController> {
                 ),
                 const SizedBox(height: 12),
 
-                // ✅ Live name and email (auto-updating)
-                Obx(() => Text(
-                  controller.nameController.value.text.isNotEmpty
-                      ? controller.nameController.value.text
+                // Live name and email (auto-updating with Obx)
+                Text(
+                  controller.nameController.text.isNotEmpty
+                      ? controller.nameController.text
                       : "No name set",
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                )),
-                Obx(() => Text(
-                  controller.emailController.value.text.isNotEmpty
-                      ? controller.emailController.value.text
+                ),
+                Text(
+                  controller.emailController.text.isNotEmpty
+                      ? controller.emailController.text
                       : "No email set",
                   style: const TextStyle(color: Colors.grey),
-                )),
+                ),
 
                 const SizedBox(height: 6),
                 const Row(
@@ -101,8 +102,8 @@ class EditProfileView extends GetView<EditProfileController> {
 
                 const SizedBox(height: 30),
 
-                // ✅ Form fields
-                _buildTextField(label: "Name", controller: controller.nameController.value),
+                // Form fields
+                _buildTextField(label: "Name", controller: controller.nameController, ),
                 _buildTextField(
                   label: "Mobile Number",
                   controller: controller.phoneController,
@@ -116,22 +117,22 @@ class EditProfileView extends GetView<EditProfileController> {
                   onTap: () => _selectDate(context),
                 ),
                 _buildTextField(label: "Address", controller: controller.addressController),
-                //_buildTextField(label: "Gender", controller: controller.genderController),
+                _buildGenderDropdown(),
 
                 const SizedBox(height: 30),
 
-                // ✅ Save button with loading state
+                // Save button with loading state
                 SizedBox(
                   width: 180.w,
                   child: Obx(() {
                     return CustomButton(
                       radius: 8.r,
-                      onPressed: controller.isLoading.value
-                          ? () {}  // empty function instead of null
-                          : () => controller.updateProfile(),
+                      onPressed: () {
+                        print('isloading: ${controller.isLoading}');
+                        controller.isLoading.value ? null : controller.updateProfile();
+                      },
                       text: controller.isLoading.value ? 'Saving...' : 'Save',
                     );
-
                   }),
                 ),
               ],
@@ -142,7 +143,7 @@ class EditProfileView extends GetView<EditProfileController> {
     );
   }
 
-  // 📸 Image Picker Bottom Sheet
+  // Image Picker Bottom Sheet
   void _showImagePicker(BuildContext context) {
     Get.bottomSheet(
       Container(
@@ -169,7 +170,7 @@ class EditProfileView extends GetView<EditProfileController> {
     );
   }
 
-  // 📅 Date Picker
+  // Date Picker
   Future<void> _selectDate(BuildContext context) async {
     DateTime initialDate = DateTime.now();
     try {
@@ -188,7 +189,7 @@ class EditProfileView extends GetView<EditProfileController> {
     }
   }
 
-  // 🧱 Reusable text field builder
+  // Reusable text field builder
   Widget _buildTextField({
     required String label,
     required TextEditingController controller,
@@ -213,6 +214,35 @@ class EditProfileView extends GetView<EditProfileController> {
           fillColor: Colors.white,
         ),
       ),
+    );
+  }
+
+  // Gender Dropdown
+  Widget _buildGenderDropdown() {
+    final List<String> genders = ['Male', 'Female', 'Other'];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Obx(() => DropdownButtonFormField<String>(
+        value: controller.selectedGender.value.isEmpty ? null : controller.selectedGender.value,
+        decoration: InputDecoration(
+          labelText: 'Gender',
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+          filled: true,
+          fillColor: Colors.white,
+        ),
+        items: genders.map((gender) {
+          return DropdownMenuItem<String>(
+            value: gender,
+            child: Text(gender),
+          );
+        }).toList(),
+        onChanged: (value) {
+          if (value != null) {
+            controller.selectedGender.value = value;
+          }
+        },
+        validator: (value) => value == null || value.isEmpty ? 'Please select gender' : null,
+      )),
     );
   }
 }

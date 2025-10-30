@@ -8,6 +8,8 @@ import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
+import '../../../../core/constants/api_class.dart';
+
 class CustomDrawer extends GetView<HomeController> {
   const CustomDrawer({super.key});
 
@@ -189,7 +191,7 @@ class CustomDrawer extends GetView<HomeController> {
                                                 ?.profilePicture !=
                                             null
                                         ? NetworkImage(
-                                            'http://86.38.204.185${controller.userProfileResponse.value!.profilePicture!}',
+                                            '${ApiService.baseUrl}${controller.userProfileResponse.value!.profilePicture!}',
                                           )
                                         : AssetImage(ImagePath.placeHolder))
                                     as ImageProvider,

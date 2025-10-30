@@ -275,8 +275,10 @@ class MainHomeView extends GetView<HomeController> {
         ),
         image: DecorationImage(
           image: AssetImage('assets/images/status_bar.png'),
+          fit: BoxFit.cover
         ),
       ),
+
       child: SafeArea(
         child: Column(
           children: [

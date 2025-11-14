@@ -44,7 +44,11 @@ class RegisterSucessView extends GetView {
                 ),
               ),
               Spacer(),
-              CustomButton(text: 'OK', onPressed: (){
+              CustomButton(text: 'OK', onPressed: () async {
+                // Small delay to ensure any pending operations complete
+                await Future.delayed(const Duration(milliseconds: 100));
+                // Navigate to login page, clearing the registration flow
+                // The AuthBinding will ensure the controller is available and recreated if needed
                 Get.offAllNamed(Routes.LOGINREG);
               }),
               SizedBox(height: 64.h,),

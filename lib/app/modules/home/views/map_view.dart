@@ -26,7 +26,6 @@ class ServicesPage extends StatelessWidget {
               // Only show a loader if we are in the initial loading phase (e.g., getting location)
               return const Center(child: CircularProgressIndicator());
             }
-
             return GoogleMap(
               initialCameraPosition: CameraPosition(
                 target: controller.userLocation.value,
@@ -164,8 +163,6 @@ class ServicesPage extends StatelessWidget {
   }
 
   Widget _buildBottomSheetContent(ShelterController controller, HomeController homeController, ScrollController scrollController) {
-    // Obx is NOT needed here because the parent DraggableScrollableSheet is already wrapped in Obx,
-    // and all internal widgets rely on Rx variables which are checked in the logic below.
 
     if (!controller.hasSearched.value) {
       return _buildStartSearchSection(controller);
@@ -351,43 +348,45 @@ class ServicesPage extends StatelessWidget {
   }
 
   Widget _buildEmptyState(ShelterController controller) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.location_off, size: 64, color: Colors.grey[400]),
-            const SizedBox(height: 16),
-            Text(
-              'No places found',
-              style: TextStyle(
-                color: Colors.grey[700],
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
+    return FittedBox(
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.location_off, size: 64, color: Colors.grey[400]),
+              const SizedBox(height: 16),
+              Text(
+                'No places found',
+                style: TextStyle(
+                  color: Colors.grey[700],
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Try adjusting your search or changing filters',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey[500], fontSize: 15),
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: () {
-                controller.searchQuery.value = '';
-                controller.searchShelters();
-              },
-              icon: const Icon(Icons.refresh),
-              label: const Text('Search Again'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFD4654E),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              const SizedBox(height: 8),
+              Text(
+                'Try adjusting your search or changing filters',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey[500], fontSize: 15),
               ),
-            ),
-          ],
+              const SizedBox(height: 24),
+              ElevatedButton.icon(
+                onPressed: () {
+                  controller.searchQuery.value = '';
+                  controller.searchShelters();
+                },
+                icon: const Icon(Icons.refresh),
+                label: const Text('Search Again'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFD4654E),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -414,7 +413,7 @@ class ShelterCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-          
+
 
             Padding(
               padding: const EdgeInsets.all(16),

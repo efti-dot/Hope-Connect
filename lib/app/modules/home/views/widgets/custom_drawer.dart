@@ -200,10 +200,7 @@ class CustomDrawer extends GetView<HomeController> {
                         SizedBox(width: 10.w),
                         Text(
                           controller.isLoggedIn.value
-                              ? controller
-                                        .userProfileResponse
-                                        .value
-                                        ?.name ??
+                              ? controller.userProfileResponse.value?.name ??
                                     controller
                                         .userProfileResponse
                                         .value

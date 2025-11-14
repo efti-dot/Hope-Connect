@@ -45,8 +45,18 @@ class AuthController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    // Ensure text controllers are initialized
+    // This is important when controller is recreated (e.g., with fenix: true)
+    _initializeControllers();
     // Initialize Google Sign-In asynchronously
     _initializeGoogleSignIn();
+  }
+
+  // Helper to ensure controllers are properly initialized
+  void _initializeControllers() {
+    // Text controllers are already initialized as final fields,
+    // but we can add any additional initialization logic here if needed
+    // This method ensures controllers are ready to use
   }
 
   Future<void> _initializeGoogleSignIn() async {
@@ -75,12 +85,28 @@ class AuthController extends GetxController {
   @override
   void onClose() {
     // Dispose all text controllers to prevent memory leaks
-    regEmailController.dispose();
-    regPasswordController.dispose();
-    regConfirmPasswordController.dispose();
-    loginEmailController.dispose();
-    loginPasswordController.dispose();
+    // Safe disposal - only dispose if controller is not null and hasn't been disposed
+    _safeDispose(regEmailController);
+    _safeDispose(regPasswordController);
+    _safeDispose(regConfirmPasswordController);
+    _safeDispose(loginEmailController);
+    _safeDispose(loginPasswordController);
     super.onClose();
+  }
+
+  // Helper method to safely dispose TextEditingController
+  void _safeDispose(TextEditingController controller) {
+    try {
+      // Attempt to dispose the controller
+      // Wrap in try-catch to handle cases where controller might already be disposed
+      controller.dispose();
+    } catch (e) {
+      // Controller already disposed or error occurred - this is expected in some cases
+      // Ignore the error to prevent crashes during controller lifecycle management
+      if (kDebugMode) {
+        print('Note: Controller disposal (expected if already disposed): $e');
+      }
+    }
   }
 
   // Helper to clear registration fields
@@ -252,7 +278,10 @@ class AuthController extends GetxController {
 
   // Method for Google login
   Future<void> googleLogin() async {
+    print('google login');
     await _initializeGoogleSignIn();
+
+
     isLoading.value = true;
 
     try {

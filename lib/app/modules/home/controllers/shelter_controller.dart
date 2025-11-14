@@ -8,6 +8,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:geolocator/geolocator.dart';
 
+import '../../../core/constants/api_class.dart';
+
 enum ShelterType {
   food,
   medical,
@@ -18,7 +20,7 @@ enum ShelterType {
 class ShelterController extends GetxController {
   final Completer<GoogleMapController> mapController = Completer();
 
-  final String baseUrl = 'https://c8ff5d0baef8.ngrok-free.app';
+  final String baseUrl = ApiService.baseUrl;
 
   var isLoading = false.obs;
   var allShelters = <Shelter>[].obs;

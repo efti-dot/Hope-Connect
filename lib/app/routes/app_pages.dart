@@ -7,7 +7,6 @@ import 'package:hope_connect_ai_app/app/modules/home/views/saved_location.dart';
 import '../modules/auth/bindings/auth_binding.dart';
 import '../modules/auth/views/auth_view.dart';
 import '../modules/auth/views/login_reg.dart';
-import '../modules/auth/views/login_view.dart';
 import '../modules/auth/views/register_email_view.dart';
 import '../modules/auth/views/register_pass_view.dart';
 import '../modules/auth/views/register_sucess_view.dart';
@@ -44,11 +43,7 @@ class AppPages {
       page: () => const AuthView(),
       binding: AuthBinding(),
     ),
-    GetPage(
-      name: _Paths.LOGIN,
-      page: () => const LoginView(),
-      binding: AuthBinding(),
-    ),
+
     GetPage(
       name: _Paths.REGEMAIL,
       page: () => const RegisterEmailView(),

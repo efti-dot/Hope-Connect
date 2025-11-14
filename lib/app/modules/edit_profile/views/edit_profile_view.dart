@@ -122,18 +122,20 @@ class EditProfileView extends GetView<EditProfileController> {
                 const SizedBox(height: 30),
 
                 // Save button with loading state
-                SizedBox(
-                  width: 180.w,
-                  child: Obx(() {
-                    return CustomButton(
-                      radius: 8.r,
-                      onPressed: () {
-                        print('isloading: ${controller.isLoading}');
-                        controller.isLoading.value ? null : controller.updateProfile();
-                      },
-                      text: controller.isLoading.value ? 'Saving...' : 'Save',
-                    );
-                  }),
+                SafeArea(
+                  child: SizedBox(
+                    width: 180.w,
+                    child: Obx(() {
+                      return CustomButton(
+                        radius: 8.r,
+                        onPressed: () {
+                          print('isloading: ${controller.isLoading}');
+                          controller.isLoading.value ? null : controller.updateProfile();
+                        },
+                        text: controller.isLoading.value ? 'Saving...' : 'Save',
+                      );
+                    }),
+                  ),
                 ),
               ],
             ),

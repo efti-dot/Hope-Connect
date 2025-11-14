@@ -104,7 +104,7 @@ class MainHomeView extends GetView<HomeController> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildTopSection(),
+            _buildTopSection(controller),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
@@ -271,7 +271,8 @@ class MainHomeView extends GetView<HomeController> {
     );
   }
 
-  Widget _buildTopSection() {
+  Widget _buildTopSection(HomeController controller) {
+    print('profile pic: ${ApiService.baseUrl}${controller.userProfileResponse.value?.profilePicture}');
     return Container(
       height: 195.h,
       padding: EdgeInsets.symmetric(horizontal: 20.w),

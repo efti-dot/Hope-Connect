@@ -340,6 +340,92 @@ class HomeController extends GetxController {
     sendMessage();
   }
 
+  /*void sendMessage() async {
+    final messageContent = textController.text.trim();
+    if (messageContent.isEmpty) return;
+
+    // 1️⃣ Add user message immediately
+    chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));
+    textController.clear();
+
+    // Wait for layout before scrolling
+    await Future.delayed(const Duration(milliseconds: 50));
+    scrollToBottom();
+
+    // 2️⃣ Show "AI typing..."
+    final typingMessage = ChatMessageModel(content: '', isUser: false);
+    chatMessages.add(typingMessage);
+
+    await Future.delayed(const Duration(milliseconds: 50));
+    scrollToBottom();
+
+    try {
+      final body = {"message": messageContent, "location": userAddress};
+      if (currentSessionId != null) {
+        body["session_id"] = currentSessionId!;
+      }
+
+      print('sending content: body: ${jsonEncode(body)}');
+      final response = await http.post(
+        Uri.parse(ApiService.baseUrl + ApiService.chat),
+        headers: await setHeader(),
+        body: jsonEncode(body),
+      );
+
+      print('sending content: x ${response.body}');
+
+      if (response.statusCode == 200) {
+        print('hello1');
+        final decoded = jsonDecode(response.body);
+        print('hello2: $decoded');
+        final chatResponse = ChatResponse.fromJson(decoded['data']);
+        print('hello3');
+        print('receiving content: ${chatResponse}');
+
+        currentSessionId = chatResponse.sessionId;
+
+        // Typing animation with throttled scrolling
+        String currentText = '';
+        int scrollCounter = 0;
+
+        for (int i = 0; i < chatResponse.response.length; i++) {
+          currentText += chatResponse.response[i];
+
+          // Update message
+          chatMessages[chatMessages.length-1] = ChatMessageModel.fromChatResponse(
+            chatResponse.copyWith(response: currentText),
+          );
+
+          // Only scroll every 10 characters or at the end
+          scrollCounter++;
+          *//*if (scrollCounter % 10 == 0 || i == chatResponse.response.length - 1) {
+            scrollToBottom();
+          }
+
+          await Future.delayed(const Duration(milliseconds: 1));*//*
+        }
+
+        // Final scroll to ensure we're at the bottom
+        //await Future.delayed(const Duration(milliseconds: 100));
+        //scrollToBottom();
+
+      } else {
+        chatMessages[chatMessages.length - 1] = ChatMessageModel(
+          content: 'Error: ${response.statusCode}',
+          isUser: false,
+        );
+        scrollToBottom();
+      }
+    } catch (e) {
+      chatMessages[chatMessages.length - 1] = ChatMessageModel(
+        content: 'Error sending message',
+        isUser: false,
+      );
+      scrollToBottom();
+      print(e);
+    }
+  }*/
+
   void sendMessage() async {
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
@@ -459,14 +545,14 @@ class HomeController extends GetxController {
 
   // Scroll to the bottom of the chat window
   void scrollToBottom() {
-    if (scrollController.hasClients) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (scrollController.hasClients) {
         scrollController.animateTo(
           scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 100),
+          duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
-      });
-    }
+      }
+    });
   }
 }

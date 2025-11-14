@@ -124,12 +124,12 @@ class ChatPageView extends GetView<HomeController> {
                       }
 
                       // Scroll to bottom when new messages are added
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                      /*WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (controller.chatMessages.isNotEmpty) {
                           // Scroll to the bottom of the list
                           controller.scrollController.jumpTo(controller.scrollController.position.maxScrollExtent);
                         }
-                      });
+                      });*/
 
                       return ListView.builder(
                         controller: controller.scrollController,

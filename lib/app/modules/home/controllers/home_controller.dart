@@ -16,6 +16,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/http_client/client.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../../edit_profile/controllers/edit_profile_controller.dart';
+import '../../notification/controllers/notification_controller.dart';
 import '../models/chat_message_model.dart';
 import '../models/chat_model_response.dart';
 import '../models/favorite_model.dart';
@@ -46,6 +47,12 @@ class HomeController extends GetxController {
 
   //final FavoritesController favoritesController = Get.put(FavoritesController());
 
+  final NotificationController notificationController = Get.find();
+
+  AlertItem? get latestAlert => notificationController.latestNotification;
+
+  String get latestAlertTimeAgo => notificationController.latestNotificationTimeAgo;
+
   @override
   void onInit() async {
     super.onInit();
@@ -61,6 +68,9 @@ class HomeController extends GetxController {
       await profileResponse(); // Fetch profile data if logged in
       fetchPreviousSessions(); // Fetch chat sessions
     }
+    ever(notificationController.notifications, (_) {
+      update(); // Triggers GetBuilder rebuild
+    });
   }
 
 

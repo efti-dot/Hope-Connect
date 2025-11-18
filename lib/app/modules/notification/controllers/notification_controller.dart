@@ -15,6 +15,25 @@ class NotificationController extends GetxController {
     super.onInit();
     fetchNotifications();
   }
+  /// Returns the latest (most recent) notification, or null if none exist
+  AlertItem? get latestNotification {
+    if (notifications.isEmpty) return null;
+
+    // Sort by createdAt descending and return the first one
+    final sorted = notifications.toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+    return sorted.first;
+  }
+
+  /// Optional: Formatted time ago string for the latest notification
+  String get latestNotificationTimeAgo {
+    final latest = latestNotification;
+    if (latest == null) return "No notifications";
+
+    return DateTimeUtils.formatTimeAgo(latest.createdAt); // You'll need this helper
+  }
+
 
   Future<void> fetchNotifications() async {
     isLoading.value = true;

@@ -98,6 +98,37 @@ class _AlertCardState extends State<AlertCard>
           children: [
             // Header: Icon + Headline + Badge
             Row(
+              children: [
+
+                Text(
+                  widget.time,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.grey.shade600,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: badgeColor,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    widget.notification.severity.toUpperCase(),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 5,),
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
@@ -129,36 +160,24 @@ class _AlertCardState extends State<AlertCard>
                             ),
                           ),
                           const SizedBox(width: 10),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: badgeColor,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              widget.notification.severity.toUpperCase(),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.6,
-                              ),
-                            ),
-                          ),
+
                         ],
                       ),
                       const SizedBox(height: 10),
 
                       // One-line description (always visible)
-                      Text(
-                        widget.notification.description,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          height: 1.5,
-                          color: Color(0xFF4A4A4A),
+                      Visibility(
+                        visible: !_isExpanded,
+                        child: Text(
+                          widget.notification.description,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            height: 1.5,
+                            color: Color(0xFF4A4A4A),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                       ),
 
                       const SizedBox(height: 10),
@@ -167,38 +186,29 @@ class _AlertCardState extends State<AlertCard>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          Spacer(),
                           Text(
-                            widget.time,
+                            _isExpanded ? "Read less" : "Read more",
                             style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey.shade600,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 13.5,
+                              color: badgeColor,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                _isExpanded ? "Read less" : "Read more",
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  color: badgeColor,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                              AnimatedRotation(
-                                turns: _isExpanded ? 0.5 : 0,
-                                duration: const Duration(milliseconds: 300),
-                                child: Icon(
-                                  Icons.keyboard_arrow_down_rounded,
-                                  size: 22,
-                                  color: badgeColor,
-                                ),
-                              ),
-                            ],
+                          const SizedBox(width: 4),
+                          AnimatedRotation(
+                            turns: _isExpanded ? 0.5 : 0,
+                            duration: const Duration(milliseconds: 300),
+                            child: Icon(
+                              Icons.keyboard_arrow_down_rounded,
+                              size: 22,
+                              color: badgeColor,
+                            ),
                           ),
                         ],
                       ),
+
+                      SizedBox(height: 10,),
                     ],
                   ),
                 ),

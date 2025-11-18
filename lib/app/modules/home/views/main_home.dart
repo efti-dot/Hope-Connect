@@ -9,6 +9,7 @@ import 'package:hope_connect_ai_app/app/core/constants/app_strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/constants/api_class.dart';
 import '../../../routes/app_pages.dart';
+import '../../notification/views/widgets/event_card.dart';
 import '../controllers/home_controller.dart';
 
 class FeatureModel {
@@ -354,103 +355,115 @@ class WeatherAlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      //margin: const EdgeInsets.all(20),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+    return GetBuilder<HomeController>(
+
+      builder: (controller) {
+        final latest = controller.latestAlert;
+        if(latest==null){
+          return Text('\tNo alerts for the day.');
+        }
+        return AlertCard(notification: latest, time: controller.latestAlertTimeAgo,);
+
+
+        /*Container(
+          //margin: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // Icon box
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF9F3EB),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(
-              Icons.warning_amber_rounded,
-              color: Color(0xFFB35646),
-              size: 30,
-            ),
-          ),
-          const SizedBox(width: 14),
-
-          // Texts and badge
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Title row with badge
-                Text(
-                  "Severe weather warning",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF3C3C3C),
-                  ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Icon box
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF9F3EB),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-
-                const SizedBox(height: 6),
-
-                // Description text
-                const Text(
-                  "Heavy rain and thunderstorms expected this afternoon. Stay safe and find a warm shelter!",
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.4,
-                    color: Color(0xFF4A4A4A),
-                  ),
+                child: const Icon(
+                  Icons.warning_amber_rounded,
+                  color: Color(0xFFB35646),
+                  size: 30,
                 ),
-                const SizedBox(height: 8),
+              ),
+              const SizedBox(width: 14),
 
-                // Timestamp
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // Texts and badge
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Title row with badge
                     Text(
-                      "3 days ago",
+                      "Severe weather warning",
                       style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey.shade600,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF3C3C3C),
                       ),
                     ),
 
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
+                    const SizedBox(height: 6),
+
+                    // Description text
+                    const Text(
+                      "Heavy rain and thunderstorms expected this afternoon. Stay safe and find a warm shelter!",
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.4,
+                        color: Color(0xFF4A4A4A),
                       ),
-                      decoration: BoxDecoration(
-                        color: Colors.redAccent,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        "Alert",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                    ),
+                    const SizedBox(height: 8),
+
+                    // Timestamp
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "3 days ago",
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.grey.shade600,
+                          ),
                         ),
-                      ),
+
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.redAccent,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            "Alert",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );*/
+      }
     );
   }
 }

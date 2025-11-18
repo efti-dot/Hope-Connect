@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../core/constants/api_class.dart';
 import '../../../routes/app_pages.dart';
 import '../../notification/controllers/notification_controller.dart';
 
@@ -59,10 +60,10 @@ class SplashController extends GetxController {
     if (token != null && tokenFirebase != null) {
       final response = await http.post(
         Uri.parse(
-          "https://c19bc023edf7.ngrok-free.app/api/accounts/firebase-token/",
+          "${ApiService.baseUrl}/api/notifications/devices/register/",
         ),
         headers: {"Authorization": "Bearer $token"},
-        body: {"firebase_token": tokenFirebase},
+        body: {"token": tokenFirebase},
       );
       print("📡 Token send status: ${response.statusCode}");
       print("Response: ${response.body}");

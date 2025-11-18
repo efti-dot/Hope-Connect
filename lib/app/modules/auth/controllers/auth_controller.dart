@@ -71,7 +71,7 @@ class AuthController extends GetxController {
       _isGoogleSignInInitialized = true;
 
       // Attempt lightweight (silent) authentication
-      await _googleSignIn.attemptLightweightAuthentication();
+      //await _googleSignIn.attemptLightweightAuthentication();
 
       // Optional: Listen to authentication events
       // _googleSignIn.authenticationEvents.listen(_handleAuthEvent);
@@ -280,6 +280,7 @@ class AuthController extends GetxController {
   Future<void> googleLogin() async {
     print('google login');
     await _initializeGoogleSignIn();
+    print('google login clicked');
 
 
     isLoading.value = true;
@@ -290,12 +291,14 @@ class AuthController extends GetxController {
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
       final String? idToken = googleAuth.idToken;
+      print('id token: $idToken');
 
       if (idToken == null) {
         throw Exception('Failed to retrieve ID token');
       }
 
       await googleSignUp(body: {"id_token": idToken});
+      Get.offAndToNamed(Routes.NAVBAR);
     } catch (e) {
       if (kDebugMode) {
         print("Google Sign-In Failed: $e");
@@ -315,10 +318,14 @@ class AuthController extends GetxController {
   // Backend call for Google sign-up/login
   Future<void> googleSignUp({required Map<String, dynamic> body}) async {
     try {
-      final resp = await client.post(
+      var resp = await client.post(
         data: body,
         endPoint: ApiService.googleSignupEndpoint,
       );
+      resp = resp['data'];
+      print('response body: $resp');
+      print('access: ${resp["access"]}');
+      print('refresh: ${resp["refresh"]}');
 
       if (kDebugMode) {
         print("Google signup response: $resp");

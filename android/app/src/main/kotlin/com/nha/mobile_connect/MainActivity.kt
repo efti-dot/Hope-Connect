@@ -1,4 +1,4 @@
-package com.example.hope_connect_ai_app
+package com.nha.mobile_connect
 
 import io.flutter.embedding.android.FlutterActivity
 

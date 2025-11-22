@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCSQKaPdjwouufzdM7UTzLYbqYqUhrwp7Y',
-    appId: '1:903899457208:android:e3b7e7eb26822e07e2764d',
+    appId: '1:903899457208:android:5a2f5c720201812ee2764d',
     messagingSenderId: '903899457208',
     projectId: 'hope-connect-alert-app',
     storageBucket: 'hope-connect-alert-app.firebasestorage.app',
@@ -63,6 +63,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '903899457208',
     projectId: 'hope-connect-alert-app',
     storageBucket: 'hope-connect-alert-app.firebasestorage.app',
+    androidClientId: '903899457208-72i66b91llm0qjmq4takhcn4lo05dier.apps.googleusercontent.com',
+    iosClientId: '903899457208-er23rm42dve7kiik2s6ose0o2nr2gau0.apps.googleusercontent.com',
     iosBundleId: 'com.example.hopeConnectAiApp',
   );
 

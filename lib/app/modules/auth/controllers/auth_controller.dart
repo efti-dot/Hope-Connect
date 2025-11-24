@@ -254,7 +254,7 @@ class AuthController extends GetxController {
   Future<void> googleLogin() async {
     await _initializeGoogleSignIn();
     isLoading.value = true;
-
+    print('google login clicked');
     try {
       final GoogleSignInAccount? googleUser = await _googleSignIn.authenticate();
       if (googleUser == null) return; // User canceled

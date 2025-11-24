@@ -274,7 +274,7 @@ class AuthPageView extends GetView<AuthController> {
         SocialLoginButton(
           text: 'Google',
           assetPath: 'assets/icons/google_icon_colored.png',
-          onPressed: ()=>controller.isLoading.value ? null : controller.googleLogin,
+          onPressed: controller.googleLogin,
 
         ),
         SizedBox(height: 50.h),
@@ -345,7 +345,7 @@ class AuthPageView extends GetView<AuthController> {
         SocialLoginButton(
           text: 'Google',
           assetPath: 'assets/icons/google_icon_colored.png',
-          onPressed: ()=>controller.isLoading.value ? null : controller.googleLogin,
+          onPressed:  controller.googleLogin,
 
         ),
         SizedBox(height: 50.h),

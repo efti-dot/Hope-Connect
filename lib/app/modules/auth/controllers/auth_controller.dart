@@ -284,7 +284,7 @@ class AuthController extends GetxController {
 
 
     isLoading.value = true;
-
+    print('google login clicked');
     try {
       final GoogleSignInAccount? googleUser = await _googleSignIn.authenticate();
       if (googleUser == null) return; // User canceled

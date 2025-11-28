@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../../core/constants/api_class.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../auth/views/widgets/custom_button.dart';
+import '../../home/controllers/home_controller.dart';
 import '../controllers/edit_profile_controller.dart';
 
 class EditProfileView extends GetView<EditProfileController> {
@@ -20,7 +21,11 @@ class EditProfileView extends GetView<EditProfileController> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         leading: InkWell(
-          onTap: () => Get.back(),
+          onTap: () async{
+            final homeController = Get.find<HomeController>();
+            await homeController.profileResponse();
+            Get.back();
+          },
           child: const Icon(Icons.arrow_back_ios_new),
         ),
         backgroundColor: AppColors.background,
@@ -129,8 +134,8 @@ class EditProfileView extends GetView<EditProfileController> {
                       return CustomButton(
                         radius: 8.r,
                         onPressed: () {
-                          print('isloading: ${controller.isLoading}');
-                          controller.isLoading.value ? null : controller.updateProfile();
+                          if (controller.isLoading.value) return;
+                          _updateProfileAndReturn();
                         },
                         text: controller.isLoading.value ? 'Saving...' : 'Save',
                       );
@@ -246,5 +251,17 @@ class EditProfileView extends GetView<EditProfileController> {
         validator: (value) => value == null || value.isEmpty ? 'Please select gender' : null,
       )),
     );
+  }
+
+  Future<void> _updateProfileAndReturn() async {
+    // This assumes your controller's updateProfile() is async
+    await controller.updateProfile();
+
+    // Refresh the home controller's profile data
+    final homeController = Get.find<HomeController>();
+    await homeController.profileResponse();
+
+    // Then navigate back
+    Get.back();
   }
 }

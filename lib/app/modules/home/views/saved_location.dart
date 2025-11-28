@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:hope_connect_ai_app/app/modules/home/models/favorite_model.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/home_controller.dart';
+import '../controllers/navbar_controller.dart';
 
 class SavedLocation extends GetView<HomeController> {
   SavedLocation({super.key});
@@ -38,6 +39,73 @@ class SavedLocation extends GetView<HomeController> {
     );
   }
 
+  Widget _buildEmptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 100,
+            height: 100,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF8F3E7),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Icon(
+              Icons.location_off_outlined,
+              size: 50,
+              color: Colors.brown,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            "No Saved Locations",
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Text(
+              "You haven't saved any locations yet.\nExplore and save your favorite places!",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[600],
+                height: 1.5,
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: () {
+              final bottomNavController = Get.find<BottomNavController>();
+              bottomNavController.changeIndex(1);
+              Get.offNamed(Routes.NAVBAR); // Replace with your route
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.brown,
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: const Text(
+              "Explore Locations",
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -61,21 +129,28 @@ class SavedLocation extends GetView<HomeController> {
         ),
       ),
       body: Obx(
-            () => ListView.builder(
-          padding: const EdgeInsets.all(16),
-          itemCount: controller.fetchedFavoriteList.length,
-          itemBuilder: (context, index) {
-            final location = controller.fetchedFavoriteList[index];
+            () {
+          // Check if list is empty
+          if (controller.fetchedFavoriteList.isEmpty) {
+            return _buildEmptyState();
+          }
 
-            return InkWell(
-              onTap: () async {
-                await controller.fetchLocationDetails(location.placeId ?? '');
-                Get.toNamed(Routes.LOCATIONDETAILS);
-              },
-              child: _buildLocationCard(context, location, index),
-            );
-          },
-        ),
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: controller.fetchedFavoriteList.length,
+            itemBuilder: (context, index) {
+              final location = controller.fetchedFavoriteList[index];
+
+              return InkWell(
+                onTap: () async {
+                  await controller.fetchLocationDetails(location.placeId ?? '');
+                  Get.toNamed(Routes.LOCATIONDETAILS);
+                },
+                child: _buildLocationCard(context, location, index),
+              );
+            },
+          );
+        },
       ),
     );
   }
@@ -228,7 +303,4 @@ class SavedLocation extends GetView<HomeController> {
       ),
     );
   }
-
-
-
 }

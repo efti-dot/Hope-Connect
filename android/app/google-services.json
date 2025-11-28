@@ -7,80 +7,60 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:903899457208:android:e3b7e7eb26822e07e2764d",
-        "android_client_info": {
-          "package_name": "com.example.hope_connect_ai_app"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "903899457208-72i66b91llm0qjmq4takhcn4lo05dier.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.hope_connect_ai_app",
-            "certificate_hash": "e6de2b7962dd908bb071fd421ae2e02a52573db6"
-          }
-        },
-        {
-          "client_id": "903899457208-d9tf663r5s5k62rv4n2vsq0bup9qj2gd.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.hope_connect_ai_app",
-            "certificate_hash": "0b6df44e4b65e809ac2f95edfe4e729f97e36bf6"
-          }
-        },
-        {
-          "client_id": "903899457208-gf39ffor09io5idrasb4q1l9051o8cko.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.hope_connect_ai_app",
-            "certificate_hash": "c49e3cc5d71b39cfa3a65edaae7488f6d3ca0234"
-          }
-        },
-        {
-          "client_id": "903899457208-rou3rtufgiojhedrvfvkhtafjr5jv8bd.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.hope_connect_ai_app",
-            "certificate_hash": "3566e515d79a277f31e4772ae80f620002712610"
-          }
-        },
-        {
-          "client_id": "903899457208-u1d3iiah4q2nd04jeodo66pi950vv7f8.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCSQKaPdjwouufzdM7UTzLYbqYqUhrwp7Y"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "903899457208-u1d3iiah4q2nd04jeodo66pi950vv7f8.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "903899457208-er23rm42dve7kiik2s6ose0o2nr2gau0.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.hopeConnectAiApp"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
         "mobilesdk_app_id": "1:903899457208:android:5a2f5c720201812ee2764d",
         "android_client_info": {
           "package_name": "com.nha.mobile_connect"
         }
       },
       "oauth_client": [
+        {
+          "client_id": "903899457208-e2t2staf59k3jmn63vt08md4i0gsjnq2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "3566e515d79a277f31e4772ae80f620002712610"
+          }
+        },
+        {
+          "client_id": "903899457208-f33sl4hnp32qv7sasp42cgen3r2baku0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "0b6df44e4b65e809ac2f95edfe4e729f97e36bf6"
+          }
+        },
+        {
+          "client_id": "903899457208-ia955f2357lrcie984h102khh278db5a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "c49e3cc5d71b39cfa3a65edaae7488f6d3ca0234"
+          }
+        },
+        {
+          "client_id": "903899457208-n7akh91qh44q6iesl44sfqqio1shehtr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "e6de2b7962dd908bb071fd421ae2e02a52573db6"
+          }
+        },
+        {
+          "client_id": "903899457208-sv8p51e06s1vo8ibvijpkitvdpfj5f68.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "33efeeff8fc652536f7a0799a0d16c49c793d7b6"
+          }
+        },
+        {
+          "client_id": "903899457208-ta88776scrpn83onf43g0v8c9uectodq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "b39b6386ae7561270620b22c03f97ccf96f32818"
+          }
+        },
         {
           "client_id": "903899457208-u1d3iiah4q2nd04jeodo66pi950vv7f8.apps.googleusercontent.com",
           "client_type": 3

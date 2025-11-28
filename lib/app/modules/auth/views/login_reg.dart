@@ -109,7 +109,10 @@ class AuthPageView extends GetView<AuthController> {
               padding: const EdgeInsets.only(left: 18.0, top: 8),
               child: IconButton(
                 icon: Icon(Icons.arrow_back_ios, color: Color(0xFFB35646), size: 20.sp),
-                onPressed: () => Get.back(),
+                onPressed: () {
+                  print('back button pressed');
+                  Get.back();
+                },
               ),
             ),
           ),

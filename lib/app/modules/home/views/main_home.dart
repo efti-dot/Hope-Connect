@@ -317,21 +317,47 @@ class MainHomeView extends GetView<HomeController> {
                     ],
                   ),
                 ),
-                InkWell(
+      InkWell(
+        onTap: () => Get.toNamed(Routes.PROFILEVIEW),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            CircleAvatar(
+              radius: 35,
+              backgroundColor: Colors.grey[300],
+              backgroundImage: controller.userProfileResponse.value?.profilePicture != null
+                  ? NetworkImage('${ApiService.baseUrl}${controller.userProfileResponse.value?.profilePicture}')
+                  : const AssetImage('assets/images/profile_pic.png') as ImageProvider,
+            ),
 
-                  onTap: ()=>Get.toNamed(Routes.PROFILEVIEW),
-                  child: CircleAvatar(
-                    radius: 35,
-                    backgroundColor: Colors.grey[300],
-                    backgroundImage: controller.userProfileResponse.value?.profilePicture != null
-                        ? NetworkImage(
-                      '${ApiService.baseUrl}${controller.userProfileResponse.value?.profilePicture}',
-                    )
-                        : const AssetImage('assets/images/profile_pic.png')
-                    as ImageProvider,
-                  ),
+            Positioned(
+              bottom: -2,
+              right: -2,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
                 ),
-              ],
+                child: const Icon(
+                  Icons.edit,
+                  size: 16,
+                  color: Colors.black87,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      ],
             ),
             Spacer(),
             Text(

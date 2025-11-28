@@ -303,10 +303,10 @@ class ShelterController extends GetxController {
     // Check if there are any shelters to include in bounds calculation besides user location
     if (filteredShelters.isNotEmpty) {
       for (var shelter in filteredShelters) {
-        if (shelter.latitude! < minLat) minLat = shelter.latitude??0;
-        if (shelter.latitude! > maxLat) maxLat = shelter.latitude??0;
-        if (shelter.longitude! < minLng) minLng = shelter.longitude??0;
-        if (shelter.longitude! > maxLng) maxLng = shelter.longitude??0;
+        if (shelter.latitude! < minLat) minLat = shelter.latitude ?? 0;
+        if (shelter.latitude! > maxLat) maxLat = shelter.latitude ?? 0;
+        if (shelter.longitude! < minLng) minLng = shelter.longitude ?? 0;
+        if (shelter.longitude! > maxLng) maxLng = shelter.longitude ?? 0;
       }
     } else {
       // If no shelters, just animate to user location

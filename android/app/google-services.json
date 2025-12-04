@@ -30,6 +30,14 @@
           }
         },
         {
+          "client_id": "903899457208-f5e3iafpma2dafu4m50eg37p6c8ki2gp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nha.mobile_connect",
+            "certificate_hash": "5bbc27abb45be99fcbeca75435188899a0f70eee"
+          }
+        },
+        {
           "client_id": "903899457208-ia955f2357lrcie984h102khh278db5a.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

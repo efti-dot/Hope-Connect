@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import '../../../core/constants/api_class.dart';
 import '../../../routes/app_pages.dart';
 import '../../notification/controllers/notification_controller.dart';
+import '../../../core/services/in_app_update.dart';
 
 // 🌙 Background message handler (must be top-level)
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -22,6 +23,11 @@ FlutterLocalNotificationsPlugin();
 
 class SplashController extends GetxController {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+  // Observable for update info
+  Rx<UpdateInfo?> updateInfo = Rx<UpdateInfo?>(null);
+  RxBool isCheckingUpdate = false.obs;
+  RxBool showUpdateDialog = false.obs;
 
   @override
   void onInit() {
@@ -41,8 +47,61 @@ class SplashController extends GetxController {
     print("🧠 First time: $firstTime");
     print("🔐 Access token: $token");
 
+    // Show splash for 2 seconds
     await Future.delayed(const Duration(seconds: 2));
 
+    // Check for updates
+    await checkForUpdates();
+
+    // If no update or user dismissed optional update, continue with app flow
+    if (updateInfo.value == null ||
+        (!updateInfo.value!.isUpdateRequired && !showUpdateDialog.value)) {
+      await _continueAppFlow(loggedIn, isFirstTime, token);
+    }
+  }
+
+  /// Check for app updates
+  Future<void> checkForUpdates() async {
+    try {
+      debugPrint('🔄 [SPLASH CONTROLLER] Starting update check');
+      isCheckingUpdate.value = true;
+
+      final info = await InAppUpdateService.checkForUpdates();
+
+      debugPrint('''
+📊 [SPLASH CONTROLLER] Update Info Received:
+   • currentVersion: ${info.currentVersion}
+   • latestVersion: ${info.latestVersion}
+   • minimumRequiredVersion: ${info.minimumRequiredVersion}
+   • isUpdateAvailable: ${info.isUpdateAvailable}
+   • isUpdateRequired: ${info.isUpdateRequired}
+   • updateType: ${info.updateType}
+      ''');
+
+      updateInfo.value = info;
+
+      if (info.isUpdateRequired) {
+        debugPrint('🔴 [SPLASH CONTROLLER] FORCE UPDATE REQUIRED');
+        showUpdateDialog.value = true;
+      } else if (info.isUpdateAvailable) {
+        debugPrint('🟡 [SPLASH CONTROLLER] OPTIONAL UPDATE AVAILABLE');
+        showUpdateDialog.value = true;
+      } else {
+        debugPrint('✅ [SPLASH CONTROLLER] APP IS UP TO DATE');
+        showUpdateDialog.value = false;
+      }
+    } catch (e, stack) {
+      debugPrint('❌ [SPLASH CONTROLLER] Error checking updates: $e');
+      debugPrintStack(stackTrace: stack);
+      updateInfo.value = null;
+      showUpdateDialog.value = false;
+    } finally {
+      isCheckingUpdate.value = false;
+    }
+  }
+
+  /// Continue with normal app flow (FCM setup + navigation)
+  Future<void> _continueAppFlow(bool loggedIn, bool isFirstTime, String? token) async {
     // Request FCM permissions
     await messaging.requestPermission();
 
@@ -73,6 +132,7 @@ class SplashController extends GetxController {
     setupInteractedMessage();
 
     // 🌍 Navigation logic
+    final box = GetStorage();
     if (loggedIn) {
       Get.offAllNamed(Routes.NAVBAR);
     } else {
@@ -83,6 +143,20 @@ class SplashController extends GetxController {
         Get.offAllNamed(Routes.AUTH);
       }
     }
+  }
+
+  /// Handle "Update Later" action
+  void onUpdateLater() {
+    debugPrint('⏭️ [SPLASH CONTROLLER] User chose update later');
+    showUpdateDialog.value = false;
+
+    final box = GetStorage();
+    final token = box.read('access');
+    final firstTime = box.read('isFirstTime');
+    final loggedIn = token != null;
+    final isFirstTime = firstTime == null;
+
+    _continueAppFlow(loggedIn, isFirstTime, token);
   }
 
   // ✅ Foreground / Background / Terminated setup

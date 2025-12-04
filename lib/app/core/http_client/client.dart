@@ -4,12 +4,13 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:get/get.dart' as getx;
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../constants/api_class.dart';
+import '../../routes/app_pages.dart';
 import 'exception.dart';
-// import 'api_exception.dart';
 
 class BaseApiClient {
   static const int timeOutDuration = 20;
@@ -34,8 +35,6 @@ class BaseApiClient {
     final uri = Uri.parse(ApiService.baseUrl + endPoint);
     print('end point xxx: $uri');
     print('data point xxx: $data');
-
-
     try {
       log('\x1B[92m(post) requesting URL: $uri');
       print(data);
@@ -124,8 +123,8 @@ class BaseApiClient {
       print('Response body: ${response.body}');
       log(
         "\x1B[92m(post-multipart) requesting URL: $uri\n"
-        "\x1B[95mResponse status code: ${response.statusCode}\n"
-        "$fields\n",
+            "\x1B[95mResponse status code: ${response.statusCode}\n"
+            "$fields\n",
       );
 
       return _processResponse(response);
@@ -175,8 +174,8 @@ class BaseApiClient {
       print('Response body: ${response.body}');
       log(
         "\x1B[92m(patch-multipart) requesting URL: $uri\n"
-        "\x1B[95mResponse status code: ${response.statusCode}\n"
-        "$fields\n",
+            "\x1B[95mResponse status code: ${response.statusCode}\n"
+            "$fields\n",
       );
 
       return _processResponse(response);
@@ -233,9 +232,9 @@ class BaseApiClient {
       print('Response body: ${response.body}');
       log(
         "\x1B[92m(patch-multipart) URL: $uri\n"
-        "\x1B[95mResponse status: ${response.statusCode}\n"
-        "Fields: $fields\n"
-        "Files: ${request.files.map((f) => f.filename).toList()}",
+            "\x1B[95mResponse status: ${response.statusCode}\n"
+            "Fields: $fields\n"
+            "Files: ${request.files.map((f) => f.filename).toList()}",
       );
 
       return _processResponse(response);
@@ -307,6 +306,11 @@ class BaseApiClient {
         return json.decode(response.body);
       case 400:
         throw BadRequestException(jsonEncode(json.decode(response.body)));
+      case 401:
+      // 🔴 Handle unauthorized - auto logout
+        log('\x1B[91m⚠️ 401 Unauthorized - Logging out user');
+        _handleUnauthorized();
+        throw UnAuthorizedException('Session expired. Please login again.');
       case 403:
         throw UnAuthorizedException(utf8.decode(response.bodyBytes));
       case 404:
@@ -323,6 +327,31 @@ class BaseApiClient {
           'Data Fetching Error.\nError occurred with code : ${response.statusCode}',
         );
     }
+  }
+
+  /// Handle 401 Unauthorized - Clear tokens and redirect to login
+  void _handleUnauthorized() {
+    final box = GetStorage();
+
+    // Clear all auth tokens
+    box.remove('access');
+    box.remove('refresh');
+
+    // Show notification to user
+    getx.Get.snackbar(
+      "Session Expired",
+      "Your session has expired. Please login again.",
+      snackPosition: getx.SnackPosition.TOP,
+      duration: const Duration(seconds: 3),
+      backgroundColor: getx.Get.theme.colorScheme.error,
+      colorText: getx.Get.theme.colorScheme.onError,
+    );
+
+    // Redirect to login page
+    // Use a slight delay to ensure snackbar is shown
+    Future.delayed(const Duration(milliseconds: 500), () {
+      getx.Get.offAllNamed(Routes.AUTH);
+    });
   }
 
   Exception _handleException(dynamic error, String url) {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'dart:io' show Platform;
 
 import '../../../core/constants/api_class.dart';
 import '../../../routes/app_pages.dart';
@@ -111,8 +112,8 @@ class SplashController extends GetxController {
     // 🔥 Register background handler
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-    // 🔥 Get Firebase token
-    String? tokenFirebase = await messaging.getToken();
+    // 🔥 Get Firebase token (with iOS fix)
+    String? tokenFirebase = await _getFirebaseToken();
     print("📱 Firebase Token: $tokenFirebase");
 
     // Send to backend if logged in
@@ -142,6 +143,50 @@ class SplashController extends GetxController {
       } else {
         Get.offAllNamed(Routes.AUTH);
       }
+    }
+  }
+
+  /// Get Firebase token with iOS APNs token handling
+  Future<String?> _getFirebaseToken() async {
+    try {
+      // For iOS, wait for APNs token to be available
+      if (Platform.isIOS) {
+        print("🍎 iOS detected - checking APNs token...");
+
+        // Wait for APNs token with timeout
+        String? apnsToken;
+        int attempts = 0;
+        const maxAttempts = 10;
+
+        while (apnsToken == null && attempts < maxAttempts) {
+          try {
+            apnsToken = await messaging.getAPNSToken();
+            if (apnsToken != null) {
+              print("✅ APNs token obtained: $apnsToken");
+              break;
+            }
+          } catch (e) {
+            print("⏳ Waiting for APNs token... (attempt ${attempts + 1}/$maxAttempts)");
+          }
+
+          await Future.delayed(const Duration(milliseconds: 500));
+          attempts++;
+        }
+
+        if (apnsToken == null) {
+          print("⚠️ APNs token not available after $maxAttempts attempts");
+          return null;
+        }
+      }
+
+      // Get FCM token
+      final fcmToken = await messaging.getToken();
+      print("✅ FCM token obtained: $fcmToken");
+      return fcmToken;
+
+    } catch (e) {
+      print("❌ Error getting Firebase token: $e");
+      return null;
     }
   }
 
@@ -201,8 +246,19 @@ class SplashController extends GetxController {
     const AndroidInitializationSettings initializationSettingsAndroid =
     AndroidInitializationSettings('@mipmap/ic_launcher');
 
+    // 👇 REQUIRED FOR iOS
+    const DarwinInitializationSettings initializationSettingsIOS =
+    DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
+
     const InitializationSettings initializationSettings =
-    InitializationSettings(android: initializationSettingsAndroid);
+    InitializationSettings(
+      android: initializationSettingsAndroid,
+      iOS: initializationSettingsIOS,
+    );
 
     await flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
@@ -224,8 +280,17 @@ class SplashController extends GetxController {
       ticker: 'ticker',
     );
 
-    const NotificationDetails platformDetails =
-    NotificationDetails(android: androidDetails);
+    // 👇 Add iOS notification details
+    const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: true,
+    );
+
+    const NotificationDetails platformDetails = NotificationDetails(
+      android: androidDetails,
+      iOS: iosDetails,
+    );
 
     await flutterLocalNotificationsPlugin.show(
       message.hashCode,

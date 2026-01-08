@@ -87,10 +87,11 @@
               "client_type": 3
             },
             {
-              "client_id": "903899457208-er23rm42dve7kiik2s6ose0o2nr2gau0.apps.googleusercontent.com",
+              "client_id": "903899457208-76ja1f3rv78nt108le7ur9vov9489mv1.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.hopeConnectAiApp"
+                "bundle_id": "com.nha.mobileconnect",
+                "app_store_id": "6756877961"
               }
             }
           ]

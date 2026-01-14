@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
 
@@ -383,6 +384,79 @@ class AuthController extends GetxController {
         backgroundColor: AppColors.background,
         snackPosition: SnackPosition.TOP,
       );
+    }
+  }
+
+  // Method for Apple login
+  Future<void> appleLogin() async {
+    isLoading.value = true;
+    try {
+      final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      if (credential.identityToken == null) {
+        throw Exception('Failed to retrieve identity token');
+      }
+
+      await appleSignUp(body: {
+        "id_token": credential.identityToken,
+        "first_name": credential.givenName,
+        "last_name": credential.familyName,
+        "email": credential.email,
+      });
+      Get.offAndToNamed(Routes.NAVBAR);
+    } catch (e) {
+      if (kDebugMode) {
+        print("Apple Sign-In Failed: $e");
+      }
+      // Handle cancellation or other errors
+      if (e.toString().contains('SignInWithAppleAuthorizationError.canceled')) {
+        return;
+      }
+      String errorMessage = _getErrorMessage(e);
+      Get.snackbar(
+        "Error",
+        errorMessage,
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  // Backend call for Apple sign-up/login
+  Future<void> appleSignUp({required Map<String, dynamic> body}) async {
+    try {
+      var resp = await client.post(
+        data: body,
+        endPoint: ApiService.appleSignupEndpoint,
+      );
+      resp = resp['data'];
+
+      final String? accessToken = resp["access"];
+      final String? refreshToken = resp["refresh"];
+
+      if (accessToken != null && refreshToken != null) {
+        final box = GetStorage();
+        await box.write("access", accessToken);
+        await box.write("refresh", refreshToken);
+
+        Get.snackbar(
+          "Success",
+          "Apple login successful",
+          backgroundColor: AppColors.background,
+          snackPosition: SnackPosition.TOP,
+        );
+      } else {
+        throw Exception("Tokens not found in response");
+      }
+    } catch (e) {
+      rethrow;
     }
   }
 

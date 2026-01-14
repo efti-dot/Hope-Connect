@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -129,7 +131,23 @@ class AuthView extends GetView<AuthController> {
 
                     Padding(
                         padding: EdgeInsetsGeometry.symmetric(horizontal: 25.w),
-                        child: SocialLoginButton(text: 'Google', assetPath: 'assets/icons/google_icon_colored.png', onPressed: controller.googleLogin,)),
+                        child: Column(
+                          children: [
+                            SocialLoginButton(
+                              text: 'Google',
+                              assetPath: 'assets/icons/google_icon_colored.png',
+                              onPressed: controller.googleLogin,
+                            ),
+                            if (Platform.isIOS) ...[
+                              SizedBox(height: 10.h),
+                              SocialLoginButton(
+                                text: 'Apple',
+                                assetPath: 'assets/icons/apple_icon.png',
+                                onPressed: controller.appleLogin,
+                              ),
+                            ],
+                          ],
+                        )),
 
                   ],
                 ),

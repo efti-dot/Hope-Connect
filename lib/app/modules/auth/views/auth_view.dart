@@ -16,6 +16,7 @@ import '../controllers/auth_controller.dart';
 
 class AuthView extends GetView<AuthController> {
   const AuthView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -27,37 +28,46 @@ class AuthView extends GetView<AuthController> {
         backgroundColor: Colors.white,
         body: Column(
           children: [
-            SizedBox(height: 85,),
+            SizedBox(height: 85),
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 30),
 
-              child: Image.asset("assets/images/home_image.png", fit: BoxFit.contain,),
+              child: Image.asset(
+                "assets/images/home_image.png",
+                fit: BoxFit.contain,
+              ),
             ),
 
             const SizedBox(height: 35),
 
             Expanded(
               child: Container(
-
                 decoration: BoxDecoration(
-                    color: AppColors.background,
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40))
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(40),
+                    topRight: Radius.circular(40),
+                  ),
                 ),
                 child: Column(
                   children: [
-                    SizedBox(height: 20.h,),
+                    SizedBox(height: 20.h),
                     // Welcome text
                     Text(
                       "Welcome to",
                       textAlign: TextAlign.center,
                       style: GoogleFonts.merriweather(
-                        fontSize: 24, // font-size: 40px
-                        fontWeight: FontWeight.w700, // font-weight: 700 (bold)
-                        fontStyle:
-                        FontStyle.normal, // Bold is handled by weight, not style
-                        color: const Color(0xFF212121), // #212121
-                        height: 1.6, // line-height: 160% → 160% of fontSize
+                        fontSize: 24,
+                        // font-size: 40px
+                        fontWeight: FontWeight.w700,
+                        // font-weight: 700 (bold)
+                        fontStyle: FontStyle.normal,
+                        // Bold is handled by weight, not style
+                        color: const Color(0xFF212121),
+                        // #212121
+                        height: 1.6,
+                        // line-height: 160% → 160% of fontSize
                         letterSpacing: 0, // letter-spacing: 0%
                       ),
                     ),
@@ -66,12 +76,16 @@ class AuthView extends GetView<AuthController> {
                     Text(
                       "NHA Mobile Connect",
                       style: GoogleFonts.merriweather(
-                        fontSize: 18, // font-size: 40px
-                        fontWeight: FontWeight.w500, // font-weight: 700 (bold)
-                        fontStyle:
-                        FontStyle.normal, // Bold is handled by weight, not style
-                        color: const Color(0xFF212121), // #212121
-                        height: 1.6, // line-height: 160% → 160% of fontSize
+                        fontSize: 18,
+                        // font-size: 40px
+                        fontWeight: FontWeight.w500,
+                        // font-weight: 700 (bold)
+                        fontStyle: FontStyle.normal,
+                        // Bold is handled by weight, not style
+                        color: const Color(0xFF212121),
+                        // #212121
+                        height: 1.6,
+                        // line-height: 160% → 160% of fontSize
                         letterSpacing: 0, // letter-spacing: 0%
                       ),
                     ),
@@ -122,7 +136,7 @@ class AuthView extends GetView<AuthController> {
                               ),
                             ),
                           ),
-                          Expanded(child: Divider())
+                          Expanded(child: Divider()),
                         ],
                       ),
                     ),
@@ -130,30 +144,29 @@ class AuthView extends GetView<AuthController> {
                     const SizedBox(height: 20),
 
                     Padding(
-                        padding: EdgeInsetsGeometry.symmetric(horizontal: 25.w),
-                        child: Column(
-                          children: [
+                      padding: EdgeInsetsGeometry.symmetric(horizontal: 25.w),
+                      child: Column(
+                        children: [
+                          SocialLoginButton(
+                            text: 'Google',
+                            assetPath: 'assets/icons/google_icon_colored.png',
+                            onPressed: controller.googleLogin,
+                          ),
+                          if (Platform.isIOS) ...[
+                            SizedBox(height: 10.h),
                             SocialLoginButton(
-                              text: 'Google',
-                              assetPath: 'assets/icons/google_icon_colored.png',
-                              onPressed: controller.googleLogin,
+                              text: 'Apple',
+                              assetPath: 'assets/icons/apple_icon.png',
+                              onPressed: controller.appleLogin,
                             ),
-                            if (Platform.isIOS) ...[
-                              SizedBox(height: 10.h),
-                              SocialLoginButton(
-                                text: 'Apple',
-                                assetPath: 'assets/icons/apple_icon.png',
-                                onPressed: controller.appleLogin,
-                              ),
-                            ],
                           ],
-                        )),
-
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
-
           ],
         ),
       ),

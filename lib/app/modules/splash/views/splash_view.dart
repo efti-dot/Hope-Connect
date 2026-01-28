@@ -72,8 +72,8 @@ class SplashView extends GetView<SplashController> {
                   ),
                 ),
 
-                // Show loading indicator when checking for updates
-                if (controller.isCheckingUpdate.value) ...[
+                // Show loading indicator when initializing or checking for updates
+                if (controller.isInitializing.value || controller.isCheckingUpdate.value) ...[
                   SizedBox(height: 30.h),
                   Column(
                     children: [
@@ -83,7 +83,9 @@ class SplashView extends GetView<SplashController> {
                       ),
                       SizedBox(height: 12.h),
                       Text(
-                        'Checking for updates...',
+                        controller.isInitializing.value 
+                            ? 'Initializing...' 
+                            : 'Checking for updates...',
                         style: GoogleFonts.poppins(
                           fontSize: 12.sp,
                           color: Colors.white70,

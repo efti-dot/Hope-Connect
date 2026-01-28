@@ -3,11 +3,14 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io' show Platform;
 
 import '../../../core/constants/api_class.dart';
 import '../../../routes/app_pages.dart';
+import '../../home/hive_database/favorite_location.dart';
 import '../../notification/controllers/notification_controller.dart';
 import '../../../core/services/in_app_update.dart';
 
@@ -29,6 +32,9 @@ class SplashController extends GetxController {
   Rx<UpdateInfo?> updateInfo = Rx<UpdateInfo?>(null);
   RxBool isCheckingUpdate = false.obs;
   RxBool showUpdateDialog = false.obs;
+  
+  // Track initialization state
+  RxBool isInitializing = true.obs;
 
   @override
   void onInit() {
@@ -38,6 +44,17 @@ class SplashController extends GetxController {
   @override
   void onReady() async {
     super.onReady();
+    
+    // Start initialization
+    isInitializing.value = true;
+
+    // Initialize critical services sequentially
+    await _initializeServices();
+    
+    // Allow at least 2 seconds of splash screen
+    await Future.delayed(const Duration(seconds: 2));
+    
+    isInitializing.value = false;
 
     final box = GetStorage();
     final token = box.read('access');
@@ -48,9 +65,6 @@ class SplashController extends GetxController {
     print("🧠 First time: $firstTime");
     print("🔐 Access token: $token");
 
-    // Show splash for 2 seconds
-    await Future.delayed(const Duration(seconds: 2));
-
     // Check for updates
     await checkForUpdates();
 
@@ -58,6 +72,51 @@ class SplashController extends GetxController {
     if (updateInfo.value == null ||
         (!updateInfo.value!.isUpdateRequired && !showUpdateDialog.value)) {
       await _continueAppFlow(loggedIn, isFirstTime, token);
+    }
+  }
+
+  /// Initialize all required services that were removed from main.dart
+  Future<void> _initializeServices() async {
+    try {
+      debugPrint('🚀 [SPLASH CONTROLLER] Starting service initialization...');
+
+      // 1. Initialize Hive
+      await _initializeHive();
+
+      // 2. Initialize In-App Updates
+      await _initializeInAppUpdates();
+
+      debugPrint('✅ [SPLASH CONTROLLER] Service initialization complete');
+    } catch (e, stack) {
+      debugPrint('❌ [SPLASH CONTROLLER] Service initialization failed: $e');
+      debugPrintStack(stackTrace: stack);
+      // We continue anyway, as some failures might be recoverable or non-critical
+    }
+  }
+
+  /// Initialize Hive database and register adapters
+  Future<void> _initializeHive() async {
+    try {
+      await Hive.initFlutter();
+
+      // Register adapters
+      if (!Hive.isAdapterRegistered(FavoriteLocationAdapter().typeId)) {
+        Hive.registerAdapter(FavoriteLocationAdapter());
+      }
+
+      debugPrint('✅ [SPLASH CONTROLLER] Hive database initialized');
+    } catch (e) {
+      debugPrint('⚠️ [SPLASH CONTROLLER] Hive init failed: $e');
+    }
+  }
+
+  /// Initialize in-app update service
+  Future<void> _initializeInAppUpdates() async {
+    try {
+      await InAppUpdateService.initialize();
+      debugPrint('✅ [SPLASH CONTROLLER] In-App Update service initialized');
+    } catch (e) {
+      debugPrint('⚠️ [SPLASH CONTROLLER] In-App Update init failed: $e');
     }
   }
 

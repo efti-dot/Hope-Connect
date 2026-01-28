@@ -4,20 +4,15 @@ import 'package:flutter/services.dart';
 
 // Third-party package imports
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:hive/hive.dart';
-import 'package:hive_flutter/adapters.dart';
 
 // Local imports
 import 'firebase_options.dart';
-import 'app/core/services/in_app_update.dart';
 import 'app/core/theme/app_theme.dart';
-import 'app/modules/home/hive_database/favorite_location.dart';
-import 'app/modules/splash/controllers/splash_controller.dart';
 import 'app/routes/app_pages.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -44,51 +39,13 @@ Future<void> _initializeApp() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  // Initialize Firebase
+  // Initialize Firebase (Required for immediate crashlytics/analytics if used)
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Initialize local storage
+  // Initialize local storage (Fast and synchronous-like)
   await GetStorage.init();
-
-  // Initialize Hive database
-  await _initializeHive();
-
-  // Initialize Firebase messaging
-  await _initializeFirebaseMessaging();
-
-  // Initialize in-app updates
-  await _initializeInAppUpdates();
-}
-
-/// Initialize Hive database and register adapters
-Future<void> _initializeHive() async {
-  await Hive.initFlutter();
-
-  // Register adapters
-  if (!Hive.isAdapterRegistered(FavoriteLocationAdapter().typeId)) {
-    Hive.registerAdapter(FavoriteLocationAdapter());
-  }
-
-  debugPrint('✅ Hive database initialized');
-}
-
-/// Initialize Firebase messaging with background handler
-Future<void> _initializeFirebaseMessaging() async {
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  debugPrint('✅ Firebase messaging initialized');
-}
-
-/// Initialize in-app update service
-Future<void> _initializeInAppUpdates() async {
-  try {
-    await InAppUpdateService.initialize();
-    debugPrint('✅ In-App Update service initialized');
-  } catch (e, stack) {
-    debugPrint('⚠️ In-App Update init failed: $e');
-    debugPrint('Stack trace: $stack');
-  }
 }
 
 /// Build error app when initialization fails

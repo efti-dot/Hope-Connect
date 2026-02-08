@@ -128,7 +128,7 @@ class MainHomeView extends GetView<HomeController> {
                           ),
                           SizedBox(height: 12.h),
                           SizedBox(
-                            height: 148.h,
+                            height: 160.h,
                             width: double.infinity,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
@@ -136,11 +136,10 @@ class MainHomeView extends GetView<HomeController> {
                               itemBuilder: (context, index) {
                                 return Container(
                                   margin: EdgeInsets.only(right: 10.w),
-                                  width: 116.w,
-                                  height: 145.h,
+                                  width: 120.w,
                                   padding: EdgeInsets.symmetric(
-                                    horizontal: 12.sp,
-                                    vertical: 18.h,
+                                    horizontal: 12.w,
+                                    vertical: 16.h,
                                   ),
                                   decoration: BoxDecoration(
                                     color: Colors.white,
@@ -153,23 +152,26 @@ class MainHomeView extends GetView<HomeController> {
                                       Container(
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          border: Border.all(color: Color(0xFFD9D9D9)),
+                                          border: Border.all(color: const Color(0xFFD9D9D9)),
                                         ),
                                         padding: EdgeInsets.all(3.sp),
                                         height: 45.sp,
                                         width: 45.sp,
                                         child: Image.asset(features[index].icon),
                                       ),
-                                      Spacer(),
-                                      Text(
-                                        features[index].title,
-                                        style: GoogleFonts.notoSans(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 14.sp,
-                                          //height: 18.sp,
-                                          //letterSpacing: -5.sp,
+                                      const Spacer(),
+                                      Flexible(
+                                        child: Text(
+                                          features[index].title,
+                                          style: GoogleFonts.notoSans(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 13.sp,
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
+                                      SizedBox(height: 4.h),
                                     ],
                                   ),
                                 );

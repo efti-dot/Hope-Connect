@@ -21,7 +21,7 @@ class InitialChatOptionsView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(ImagePath.chatBotIcon, width: 100.w, height: 100.h),
+            Image.asset(ImagePath.chatBotIcon, width: 120.sp, height: 120.sp),
             SizedBox(height: 20.h),
             Text(
               'How can I help you?',
@@ -44,9 +44,9 @@ class InitialChatOptionsView extends StatelessWidget {
                           vertical: 12.h,
                         ),
                         backgroundColor: Colors.white,
-                        side: BorderSide(color: Color(0xFF72777A).withOpacity(.1)),
+                        side: BorderSide(color: const Color(0xFF72777A).withValues(alpha: 0.1)),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20.w),
+                          borderRadius: BorderRadius.circular(20.r),
                         ),
                       ),
                       child: Row(

@@ -33,19 +33,18 @@ class ChatBubbleView extends StatelessWidget {
         if (!message.isUser) ...[
           // 👈 Avatar only for bot
           Container(
-
             margin: EdgeInsets.only(
               right: 8.w,
               top: 12.h,
-            ), // spacing from bubble
+            ),
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
               color: Color(0xFFF5F4FF),
             ),
             child: Image.asset(
               ImagePath.chatBotIcon,
-              width: 40.w,
-              height: 40.h,
+              width: 40.sp,
+              height: 40.sp,
             ),
           ),
         ],
@@ -69,10 +68,10 @@ class ChatBubbleView extends StatelessWidget {
                       ? const Color(0xFF0B054C)
                       : const Color(0xFFEDEDED),
                   borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(message.isUser ? 18.w : 0),
-                    topRight: Radius.circular(18.w),
-                    bottomLeft: Radius.circular(18.w),
-                    bottomRight: Radius.circular(message.isUser ? 0 : 18.w),
+                    topLeft: Radius.circular(message.isUser ? 18.r : 0),
+                    topRight: Radius.circular(18.r),
+                    bottomLeft: Radius.circular(18.r),
+                    bottomRight: Radius.circular(message.isUser ? 0 : 18.r),
                   ),
                 ),
                 child: _buildContent(message.content, message.isUser),

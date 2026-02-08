@@ -42,7 +42,7 @@ class _NotificationViewState extends State<NotificationView>
           // ------------------- AppBar ------------------- //
           Container(
             padding: EdgeInsets.only(top: 10.h),
-            height: 100,
+            height: 100.h,
             width: double.infinity,
             decoration: BoxDecoration(
               image: const DecorationImage(
@@ -59,7 +59,7 @@ class _NotificationViewState extends State<NotificationView>
                 "Alerts",
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w600,
-                  fontSize: 18.sp,
+                  fontSize: 20.sp,
                   color: Colors.white,
                 ),
               ),
@@ -68,31 +68,34 @@ class _NotificationViewState extends State<NotificationView>
 
           // ------------------- Tabs ------------------- //
           Container(
-            margin: const EdgeInsets.only(left: 12, right: 12, top: 16),
+            margin: EdgeInsets.only(left: 12.w, right: 12.w, top: 16.h),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(30),
-              boxShadow: [
+              borderRadius: BorderRadius.circular(30.r),
+              boxShadow: const [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Color.fromRGBO(0, 0, 0, 0.1),
                   blurRadius: 4,
-                  offset: const Offset(0, 2),
+                  offset: Offset(0, 2),
                 ),
               ],
             ),
             child: TabBar(
               controller: _tabController,
-              //labelColor: AppColors.buttonColor,
               unselectedLabelColor: Colors.grey[600],
-              labelStyle:
-              const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
-              unselectedLabelStyle:
-              const TextStyle(fontWeight: FontWeight.w400),
+              labelStyle: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 14.sp,
+              ),
+              unselectedLabelStyle: TextStyle(
+                fontWeight: FontWeight.w400,
+                fontSize: 14.sp,
+              ),
               indicator: BoxDecoration(
                 color: const Color(0xFFECE5D6),
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(15.r),
               ),
-              indicatorPadding: const EdgeInsets.symmetric(horizontal: -10, vertical: 5),
+              indicatorPadding: EdgeInsets.symmetric(horizontal: -10.w, vertical: 5.h),
               tabs: tabs.map((tab) => Tab(text: tab)).toList(),
             ),
           ),
@@ -108,7 +111,12 @@ class _NotificationViewState extends State<NotificationView>
                   }
 
                   if (controller.groupedNotifications.isEmpty) {
-                    return const Center(child: Text("No alerts available."));
+                    return Center(
+                      child: Text(
+                        "No alerts available.",
+                        style: TextStyle(fontSize: 15.sp),
+                      ),
+                    );
                   }
 
                   // Filter based on tab
@@ -136,7 +144,7 @@ class _NotificationViewState extends State<NotificationView>
                   final groupedList = grouped.entries.toList();
 
                   return Padding(
-                    padding: const EdgeInsets.only(left: 20, right: 20),
+                    padding: EdgeInsets.only(left: 20.w, right: 20.w),
                     child: RefreshIndicator(
                       onRefresh: controller.fetchNotifications,
                       child: ListView(
@@ -149,20 +157,20 @@ class _NotificationViewState extends State<NotificationView>
                             children: [
                               Text(
                                 dateCategory,
-                                style: const TextStyle(
-                                  fontSize: 18,
+                                style: TextStyle(
+                                  fontSize: 16.sp,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF3C3C3C),
+                                  color: const Color(0xFF3C3C3C),
                                 ),
                               ),
-                              const SizedBox(height: 10),
+                              SizedBox(height: 10.h),
                               ...alerts.map((notification) {
                                 final time = DateTimeUtils.timeDifference(
                                   notification.createdAt,
                                 );
                                 return AlertCard(notification: notification, time: time);
                               }),
-                              const SizedBox(height: 16),
+                              SizedBox(height: 16.h),
                             ],
                           );
                         }).toList(),

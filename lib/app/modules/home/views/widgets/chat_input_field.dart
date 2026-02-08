@@ -22,20 +22,20 @@ class ChatInputField extends StatelessWidget {
           Expanded(
             child: TextField(
               controller: controller,
+              style: TextStyle(fontSize: 15.sp),
               decoration: InputDecoration(
                 hintText: 'Type your message...',
+                hintStyle: TextStyle(fontSize: 15.sp),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(25.w),
+                  borderRadius: BorderRadius.circular(25.r),
                   borderSide: BorderSide(
                     color: AppColors.buttonColor,
                     width: 1.5.sp,
                   ),
                 ),
-                //filled: true,
-                //fillColor: const Color(0xFFF5F4FF),
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 20.w,
-                  vertical: 10.h,
+                  vertical: 14.h,
                 ),
               ),
               onSubmitted: (_) => onSubmitted(),
@@ -45,13 +45,20 @@ class ChatInputField extends StatelessWidget {
           InkWell(
             onTap: onSubmitted,
             child: Container(
-              width: 50.w,
-              height: 50.h,
+              width: 52.sp,
+              height: 52.sp,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.background
               ),
-              child: Image.asset(ImagePath.sendIcon, width: 24.w, height: 24.h),
+              child: Center(
+                child: Image.asset(
+                  ImagePath.sendIcon,
+                  width: 24.sp,
+                  height: 24.sp,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
           ),
         ],

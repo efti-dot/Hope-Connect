@@ -43,20 +43,18 @@ class ChatPageView extends GetView<HomeController> {
                     children: [
                       Expanded(
                         child: Row(
-
                           mainAxisAlignment: MainAxisAlignment.center,
-
                           children: [
                             Container(
-                              width: 44.w,
-                              height: 44.h,
+                              width: 48.sp,
+                              height: 48.sp,
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
                               ),
                               child: Image.asset(
                                 ImagePath.chatBotIcon,
-                                width: 24.w,
-                                height: 24.h,
+                                width: 48.sp,
+                                height: 48.sp,
                               ),
                             ),
                             SizedBox(width: 12.w),
@@ -69,7 +67,7 @@ class ChatPageView extends GetView<HomeController> {
                                 Text(
                                   'ChatConnect',
                                   style: GoogleFonts.poppins(
-                                    fontSize: 14.sp,
+                                    fontSize: 16.sp,
                                     fontWeight: FontWeight.w600,
                                     height: 1.6,
                                     letterSpacing: 0,
@@ -79,8 +77,8 @@ class ChatPageView extends GetView<HomeController> {
                                 Row(
                                   children: [
                                     Container(
-                                      width: 8,
-                                      height: 8,
+                                      width: 8.sp,
+                                      height: 8.sp,
                                       decoration: const BoxDecoration(
                                         color: Color(0xFF7DDE86),
                                         shape: BoxShape.circle,
@@ -90,7 +88,7 @@ class ChatPageView extends GetView<HomeController> {
                                     Text(
                                       'Always active',
                                       style: GoogleFonts.poppins(
-                                        fontSize: 12.sp,
+                                        fontSize: 13.sp,
                                         fontWeight: FontWeight.w400,
                                         letterSpacing: 0,
                                         color: const Color(0xFF72777A),
@@ -105,7 +103,11 @@ class ChatPageView extends GetView<HomeController> {
                       ),
                       InkWell(
                         onTap: ()=>Get.toNamed(Routes.CHATHISTORY),
-                        child: Image.asset('assets/icons/chat_history.png'),
+                        child: Image.asset(
+                          'assets/icons/chat_history.png',
+                          width: 32.sp,
+                          height: 32.sp,
+                        ),
                       )
                     ],
                   ),

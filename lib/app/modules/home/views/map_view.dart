@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
@@ -65,93 +64,32 @@ class ServicesPage extends StatelessWidget {
 
           // ================= Bottom Sheet (Google Maps Style) =================
           Obx(() {
+            final initialSize = controller.hasSearched.value && controller.filteredShelters.isNotEmpty ? 0.4 : 0.15;
+
             return DraggableScrollableSheet(
-              initialChildSize: controller.hasSearched.value ? 0.35 : 0.15,
+              key: ValueKey(controller.hasSearched.value), // Force rebuild when search state changes
+              initialChildSize: initialSize,
               minChildSize: 0.15,
               maxChildSize: 0.85,
               snap: true,
-              snapSizes: const [0.15, 0.35, 0.85],
+              snapSizes: const [0.15, 0.4, 0.85],
               builder: (context, scrollController) {
                 return Container(
-                  decoration: const BoxDecoration(
-                    color: Color(0xffF5F1E6),
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                    boxShadow: [
+                  decoration: BoxDecoration(
+                    color: const Color(0xffF5F1E6),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                    boxShadow: const [
                       BoxShadow(
-                        color: Colors.black26,
+                        color: Color.fromRGBO(0, 0, 0, 0.15),
                         blurRadius: 10,
                         offset: Offset(0, -2),
                       ),
                     ],
                   ),
-                  child: Column(
-                    children: [
-                      // Drag Handle
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Center(
-                          child: Container(
-                            width: 40,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: Colors.grey[300],
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      // Content Header
-                      if (controller.hasSearched.value && controller.filteredShelters.isNotEmpty)
-                        Builder(
-                          builder: (context) {
-                            return Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    "We found's",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.grey[700],
-                                    ),
-                                  ),
-                                  Text(
-                                    ' ${controller.filteredShelters.length} connections ',
-                                    style:  TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFFD4654E),
-                                    ),
-                                  ),
-                                  Text(
-                                    'nearby',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.grey[700],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }
-                        ),
-
-                      // Divider
-                      if (controller.hasSearched.value && controller.filteredShelters.isNotEmpty)
-                        Divider(height: 1, color: Colors.grey[200]),
-
-                      // Content Area
-                      Obx(() {
-                        return Expanded(
-                            child: _buildBottomSheetContent(controller,controllerHome, scrollController),
-                          );
-                        }
-                      ),
-                    ],
+                  child: _buildBottomSheetContent(
+                    controller,
+                    controllerHome,
+                    scrollController,
                   ),
                 );
               },
@@ -162,37 +100,119 @@ class ServicesPage extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomSheetContent(ShelterController controller, HomeController homeController, ScrollController scrollController) {
-
+  Widget _buildBottomSheetContent(
+    ShelterController controller,
+    HomeController homeController,
+    ScrollController scrollController,
+  ) {
+    // Initial search state - not scrollable
     if (!controller.hasSearched.value) {
       return _buildStartSearchSection(controller);
     }
 
+    // Loading state
     if (controller.isLoading.value && controller.filteredShelters.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
 
+    // Empty state
     if (controller.filteredShelters.isEmpty) {
       return _buildEmptyState(controller);
     }
 
-    return ListView.separated(
+    // Results - with header and list
+    return CustomScrollView(
       controller: scrollController,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      itemCount: controller.filteredShelters.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final shelter = controller.filteredShelters[index];
-        return ShelterCard(
-          shelter: shelter,
-          onTap: () async {
-            print("place id is : ${shelter.id}");
-            controller.animateToShelter(shelter);
-            await homeController.fetchLocationDetails(shelter.id??'');
-            Get.toNamed(Routes.LOCATIONDETAILS);
-          }
-        );
-      },
+      physics: const ClampingScrollPhysics(),
+      slivers: [
+        // Drag Handle
+        SliverToBoxAdapter(
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Center(
+              child: Container(
+                width: 40,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: Colors.grey[400],
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // Header
+        SliverToBoxAdapter(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Row(
+              children: [
+                Text(
+                  "We found",
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                  ),
+                ),
+                Text(
+                  ' ${controller.filteredShelters.length} connections ',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFD4654E),
+                  ),
+                ),
+                Text(
+                  'nearby',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        // Divider
+        SliverToBoxAdapter(
+          child: Divider(height: 1, thickness: 1, color: Colors.grey[200]),
+        ),
+
+        // List of shelters
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          sliver: SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (context, index) {
+                final shelter = controller.filteredShelters[index];
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: ShelterCard(
+                    shelter: shelter,
+                    onTap: () async {
+                      print("place id is : ${shelter.id}");
+                      controller.animateToShelter(shelter);
+                      await homeController.fetchLocationDetails(shelter.id ?? '');
+                      Get.toNamed(Routes.LOCATIONDETAILS);
+                    },
+                  ),
+                );
+              },
+              childCount: controller.filteredShelters.length,
+            ),
+          ),
+        ),
+
+        // Bottom padding for last item
+        const SliverToBoxAdapter(
+          child: SizedBox(height: 20),
+        ),
+      ],
     );
   }
 
@@ -203,11 +223,11 @@ class ServicesPage extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Color.fromRGBO(0, 0, 0, 0.1),
             blurRadius: 8,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           )
         ],
       ),
@@ -270,11 +290,11 @@ class ServicesPage extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? Color(0xffB35646): Colors.white,
           borderRadius: BorderRadius.circular(25),
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Color.fromRGBO(0, 0, 0, 0.1),
               blurRadius: 4,
-              offset: const Offset(0, 2),
+              offset: Offset(0, 2),
             )
           ],
         ),
@@ -298,97 +318,142 @@ class ServicesPage extends StatelessWidget {
   }
 
   Widget _buildStartSearchSection(ShelterController controller) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            Icon(Icons.explore_outlined, size: 64, color: Colors.grey[400]),
-            const SizedBox(height: 16),
-            Text(
-              'Discover Places',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: Colors.grey[800],
+    return Column(
+      children: [
+        // Drag Handle
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Center(
+            child: Container(
+              width: 40,
+              height: 5,
+              decoration: BoxDecoration(
+                color: Colors.grey[400],
+                borderRadius: BorderRadius.circular(3),
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Search for food, medical services, or shelters near you',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 15,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => controller.searchShelters(),
-                icon: const Icon(Icons.near_me, size: 20),
-                label: const Text('Search Nearby'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFD4654E),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
+
+        Expanded(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  Icon(Icons.explore_outlined, size: 64, color: Colors.grey[400]),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Discover Places',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey[800],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Search for food, medical services, or shelters near you',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.grey[600],
+                      fontSize: 15,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () => controller.searchShelters(),
+                      icon: const Icon(Icons.near_me, size: 20),
+                      label: const Text('Search Nearby'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFD4654E),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
   Widget _buildEmptyState(ShelterController controller) {
-    return FittedBox(
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.location_off, size: 64, color: Colors.grey[400]),
-              const SizedBox(height: 16),
-              Text(
-                'No places found',
-                style: TextStyle(
-                  color: Colors.grey[700],
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                ),
+    return Column(
+      children: [
+        // Drag Handle
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Center(
+            child: Container(
+              width: 40,
+              height: 5,
+              decoration: BoxDecoration(
+                color: Colors.grey[400],
+                borderRadius: BorderRadius.circular(3),
               ),
-              const SizedBox(height: 8),
-              Text(
-                'Try adjusting your search or changing filters',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey[500], fontSize: 15),
-              ),
-              const SizedBox(height: 24),
-              ElevatedButton.icon(
-                onPressed: () {
-                  controller.searchQuery.value = '';
-                  controller.searchShelters();
-                },
-                icon: const Icon(Icons.refresh),
-                label: const Text('Search Again'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFD4654E),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
+
+        Expanded(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.location_off, size: 64, color: Colors.grey[400]),
+                  const SizedBox(height: 16),
+                  Text(
+                    'No places found',
+                    style: TextStyle(
+                      color: Colors.grey[700],
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Try adjusting your search or changing filters',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey[500], fontSize: 15),
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      controller.searchQuery.value = '';
+                      controller.searchShelters();
+                    },
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Search Again'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFD4654E),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -485,10 +550,10 @@ class ShelterCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: shelter.openNow == true
-                              ? Colors.green.withOpacity(0.1)
+                              ? const Color.fromRGBO(0, 128, 0, 0.1)
                               : shelter.openNow == false
-                              ? Colors.red.withOpacity(0.1)
-                              : Colors.grey.withOpacity(0.1),
+                              ? const Color.fromRGBO(244, 67, 54, 0.1)
+                              : const Color.fromRGBO(158, 158, 158, 0.1),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
@@ -537,31 +602,5 @@ class ShelterCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Color _getTypeColor(ShelterType? type) {
-    switch (type) {
-      case ShelterType.food:
-        return Colors.orange;
-      case ShelterType.medical:
-        return Colors.red;
-      case ShelterType.shelter:
-        return Colors.blue;
-      default:
-        return Colors.green;
-    }
-  }
-
-  IconData _getTypeIcon(ShelterType type) {
-    switch (type) {
-      case ShelterType.food:
-        return Icons.restaurant;
-      case ShelterType.medical:
-        return Icons.local_hospital;
-      case ShelterType.shelter:
-        return Icons.home;
-      default:
-        return Icons.place;
-    }
   }
 }

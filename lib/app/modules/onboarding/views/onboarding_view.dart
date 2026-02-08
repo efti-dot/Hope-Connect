@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hope_connect_ai_app/app/modules/auth/views/widgets/custom_button.dart';
 import 'package:hope_connect_ai_app/app/modules/onboarding/views/clippers/onboarding_clipper.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controllers/onboarding_controller.dart';
@@ -29,35 +28,28 @@ class OnboardingView extends GetView<OnboardingController> {
             ),
           ),
           Container(
-            padding: EdgeInsets.only(left: 20),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
             width: double.infinity,
             height: 100.h,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _buildIndicator(),
-                //_buildContinueButton(),
-                Spacer(),
+                const Spacer(),
                 Obx(
-                      () => Container(
-                        margin: const EdgeInsets.all(20),
-                        child: _nextButton(controller.currentPage.value==2, controller.nextPage)
-
-                        /*CustomButton(
-                          text: controller.currentPage.value ==
-                              controller.onboardingItems.length - 1
-                              ? "Get Started"
-                              : ">",
-                          onPressed: controller.nextPage,
-                        ),*/
-                      ),
+                  () => Container(
+                    margin: EdgeInsets.symmetric(vertical: 20.h),
+                    child: _nextButton(
+                      controller.currentPage.value == 2,
+                      controller.nextPage,
+                    ),
+                  ),
                 ),
-
               ],
             ),
           ),
 
-          const SizedBox(height: 20),
+          SizedBox(height: 20.h),
         ],
       ),
     );
@@ -97,7 +89,7 @@ class OnboardingView extends GetView<OnboardingController> {
         children: List.generate(controller.onboardingItems.length, (index) {
           bool isCurrent = controller.currentPage.value == index;
           return AnimatedContainer(
-            duration: Duration(microseconds: 600),
+            duration: const Duration(milliseconds: 300),
             width: isCurrent ? 25 : 8,
             height: 8,
             margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -126,59 +118,69 @@ class OnboardingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ClipPath(
-              clipper: index==0?OnboardingClipper():index==1?OnboardingClipperTwo():OnboardingClipperThree(),
-              child: Container(
-                width: double.infinity,
-                height: constraints.maxHeight * .6,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(item.imagePath),
-                    fit: BoxFit.fill,
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight,
+            ),
+            child: IntrinsicHeight(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ClipPath(
+                    clipper: index==0?OnboardingClipper():index==1?OnboardingClipperTwo():OnboardingClipperThree(),
+                    child: Container(
+                      width: double.infinity,
+                      height: constraints.maxHeight * .6,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(item.imagePath),
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: 26.w,
+                        right: 26.w,
+                        bottom: 14.h,
+                        top: 36.h,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Spacer(flex: 1),
+                          Text(
+                            item.title,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20.sp,
+                              letterSpacing: 0,
+                              color: const Color(0xFF212121),
+                              height: 1.5,
+                            ),
+                            textAlign: TextAlign.start,
+                          ),
+                          SizedBox(height: 16.h),
+
+                          RichText(
+                            textAlign: TextAlign.start,
+                            text: TextSpan(
+                              children: _buildRichDescription(item.description),
+                            ),
+                          ),
+
+                          const Spacer(flex: 1),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsetsGeometry.only(
-                  left: 26.w,
-                  right: 26.w,
-                  bottom: 14.h,
-                  top: 36.h,
-                ),
-                child: Column(
-                  children: [
-                    Spacer(flex: 1),
-                    Text(
-                      item.title,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.sp,
-                        letterSpacing: 0,
-                        color: Color(0xFF212121),
-                        height: 1.5,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                    SizedBox(height: 16.h),
-
-                    RichText(
-                      textAlign: TextAlign.start,
-                      text: TextSpan(
-                        children: _buildRichDescription(item.description),
-                      ),
-                    ),
-
-                    Spacer(flex: 1),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         );
       },
     );

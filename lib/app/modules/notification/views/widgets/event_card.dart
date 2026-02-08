@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../controllers/notification_controller.dart';
 
@@ -79,17 +80,16 @@ class _AlertCardState extends State<AlertCard>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
-        margin: const EdgeInsets.only(bottom: 14, left: 16, right: 16),
-        padding: const EdgeInsets.all(18),
+        margin: EdgeInsets.only(bottom: 14.h, left: 0, right: 0),
+        padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.grey.shade200, width: 0.8),
+          borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 12,
-              offset: const Offset(0, 6),
+              color: const Color.fromRGBO(0, 0, 0, 0.08),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
@@ -103,23 +103,23 @@ class _AlertCardState extends State<AlertCard>
                 Text(
                   widget.time,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 13.sp,
                     color: Colors.grey.shade600,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                   decoration: BoxDecoration(
                     color: badgeColor,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Text(
                     widget.notification.severity.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white,
-                      fontSize: 11,
+                      fontSize: 11.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.6,
                     ),
@@ -127,19 +127,19 @@ class _AlertCardState extends State<AlertCard>
                 ),
               ],
             ),
-            SizedBox(height: 5,),
+            SizedBox(height: 8.h),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: EdgeInsets.all(10.w),
                   decoration: BoxDecoration(
-                    color: badgeColor.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(14),
+                    color: badgeColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Icon(icon, color: iconColor, size: 28),
+                  child: Icon(icon, color: iconColor, size: 26.sp),
                 ),
-                const SizedBox(width: 14),
+                SizedBox(width: 12.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,65 +150,65 @@ class _AlertCardState extends State<AlertCard>
                           Expanded(
                             child: Text(
                               widget.notification.headline,
-                              style: const TextStyle(
-                                fontSize: 16.5,
+                              style: TextStyle(
+                                fontSize: 15.sp,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF2D2D2D),
+                                color: const Color(0xFF2D2D2D),
                               ),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: 8.w),
 
                         ],
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 8.h),
 
                       // One-line description (always visible)
                       Visibility(
                         visible: !_isExpanded,
                         child: Text(
                           widget.notification.description,
-                          style: const TextStyle(
-                            fontSize: 14,
+                          style: TextStyle(
+                            fontSize: 13.sp,
                             height: 1.5,
-                            color: Color(0xFF4A4A4A),
+                            color: const Color(0xFF4A4A4A),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
 
-                      const SizedBox(height: 10),
+                      SizedBox(height: 8.h),
 
                       // Time + Read More (bottom row)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Spacer(),
+                          const Spacer(),
                           Text(
                             _isExpanded ? "Read less" : "Read more",
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 13.sp,
                               color: badgeColor,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(width: 4),
+                          SizedBox(width: 4.w),
                           AnimatedRotation(
                             turns: _isExpanded ? 0.5 : 0,
                             duration: const Duration(milliseconds: 300),
                             child: Icon(
                               Icons.keyboard_arrow_down_rounded,
-                              size: 22,
+                              size: 20.sp,
                               color: badgeColor,
                             ),
                           ),
                         ],
                       ),
 
-                      SizedBox(height: 10,),
+                      SizedBox(height: 8.h),
                     ],
                   ),
                 ),
@@ -219,42 +219,42 @@ class _AlertCardState extends State<AlertCard>
             SizeTransition(
               sizeFactor: _heightAnimation,
               child: Padding(
-                padding: const EdgeInsets.only(top: 20),
+                padding: EdgeInsets.only(top: 16.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Divider(height: 1, thickness: 0.5, color: Color(0xFFE0E0E0)),
 
-                    const SizedBox(height: 16),
+                    SizedBox(height: 14.h),
 
                     // Full Description
                     Text(
                       widget.notification.description,
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        height: 1.65,
-                        color: Color(0xFF333333),
+                      style: TextStyle(
+                        fontSize: 13.5.sp,
+                        height: 1.6,
+                        color: const Color(0xFF333333),
                       ),
                     ),
 
                     // Instruction
                     if (widget.notification.instruction.isNotEmpty) ...[
-                      const SizedBox(height: 16),
+                      SizedBox(height: 14.h),
                       Text(
                         "Instruction:",
                         style: TextStyle(
-                          fontSize: 14.5,
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.w600,
                           color: badgeColor,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6.h),
                       Text(
                         widget.notification.instruction,
-                        style: const TextStyle(
-                          fontSize: 14,
+                        style: TextStyle(
+                          fontSize: 13.5.sp,
                           height: 1.6,
-                          color: Color(0xFF444444),
+                          color: const Color(0xFF444444),
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -263,18 +263,18 @@ class _AlertCardState extends State<AlertCard>
                     // Area
                     if (widget.notification.area.isNotEmpty)
                       Padding(
-                        padding: const EdgeInsets.only(top: 14),
+                        padding: EdgeInsets.only(top: 14.h),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Icon(Icons.location_on_outlined,
-                                size: 18, color: Colors.grey.shade700),
-                            const SizedBox(width: 8),
+                                size: 17.sp, color: Colors.grey.shade700),
+                            SizedBox(width: 6.w),
                             Expanded(
                               child: Text(
                                 "Area: ${widget.notification.area}",
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 13.5.sp,
                                   color: Colors.grey.shade800,
                                   height: 1.5,
                                 ),

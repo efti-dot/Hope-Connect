@@ -120,9 +120,9 @@ class MainHomeView extends GetView<HomeController> {
                             child: Text(
                               'We are here to help',
                               style: GoogleFonts.poppins(
-                                fontSize: 18.sp,
+                                fontSize: 16.sp,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0C0722),
+                                color: const Color(0xFF0C0722),
                               ),
                             ),
                           ),
@@ -183,9 +183,9 @@ class MainHomeView extends GetView<HomeController> {
                           Text(
                             'Alerts',
                             style: GoogleFonts.poppins(
-                              fontSize: 18.sp,
+                              fontSize: 16.sp,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF0C0722),
+                              color: const Color(0xFF0C0722),
                             ),
                           ),
 
@@ -196,9 +196,9 @@ class MainHomeView extends GetView<HomeController> {
                           Text(
                             'Need Emergency help?',
                             style: GoogleFonts.poppins(
-                              fontSize: 18.sp,
+                              fontSize: 16.sp,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF0C0722),
+                              color: const Color(0xFF0C0722),
                             ),
                           ),
                           SizedBox(height: 10.h),
@@ -385,115 +385,28 @@ class WeatherAlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<HomeController>(
+    final HomeController controller = Get.find<HomeController>();
 
-      builder: (controller) {
-        final latest = controller.latestAlert;
-        if(latest==null){
-          return Text('\tNo alerts for the day.');
-        }
-        return AlertCard(notification: latest, time: controller.latestAlertTimeAgo,);
+    return Obx(() {
+      final latest = controller.latestAlert;
 
-
-        /*Container(
-          //margin: const EdgeInsets.all(20),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.08),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
+      if (latest == null) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 8.h),
+          child: Text(
+            '\tNo alerts for the day.',
+            style: GoogleFonts.poppins(
+              fontSize: 14.sp,
+              color: Colors.grey[600],
+            ),
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Icon box
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF9F3EB),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(
-                  Icons.warning_amber_rounded,
-                  color: Color(0xFFB35646),
-                  size: 30,
-                ),
-              ),
-              const SizedBox(width: 14),
-
-              // Texts and badge
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Title row with badge
-                    Text(
-                      "Severe weather warning",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF3C3C3C),
-                      ),
-                    ),
-
-                    const SizedBox(height: 6),
-
-                    // Description text
-                    const Text(
-                      "Heavy rain and thunderstorms expected this afternoon. Stay safe and find a warm shelter!",
-                      style: TextStyle(
-                        fontSize: 14,
-                        height: 1.4,
-                        color: Color(0xFF4A4A4A),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-
-                    // Timestamp
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "3 days ago",
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey.shade600,
-                          ),
-                        ),
-
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.redAccent,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Text(
-                            "Alert",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );*/
+        );
       }
-    );
+
+      return AlertCard(
+        notification: latest,
+        time: controller.latestAlertTimeAgo,
+      );
+    });
   }
 }

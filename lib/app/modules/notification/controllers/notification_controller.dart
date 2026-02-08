@@ -17,6 +17,7 @@ class NotificationController extends GetxController {
   }
   /// Returns the latest (most recent) notification, or null if none exist
   AlertItem? get latestNotification {
+    // RxList is already reactive when accessed directly
     if (notifications.isEmpty) return null;
 
     // Sort by createdAt descending and return the first one

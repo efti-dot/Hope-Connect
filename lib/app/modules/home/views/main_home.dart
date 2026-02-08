@@ -22,10 +22,7 @@ class FeatureModel {
 class MainHomeView extends GetView<HomeController> {
   MainHomeView({super.key});
 
-  /*final FavoritesController favoritesController = Get.put(
-    FavoritesController(),
-  );*/
-  List<FeatureModel> features = [
+  final List<FeatureModel> features = [
     FeatureModel('assets/icons/food.png', 'Searching for Food'),
     FeatureModel('assets/icons/shelther.png', 'Looking for Shelter'),
     FeatureModel('assets/icons/medical.png', 'Getting Medical help'),
@@ -112,7 +109,7 @@ class MainHomeView extends GetView<HomeController> {
                   children: [
                     SizedBox(height: 20.h),
                     Padding(
-                      padding: EdgeInsetsGeometry.symmetric(horizontal: 20.w),
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -238,27 +235,30 @@ class MainHomeView extends GetView<HomeController> {
 
   Container buildCard(String icon, String title, String detail) {
     return Container(
-      height: 120.h,
-      width: 344.w,
+      width: double.infinity,
+      constraints: BoxConstraints(minHeight: 110.h),
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset(icon, width: 25.sp, height: 25.sp),
-          SizedBox(height: 10.h),
+          Image.asset(icon, width: 24.sp, height: 24.sp),
+          SizedBox(height: 8.h),
           Text(
             title,
             style: GoogleFonts.poppins(
-              fontSize: 18.sp,
+              fontSize: 17.sp,
               fontWeight: FontWeight.w600,
               color: Colors.black,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 6.h),
           Text(
             detail,
             style: GoogleFonts.poppins(
@@ -266,6 +266,8 @@ class MainHomeView extends GetView<HomeController> {
               fontWeight: FontWeight.w400,
               color: Colors.black,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

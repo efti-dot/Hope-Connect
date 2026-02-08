@@ -401,12 +401,9 @@ class AuthController extends GetxController {
       if (credential.identityToken == null) {
         throw Exception('Failed to retrieve identity token');
       }
-
+      print('apple id token: ${credential.identityToken}');
       await appleSignUp(body: {
         "id_token": credential.identityToken,
-        "first_name": credential.givenName,
-        "last_name": credential.familyName,
-        "email": credential.email,
       });
       Get.offAndToNamed(Routes.NAVBAR);
     } catch (e) {

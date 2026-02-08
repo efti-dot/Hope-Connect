@@ -11,7 +11,7 @@ import GoogleMaps  // ← Add this import
   ) -> Bool {
 
     // Initialize Google Maps for iOS
-    GMSServices.provideAPIKey("AIzaSyDh_bLhAAE1Pfg8AIPDlsC5qgSYJXZHGYA")
+    GMSServices.provideAPIKey("AIzaSyAI45rLzI_mFREA2azYO6RDAl9WbqH1BQg")
 
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)

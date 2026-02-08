@@ -10,6 +10,8 @@
 	<string>Hope Connect Ai App</string>
 	<key>GIDClientID</key>
     <string>903899457208-76ja1f3rv78nt108le7ur9vov9489mv1.apps.googleusercontent.com</string>
+	<key>GMSApiKey</key>
+	<string>AIzaSyAI45rLzI_mFREA2azYO6RDAl9WbqH1BQg</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

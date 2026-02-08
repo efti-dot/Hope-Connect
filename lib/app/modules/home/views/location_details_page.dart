@@ -16,8 +16,6 @@ class LocationDetailsPage extends GetView<HomeController> {
 
 
   void shareLocationDetails(LocationDetailsModel details) {
-    if (details == null) return;
-
     // Prepare the share text
     final buffer = StringBuffer();
     buffer.writeln("Check out this place:");
@@ -30,7 +28,9 @@ class LocationDetailsPage extends GetView<HomeController> {
     }
     if (details.weekdayText != null && details.weekdayText!.isNotEmpty) {
       buffer.writeln("Opening Hours:");
-      details.weekdayText!.forEach((day) => buffer.writeln("  $day"));
+      for (var day in details.weekdayText!) {
+        buffer.writeln("  $day");
+      }
     }
     if (details.placePhoto != null) {
       buffer.writeln("Photo URL: ${details.placePhoto}");
@@ -52,33 +52,36 @@ class LocationDetailsPage extends GetView<HomeController> {
           onPressed: () => Get.back(),
         ),
         actions: [
-          InkWell(onTap: (){
-            (context as Element).markNeedsBuild();
+          InkWell(
+            onTap: (){
+              (context as Element).markNeedsBuild();
 
-            if(controller.fetchedFavoriteList
-                .any((fav) {
-                  return fav.placeId == controller.locationDetails.value.placeId;
-                })){
-            }else{
-
-              controller.addFavorite();
-              controller.fetchedFavoriteList.add(FavoriteResponse(placeId: controller.locationDetails.value.placeId));
-            }
-
-          }, child: Icon(
-            controller.fetchedFavoriteList
-                .any((fav) => fav.placeId == controller.locationDetails.value.placeId)
-                ? Icons.favorite
-                : Icons.favorite_border,
-          ),),
-
-            SizedBox(width: 10.w,),
-          InkWell(onTap: (){
-            final details = controller.locationDetails.value;
-            shareLocationDetails(details);
-
-          }, child: Icon(Icons.share)),
-          SizedBox(width: 20.w,),
+              if(controller.fetchedFavoriteList
+                  .any((fav) {
+                    return fav.placeId == controller.locationDetails.value.placeId;
+                  })){
+              }else{
+                controller.addFavorite();
+                controller.fetchedFavoriteList.add(FavoriteResponse(placeId: controller.locationDetails.value.placeId));
+              }
+            },
+            child: Icon(
+              controller.fetchedFavoriteList
+                  .any((fav) => fav.placeId == controller.locationDetails.value.placeId)
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+              size: 24.sp,
+            ),
+          ),
+          SizedBox(width: 10.w),
+          InkWell(
+            onTap: (){
+              final details = controller.locationDetails.value;
+              shareLocationDetails(details);
+            },
+            child: Icon(Icons.share, size: 24.sp),
+          ),
+          SizedBox(width: 20.w),
         ],
 
       ),
@@ -90,80 +93,83 @@ class LocationDetailsPage extends GetView<HomeController> {
         final details = controller.locationDetails.value;
 
         return SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Name and Status
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(12.r),
                 child: details.placePhoto != null && details.placePhoto!.isNotEmpty
                     ? Image.network(
                   details.placePhoto!,
-                  height: 200,
+                  height: 200.h,
                   width: double.infinity,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) => Image.asset(
                     'assets/images/placeholder.png',
-                    height: 200,
+                    height: 200.h,
                     width: double.infinity,
                     fit: BoxFit.cover,
                   ),
                 )
                     : Image.asset(
                   'assets/images/placeholder.png',
-                  height: 200,
+                  height: 200.h,
                   width: double.infinity,
                   fit: BoxFit.cover,
                 ),
               ),
+
+              SizedBox(height: 12.h),
 
               Row(
                 children: [
                   Expanded(
                     child: Text(
                       details.name ?? "Unknown Location",
-                      style: const TextStyle(
-                        fontSize: 20,
+                      style: TextStyle(
+                        fontSize: 18.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                   if (details.openNow != null)
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
                       ),
                       decoration: BoxDecoration(
                         color: details.openNow!
                             ? Colors.green[600]
                             : Colors.red[400],
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Text(
                         details.openNow! ? "OPEN" : "CLOSED",
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 11.sp,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                 ],
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6.h),
               Row(
                 children: [
-                  SizedBox(width: 5),
-                  Image.asset('assets/icons/alert.png', width: 12, height: 12),
-                  const Text(
+                  SizedBox(width: 5.w),
+                  Image.asset('assets/icons/alert.png', width: 12.sp, height: 12.sp),
+                  SizedBox(width: 4.w),
+                  Text(
                     "Need to contact first before visiting",
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(color: Colors.black54, fontSize: 13.sp),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 16.h),
 
               // Buttons Row
               Row(
@@ -179,7 +185,6 @@ class LocationDetailsPage extends GetView<HomeController> {
                     _makePhoneCall(
                       controller.locationDetails.value.phoneNumber,
                     );
-                    //_makePhoneCall("70279401175");
                   }),
                   _buildIconButton(Icons.link, "Website", () {
                     _openWebsite(controller.locationDetails.value.website);
@@ -187,26 +192,25 @@ class LocationDetailsPage extends GetView<HomeController> {
                 ],
               ),
 
-              const SizedBox(height: 20),
+              SizedBox(height: 20.h),
 
               // Outline Section
-              const SizedBox(height: 8),
               _buildInfoCard([
                 _buildSectionTitle("Outline"),
-                SizedBox(height: 10),
+                SizedBox(height: 10.h),
                 _buildRowItem(
                   Icons.location_city,
                   Text(
                     details.formattedAddress ?? "Address not available",
-                    style: const TextStyle(fontSize: 13, color: Colors.black87),
+                    style: TextStyle(fontSize: 13.sp, color: Colors.black87),
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider()),
-                const SizedBox(height: 8),
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    child: const Divider()),
+                SizedBox(height: 8.h),
 
                 if (details.weekdayText != null &&
                     details.weekdayText!.isNotEmpty)
@@ -215,17 +219,15 @@ class LocationDetailsPage extends GetView<HomeController> {
                     OpeningHoursWidget(
                       openNow: details.openNow ?? false,
                       closingTime: extractClosingTime(details.weekdayText ?? [])??'',
-                      // You can dynamically compute this later
                       closingIn: extractClosingTime(details.weekdayText ?? []) != null ? getClosingIn(extractClosingTime(details.weekdayText ?? [])??'') : "No schedule",
-                      // or compute from current time
                       weekdayText: details.weekdayText ?? [],
                     ),
                   ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider()),
-                const SizedBox(height: 8),
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    child: const Divider()),
+                SizedBox(height: 8.h),
 
                 _buildRowItem(
                   Icons.next_plan_outlined,
@@ -235,16 +237,16 @@ class LocationDetailsPage extends GetView<HomeController> {
                           TextSpan(
                             text: 'Next Step ',
                             style: GoogleFonts.notoSans(
-                              color: Color(0xFFE74D50),
-                              fontSize: 14,
+                              color: const Color(0xFFE74D50),
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                           TextSpan(
                             text: 'Call Before Visit',
                             style: GoogleFonts.notoSans(
-                              color: Color(0xFF4D5166),
-                              fontSize: 14,
+                              color: const Color(0xFF4D5166),
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -256,17 +258,12 @@ class LocationDetailsPage extends GetView<HomeController> {
 
 
               ]),
-              const SizedBox(height: 20),
-
-
-
-
-
+              SizedBox(height: 20.h),
 
               // Contact Section
               _buildInfoCard([
                 _buildSectionTitle("Contact Information"),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 _buildRowItem(
                   Icons.phone,
                   Column(
@@ -274,39 +271,39 @@ class LocationDetailsPage extends GetView<HomeController> {
                     children: [
                       Text(
                         details.phoneNumber ?? "N/A",
-                        style:  GoogleFonts.notoSans(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF0C0722), height: 1.1),
+                        style: GoogleFonts.notoSans(fontSize: 14.sp, fontWeight: FontWeight.w500, color: const Color(0xFF0C0722), height: 1.1),
                       ),
-                      SizedBox(height: 3,),
+                      SizedBox(height: 3.h),
                       Text(
                         'Need to call before visit',
-                        style: GoogleFonts.notoSans(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF4D5166), height: 1.5),
+                        style: GoogleFonts.notoSans(fontSize: 13.sp, fontWeight: FontWeight.w500, color: const Color(0xFF4D5166), height: 1.5),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Divider()),
-                const SizedBox(height: 8),
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    child: const Divider()),
+                SizedBox(height: 8.h),
 
                 _buildRowItem(
                   Icons.link,
                   Text(
                     details.website ?? "N/A",
-                    style: GoogleFonts.notoSans(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF0C0722)),
+                    style: GoogleFonts.notoSans(fontSize: 14.sp, fontWeight: FontWeight.w500, color: const Color(0xFF0C0722)),
                   ),
                 ),
               ]),
 
-              const SizedBox(height: 20),
+              SizedBox(height: 20.h),
               SizedBox(height: 10.h),
               Text(
                 'Need Emergency help?',
                 style: GoogleFonts.poppins(
-                  fontSize: 18.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0C0722),
+                  color: const Color(0xFF0C0722),
                 ),
               ),
               SizedBox(height: 10.h),
@@ -423,27 +420,30 @@ class LocationDetailsPage extends GetView<HomeController> {
   }
   Container buildCard(String icon, String title, String detail) {
     return Container(
-      height: 120.h,
-      width: 344.w,
+      width: double.infinity,
+      constraints: BoxConstraints(minHeight: 110.h),
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset(icon, width: 25.sp, height: 25.sp),
-          SizedBox(height: 10.h),
+          Image.asset(icon, width: 24.sp, height: 24.sp),
+          SizedBox(height: 8.h),
           Text(
             title,
             style: GoogleFonts.poppins(
-              fontSize: 18.sp,
+              fontSize: 17.sp,
               fontWeight: FontWeight.w600,
               color: Colors.black,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 6.h),
           Text(
             detail,
             style: GoogleFonts.poppins(
@@ -451,6 +451,8 @@ class LocationDetailsPage extends GetView<HomeController> {
               fontWeight: FontWeight.w400,
               color: Colors.black,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -573,7 +575,7 @@ class LocationDetailsPage extends GetView<HomeController> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
     );
   }
 
@@ -581,8 +583,8 @@ class LocationDetailsPage extends GetView<HomeController> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: Colors.black54),
-        const SizedBox(width: 6),
+        Icon(icon, size: 18.sp, color: Colors.black54),
+        SizedBox(width: 6.w),
         Expanded(child: content),
       ],
     );
@@ -592,18 +594,19 @@ class LocationDetailsPage extends GetView<HomeController> {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 16.w),
         decoration: BoxDecoration(
           color: const Color(0xFF4D5166),
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(30.r),
         ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.white),
-            const SizedBox(height: 6),
+            Icon(icon, color: Colors.white, size: 18.sp),
+            SizedBox(width: 6.w),
             Text(
               label,
-              style: const TextStyle(fontSize: 12, color: Colors.white),
+              style: TextStyle(fontSize: 13.sp, color: Colors.white, fontWeight: FontWeight.w500),
             ),
           ],
         ),
@@ -614,15 +617,15 @@ class LocationDetailsPage extends GetView<HomeController> {
   Widget _buildInfoCard(List<Widget> children) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
+        borderRadius: BorderRadius.circular(12.r),
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Color.fromRGBO(0, 0, 0, 0.05),
             blurRadius: 4,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           ),
         ],
       ),

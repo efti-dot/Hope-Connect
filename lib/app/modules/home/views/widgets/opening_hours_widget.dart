@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OpeningHoursWidget extends StatefulWidget {
   final bool openNow;
@@ -46,18 +47,20 @@ class _OpeningHoursWidgetState extends State<OpeningHoursWidget> {
                       Text(openText,
                           style: TextStyle(
                               color: openColor,
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w600)),
-                      const SizedBox(width: 4),
+                      SizedBox(width: 4.w),
                       Text("Until ${widget.closingTime}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: Colors.black87,
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w600)),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4.h),
                   Text(
                     widget.closingIn,
-                    style: const TextStyle(color: Colors.black54),
+                    style: TextStyle(color: Colors.black54, fontSize: 13.sp),
                   ),
                 ],
               ),
@@ -71,6 +74,7 @@ class _OpeningHoursWidgetState extends State<OpeningHoursWidget> {
                       ? Icons.keyboard_arrow_up
                       : Icons.keyboard_arrow_down,
                   color: Colors.black,
+                  size: 20.sp,
                 ),
               )
             ],
@@ -79,16 +83,16 @@ class _OpeningHoursWidgetState extends State<OpeningHoursWidget> {
 
         // Expanded content
         if (_isExpanded) ...[
-          const Divider(height: 20),
+          Divider(height: 20.h),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: widget.weekdayText
                 .map(
                   (day) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
+                padding: EdgeInsets.symmetric(vertical: 2.h),
                 child: Text(
                   day,
-                  style: const TextStyle(color: Colors.black87),
+                  style: TextStyle(color: Colors.black87, fontSize: 13.sp),
                 ),
               ),
             )
@@ -99,3 +103,5 @@ class _OpeningHoursWidgetState extends State<OpeningHoursWidget> {
     );
   }
 }
+
+

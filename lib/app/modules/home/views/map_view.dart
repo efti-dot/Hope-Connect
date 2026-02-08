@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hope_connect_ai_app/app/modules/home/controllers/home_controller.dart';
@@ -155,29 +156,29 @@ class ServicesPage extends StatelessWidget {
         // Header
         SliverToBoxAdapter(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
             child: Row(
               children: [
                 Text(
                   "We found",
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                     color: Colors.grey[700],
                   ),
                 ),
                 Text(
                   ' ${controller.filteredShelters.length} connections ',
-                  style: const TextStyle(
-                    fontSize: 18,
+                  style: TextStyle(
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFFD4654E),
+                    color: const Color(0xFFD4654E),
                   ),
                 ),
                 Text(
                   'nearby',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                     color: Colors.grey[700],
                   ),
@@ -226,7 +227,7 @@ class ServicesPage extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(30.r),
         boxShadow: const [
           BoxShadow(
             color: Color.fromRGBO(0, 0, 0, 0.1),
@@ -240,28 +241,30 @@ class ServicesPage extends StatelessWidget {
           Expanded(
             child: TextField(
               onChanged: (value) {
-                // We only update the query here. The search logic is triggered
-                // either by onSubmitted or by the filter chip selection.
-                // The original code immediately called searchShelters() on every change,
-                // which is fine for demonstration, but inefficient for real use.
-                // Keeping the original logic for now:
                 controller.updateSearchQuery(value);
-                // Note: Consider debouncing this call in a real app
               },
               onSubmitted: (value) => controller.searchShelters(),
+              style: TextStyle(fontSize: 15.sp),
               decoration: InputDecoration(
                 hintText: 'Search places...',
-                prefixIcon: Image.asset('assets/icons/ic_search.png'),
+                hintStyle: TextStyle(fontSize: 15.sp),
+                prefixIcon: Padding(
+                  padding: EdgeInsets.all(12.w),
+                  child: Image.asset(
+                    'assets/icons/ic_search.png',
+                    width: 20.sp,
+                    height: 20.sp,
+                  ),
+                ),
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 14,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 20.w,
+                  vertical: 16.h,
                 ),
               ),
             ),
           ),
-
-          const SizedBox(width: 8),
+          SizedBox(width: 8.w),
         ],
       ),
     );
@@ -314,10 +317,10 @@ class ServicesPage extends StatelessWidget {
     return GestureDetector(
       onTap: () => controller.updateSelectedType(type),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: isSelected ? Color(0xffB35646) : Colors.white,
-          borderRadius: BorderRadius.circular(25),
+          color: isSelected ? const Color(0xffB35646) : Colors.white,
+          borderRadius: BorderRadius.circular(25.r),
           boxShadow: const [
             BoxShadow(
               color: Color.fromRGBO(0, 0, 0, 0.1),
@@ -331,16 +334,16 @@ class ServicesPage extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: 18,
-              color: isSelected ? Colors.white : Color(0xff4D5166),
+              size: 16.sp,
+              color: isSelected ? Colors.white : const Color(0xff4D5166),
             ),
-            const SizedBox(width: 6),
+            SizedBox(width: 6.w),
             Text(
               label,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Color(0xff4D5166),
+                color: isSelected ? Colors.white : const Color(0xff4D5166),
               ),
             ),
           ],
@@ -371,50 +374,50 @@ class ServicesPage extends StatelessWidget {
         Expanded(
           child: SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
               child: Column(
                 children: [
                   Icon(
                     Icons.explore_outlined,
-                    size: 64,
+                    size: 48.sp,
                     color: Colors.grey[400],
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 12.h),
                   Text(
                     'Discover Places',
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                       color: Colors.grey[800],
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 6.h),
                   Text(
                     'Search for food, medical services, or shelters near you',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.grey[600],
-                      fontSize: 15,
-                      height: 1.4,
+                      fontSize: 13.sp,
+                      height: 1.3,
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 16.h),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
                       onPressed: () => controller.searchShelters(),
-                      icon: const Icon(Icons.near_me, size: 20),
+                      icon: Icon(Icons.near_me, size: 18.sp),
                       label: const Text('Search Nearby'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFD4654E),
                         foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        textStyle: const TextStyle(
-                          fontSize: 16,
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                        textStyle: TextStyle(
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.bold,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
                       ),
                     ),
@@ -450,43 +453,47 @@ class ServicesPage extends StatelessWidget {
         Expanded(
           child: SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.all(32),
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.location_off, size: 64, color: Colors.grey[400]),
-                  const SizedBox(height: 16),
+                  Icon(Icons.location_off, size: 48.sp, color: Colors.grey[400]),
+                  SizedBox(height: 12.h),
                   Text(
                     'No places found',
                     style: TextStyle(
                       color: Colors.grey[700],
-                      fontSize: 20,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 6.h),
                   Text(
                     'Try adjusting your search or changing filters',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[500], fontSize: 15),
+                    style: TextStyle(color: Colors.grey[500], fontSize: 13.sp),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 16.h),
                   ElevatedButton.icon(
                     onPressed: () {
                       controller.searchQuery.value = '';
                       controller.searchShelters();
                     },
-                    icon: const Icon(Icons.refresh),
+                    icon: Icon(Icons.refresh, size: 18.sp),
                     label: const Text('Search Again'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFD4654E),
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 14,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 24.w,
+                        vertical: 12.h,
+                      ),
+                      textStyle: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.r),
                       ),
                     ),
                   ),
@@ -514,14 +521,14 @@ class ShelterCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(color: Colors.grey[200]!),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -529,21 +536,6 @@ class ShelterCard extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Icon
-                      /*Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: _getTypeColor(shelter.type).withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Image.network(
-                          shelter.icon.toString(),
-                          height: 25.sp,
-                          width: 25.sp ,
-
-                        ),
-                      ),*/
-                      const SizedBox(width: 12),
                       // Name and address
                       Expanded(
                         child: Column(
@@ -551,35 +543,35 @@ class ShelterCard extends StatelessWidget {
                           children: [
                             Text(
                               shelter.name ?? '',
-                              style: const TextStyle(
-                                fontSize: 16,
+                              style: TextStyle(
+                                fontSize: 16.sp,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.black87,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            SizedBox(height: 4.h),
                             Row(
                               children: [
                                 Text(
                                   shelter.typeLabel,
                                   style: TextStyle(
                                     color: Colors.grey[600],
-                                    fontSize: 13,
+                                    fontSize: 13.sp,
                                   ),
                                 ),
                                 if (shelter.rating != null) ...[
-                                  const SizedBox(width: 8),
+                                  SizedBox(width: 8.w),
                                   Icon(
                                     Icons.star,
-                                    size: 14,
+                                    size: 14.sp,
                                     color: Colors.amber[700],
                                   ),
-                                  const SizedBox(width: 2),
+                                  SizedBox(width: 2.w),
                                   Text(
                                     shelter.rating!.toStringAsFixed(1),
                                     style: TextStyle(
                                       color: Colors.grey[700],
-                                      fontSize: 13,
+                                      fontSize: 13.sp,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -589,11 +581,11 @@ class ShelterCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      // Open status (Completed the cut-off section)
+                      // Open status
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
                           color: shelter.openNow == true
@@ -601,7 +593,7 @@ class ShelterCard extends StatelessWidget {
                               : shelter.openNow == false
                               ? const Color.fromRGBO(244, 67, 54, 0.1)
                               : const Color.fromRGBO(158, 158, 158, 0.1),
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(4.r),
                         ),
                         child: Text(
                           shelter.openNow == true
@@ -615,28 +607,28 @@ class ShelterCard extends StatelessWidget {
                                 : shelter.openNow == false
                                 ? Colors.red[700]
                                 : Colors.grey[700],
-                            fontSize: 12,
+                            fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12.h),
                   // Address
                   Row(
                     children: [
                       Icon(
                         Icons.location_on_outlined,
-                        size: 16,
+                        size: 16.sp,
                         color: Colors.grey[600],
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8.w),
                       Expanded(
                         child: Text(
                           shelter.address ?? '',
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 14.sp,
                             color: Colors.grey[700],
                           ),
                           maxLines: 1,

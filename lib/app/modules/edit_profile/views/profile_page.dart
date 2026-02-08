@@ -47,9 +47,9 @@ class ProfileScreen extends GetView<EditProfileController> {
           return Center(
             child: Column(
               children: [
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 CircleAvatar(
-                  radius: 45,
+                  radius: 50.sp,
                   backgroundColor: Colors.grey[300],
                   backgroundImage: user?.profilePicture != null
                       ? NetworkImage(
@@ -58,24 +58,24 @@ class ProfileScreen extends GetView<EditProfileController> {
                       : const AssetImage('assets/images/profile_pic.png')
                   as ImageProvider,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12.h),
 
                 // Name
                 Text(
                   user?.name ?? 'No name set',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 18,
+                    fontSize: 18.sp,
                   ),
                 ),
 
                 // Email
                 Text(
                   user?.email ?? 'No email set',
-                  style: const TextStyle(color: Colors.black54),
+                  style: TextStyle(color: Colors.black54, fontSize: 14.sp),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
 
                 ProfileActionButton(
                   icon: Icons.edit,
@@ -87,11 +87,6 @@ class ProfileScreen extends GetView<EditProfileController> {
                   label: 'Saved Locations',
                   onTap: () => Get.toNamed(Routes.SAVEDLOCATION),
                 ),
-                /*ProfileActionButton(
-                  icon: Icons.lock_outline,
-                  label: 'Change Password',
-                  onTap: () {},
-                ),*/
                 ProfileActionButton(
                   icon: Icons.logout,
                   label: 'Logout',
@@ -110,7 +105,7 @@ class ProfileScreen extends GetView<EditProfileController> {
   Widget _buildLoginPrompt() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -179,28 +174,28 @@ class ProfileActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
+      margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 6.h),
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.white,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: EdgeInsets.symmetric(vertical: 16.h),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(12.r),
           ),
         ),
         child: Row(
           children: [
-            const SizedBox(width: 16),
-            Icon(icon, color: isLogout ? Colors.red : Colors.black87),
-            const SizedBox(width: 16),
+            SizedBox(width: 16.w),
+            Icon(icon, color: isLogout ? Colors.red : Colors.black87, size: 22.sp),
+            SizedBox(width: 16.w),
             Expanded(
               child: Text(
                 label,
                 style: TextStyle(
                   color: isLogout ? Colors.red : Colors.black87,
-                  fontSize: 16,
+                  fontSize: 15.sp,
                 ),
               ),
             ),

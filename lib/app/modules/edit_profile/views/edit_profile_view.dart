@@ -45,7 +45,7 @@ class EditProfileView extends GetView<EditProfileController> {
         }
 
         return SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.all(20.w),
           child: Form(
             key: controller.formKey,
             child: Column(
@@ -55,7 +55,7 @@ class EditProfileView extends GetView<EditProfileController> {
                   child: Stack(
                     children: [
                       Obx(() => CircleAvatar(
-                        radius: 50,
+                        radius: 50.sp,
                         backgroundImage: controller.pickedImage.value != null
                             ? FileImage(File(controller.pickedImage.value!.path)) as ImageProvider
                             : controller.userProfileResponse.value?.profilePicture != null
@@ -69,43 +69,43 @@ class EditProfileView extends GetView<EditProfileController> {
                         right: 0,
                         child: GestureDetector(
                           onTap: () => _showImagePicker(context),
-                          child: const CircleAvatar(
-                            radius: 16,
+                          child: CircleAvatar(
+                            radius: 16.sp,
                             backgroundColor: Colors.white,
-                            child: Icon(Icons.edit, size: 18, color: Colors.black),
+                            child: Icon(Icons.edit, size: 18.sp, color: Colors.black),
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12.h),
 
                 // Live name and email (auto-updating with Obx)
                 Text(
                   controller.nameController.text.isNotEmpty
                       ? controller.nameController.text
                       : "No name set",
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
                 ),
                 Text(
                   controller.emailController.text.isNotEmpty
                       ? controller.emailController.text
                       : "No email set",
-                  style: const TextStyle(color: Colors.grey),
+                  style: TextStyle(color: Colors.grey, fontSize: 14.sp),
                 ),
 
-                const SizedBox(height: 6),
-                const Row(
+                SizedBox(height: 6.h),
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Verification succeed', style: TextStyle(color: Colors.green)),
-                    SizedBox(width: 5),
-                    Icon(Icons.verified, size: 18, color: Colors.green),
+                    Text('Verification succeed', style: TextStyle(color: Colors.green, fontSize: 13.sp)),
+                    SizedBox(width: 5.w),
+                    Icon(Icons.verified, size: 18.sp, color: Colors.green),
                   ],
                 ),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30.h),
 
                 // Form fields
                 _buildTextField(label: "Name", controller: controller.nameController, ),
@@ -124,7 +124,7 @@ class EditProfileView extends GetView<EditProfileController> {
                 _buildTextField(label: "Address", controller: controller.addressController),
                 _buildGenderDropdown(),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30.h),
 
                 // Save button with loading state
                 SafeArea(
@@ -154,21 +154,21 @@ class EditProfileView extends GetView<EditProfileController> {
   void _showImagePicker(BuildContext context) {
     Get.bottomSheet(
       Container(
-        padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
         ),
         child: Wrap(
           children: [
             ListTile(
-              leading: const Icon(Icons.camera_alt, color: AppColors.primary),
-              title: const Text("Take Photo"),
+              leading: Icon(Icons.camera_alt, color: AppColors.primary, size: 24.sp),
+              title: Text("Take Photo", style: TextStyle(fontSize: 15.sp)),
               onTap: () => controller.pickImage(ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo, color: AppColors.primary),
-              title: const Text("Choose from Gallery"),
+              leading: Icon(Icons.photo, color: AppColors.primary, size: 24.sp),
+              title: Text("Choose from Gallery", style: TextStyle(fontSize: 15.sp)),
               onTap: () => controller.pickImage(ImageSource.gallery),
             ),
           ],
@@ -206,19 +206,22 @@ class EditProfileView extends GetView<EditProfileController> {
     IconData? suffixIcon,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
+      padding: EdgeInsets.only(bottom: 20.h),
       child: TextFormField(
         controller: controller,
         keyboardType: keyboardType,
         readOnly: readOnly,
         onTap: onTap,
+        style: TextStyle(fontSize: 15.sp),
         validator: (value) => value == null || value.isEmpty ? 'Please enter $label' : null,
         decoration: InputDecoration(
           labelText: label,
-          suffixIcon: suffixIcon != null ? Icon(suffixIcon) : null,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+          labelStyle: TextStyle(fontSize: 14.sp),
+          suffixIcon: suffixIcon != null ? Icon(suffixIcon, size: 20.sp) : null,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r)),
           filled: true,
           fillColor: Colors.white,
+          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         ),
       ),
     );
@@ -228,19 +231,22 @@ class EditProfileView extends GetView<EditProfileController> {
   Widget _buildGenderDropdown() {
     final List<String> genders = ['Male', 'Female', 'Other'];
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
+      padding: EdgeInsets.only(bottom: 20.h),
       child: Obx(() => DropdownButtonFormField<String>(
         value: controller.selectedGender.value.isEmpty ? null : controller.selectedGender.value,
+        style: TextStyle(fontSize: 15.sp, color: Colors.black),
         decoration: InputDecoration(
           labelText: 'Gender',
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+          labelStyle: TextStyle(fontSize: 14.sp),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r)),
           filled: true,
           fillColor: Colors.white,
+          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         ),
         items: genders.map((gender) {
           return DropdownMenuItem<String>(
             value: gender,
-            child: Text(gender),
+            child: Text(gender, style: TextStyle(fontSize: 15.sp)),
           );
         }).toList(),
         onChanged: (value) {

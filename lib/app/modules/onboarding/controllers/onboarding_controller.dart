@@ -46,7 +46,7 @@ class OnboardingController extends GetxController {
       );
     } else {
       // Navigate to next screen (e.g., login or home)
-      Get.offAllNamed(Routes.LOGINREG); // Change to your desired route
+      Get.offAllNamed(Routes.AUTH); // Change to your desired route
     }
   }
 

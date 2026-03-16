@@ -90,6 +90,30 @@ class MainHomeView extends GetView<HomeController> {
     }
   }
 
+  Future<void> _openWebsite(BuildContext context, String url) async {
+    if (url.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('URL is unavailable')),
+      );
+      return;
+    }
+
+    final Uri uri = Uri.tryParse(url) ?? Uri();
+    try {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Cannot open the link on this device')),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to open link: ${e.toString()}')),
+      );
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -212,11 +236,11 @@ class MainHomeView extends GetView<HomeController> {
                           ),
                           SizedBox(height: 10.h),
                           InkWell(
-                            onTap: ()=>_sendEmail(AppStrings.emergencyEmail),
+                            onTap: ()=>_openWebsite(context, 'https://helphopehome.org/get-help/'),
                             child: buildCard(
                               'assets/icons/phone-fill.png',
-                              'Local outreach team',
-                              'Connect with your local agency',
+                              'Get Help Online',
+                              'Open help page in browser',
                             ),
                           ),
                           SizedBox(height: 20.h),

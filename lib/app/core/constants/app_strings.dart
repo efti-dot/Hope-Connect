@@ -4,5 +4,5 @@ class AppStrings {
   static const signUp = "Sign Up";
   static const signIn = "Sign In";
   static const emergencyEmail = 'example@gmail.com';
-  static const emergencyPhoneNo = '12345678';
+  static const emergencyPhoneNo = '211';
 }

@@ -23,6 +23,7 @@ class EditProfileController extends GetxController {
 
   // For gender dropdown
   final RxString selectedGender = ''.obs;
+  final RxBool aiDataConsent = false.obs; // AI data sharing consent
 
   final RxBool isUpdating = false.obs;
   var pickedImage = Rx<XFile?>(null); // For profile image
@@ -48,6 +49,8 @@ class EditProfileController extends GetxController {
       if (userProfileResponse.value != null) {
         _populateFormFields(userProfileResponse.value!);
       }
+      // Load AI consent from local storage
+      _loadAIConsentFromStorage();
       // Set fields after profile is fetched
       ever(userProfileResponse, (UserProfile? profile) {
         if (profile != null) {
@@ -84,6 +87,7 @@ class EditProfileController extends GetxController {
     dobController.text = _formatDateForDisplay(profile.dateOfBirth);
     addressController.text = profile.address ?? '';
     selectedGender.value = _capitalizeGender(profile.gender ?? '');
+    aiDataConsent.value = profile.aiDataConsent ?? false;
   }
   // Fetch profile details from the server
   Future<void> profileResponse() async {
@@ -253,6 +257,13 @@ class EditProfileController extends GetxController {
     }
   }
 
+  // ✅ Local storage methods for AI consent
+  void _loadAIConsentFromStorage() {
+    final box = GetStorage();
+    aiDataConsent.value = box.read('ai_data_consent') ?? false;
+    print('Loaded AI consent from storage: ${aiDataConsent.value}');
+  }
+
   // Helper to format date for display (yyyy-MM-dd to dd MMMM, yyyy)
   String _formatDateForDisplay(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return '';
@@ -300,6 +311,7 @@ class UserProfile {
   final String? profilePicture;
   final String? dateJoined;
   final String? lastLogin;
+  final bool? aiDataConsent; // AI data sharing consent for Apple requirement
 
   UserProfile({
     this.id,
@@ -312,6 +324,7 @@ class UserProfile {
     this.profilePicture,
     this.dateJoined,
     this.lastLogin,
+    this.aiDataConsent,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
@@ -326,6 +339,7 @@ class UserProfile {
       profilePicture: json['profile_picture'] as String?,
       dateJoined: json['date_joined'] as String?,
       lastLogin: json['last_login'] as String?,
+      aiDataConsent: json['ai_data_consent'] as bool? ?? false,
     );
   }
 
@@ -341,6 +355,7 @@ class UserProfile {
       'profile_picture': profilePicture,
       'date_joined': dateJoined,
       'last_login': lastLogin,
+      'ai_data_consent': aiDataConsent,
     };
   }
 
@@ -360,6 +375,7 @@ class UserProfile {
     String? profilePicture,
     String? dateJoined,
     String? lastLogin,
+    bool? aiDataConsent,
   }) {
     return UserProfile(
       id: id ?? this.id,
@@ -372,6 +388,7 @@ class UserProfile {
       profilePicture: profilePicture ?? this.profilePicture,
       dateJoined: dateJoined ?? this.dateJoined,
       lastLogin: lastLogin ?? this.lastLogin,
+      aiDataConsent: aiDataConsent ?? this.aiDataConsent,
     );
   }
 

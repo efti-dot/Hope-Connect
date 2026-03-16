@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hope_connect_ai_app/app/core/constants/app_colors.dart';
 import 'package:hope_connect_ai_app/app/routes/app_pages.dart';
@@ -77,6 +78,53 @@ class ProfileScreen extends GetView<EditProfileController> {
 
                 SizedBox(height: 20.h),
 
+                // AI Data Consent Toggle
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'AI Data Sharing',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14.sp,
+                              ),
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(
+                              'Allow AI to process your data for better assistance',
+                              style: TextStyle(
+                                color: Colors.black54,
+                                fontSize: 12.sp,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Obx(() => Switch(
+                        value: controller.aiDataConsent.value,
+                        onChanged: (value) async {
+                          controller.aiDataConsent.value = value;
+                          // Save to local storage directly
+                          final box = GetStorage();
+                          box.write('ai_data_consent', value);
+                        },
+                      )),
+                    ],
+                  ),
+                ),
+
+                SizedBox(height: 12.h),
                 ProfileActionButton(
                   icon: Icons.edit,
                   label: 'Edit profile information',

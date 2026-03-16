@@ -36,8 +36,13 @@ class LocationDetailsPage extends GetView<HomeController> {
       buffer.writeln("Photo URL: ${details.placePhoto}");
     }
 
-    // Share the text
-    Share.share(buffer.toString(), subject: details.name ?? "Location Details");
+    // Share the text using SharePlus.instance with ShareParams
+    try {
+      SharePlus.instance.share(ShareParams(text: buffer.toString(), subject: details.name ?? "Location Details"));
+    } catch (_) {
+      // Fallback to top-level API if SharePlus API differs on some versions
+      Share.share(buffer.toString(), subject: details.name ?? "Location Details");
+    }
   }
 
   @override
@@ -187,7 +192,7 @@ class LocationDetailsPage extends GetView<HomeController> {
                     );
                   }),
                   _buildIconButton(Icons.link, "Website", () {
-                    _openWebsite(controller.locationDetails.value.website);
+                    _openWebsite(context, controller.locationDetails.value.website);
                   }),
                 ],
               ),
@@ -317,11 +322,11 @@ class LocationDetailsPage extends GetView<HomeController> {
               ),
               SizedBox(height: 10.h),
               InkWell(
-                onTap: ()=>_sendEmail(AppStrings.emergencyEmail),
+                onTap: ()=>_openWebsite(context, 'https://helphopehome.org/get-help/'),
                 child: buildCard(
                   'assets/icons/phone-fill.png',
-                  'Local outreach team',
-                  'Connect with your local agency',
+                  'Get Help Online',
+                  'Open help page in browser',
                 ),
               ),
               SizedBox(height: 20.h),
@@ -507,12 +512,10 @@ class LocationDetailsPage extends GetView<HomeController> {
     }
   }
 
-  Future<void> _openWebsite(String? url) async {
+  Future<void> _openWebsite(BuildContext context, String? url) async {
     if (url == null || url.isEmpty) {
-      Get.snackbar(
-        "Unavailable",
-        "No website available for this location",
-        snackPosition: SnackPosition.BOTTOM,
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No website available for this location')),
       );
       return;
     }
@@ -526,26 +529,19 @@ class LocationDetailsPage extends GetView<HomeController> {
     final Uri uri = Uri.parse(formattedUrl);
 
     try {
-      // First try to launch externally (browser)
-      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      // Try to launch externally (browser)
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
         return;
       }
 
-      // If no external app, try in-app webview fallback
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.inAppWebView);
-      } else {
-        Get.snackbar(
-          "Error",
-          "Could not open the website",
-          snackPosition: SnackPosition.BOTTOM,
-        );
-      }
+      // Fallback: cannot launch
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the website')),
+      );
     } catch (e) {
-      Get.snackbar(
-        "Error",
-        "Failed to launch: $e",
-        snackPosition: SnackPosition.BOTTOM,
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to launch: ${e.toString()}')),
       );
     }
   }

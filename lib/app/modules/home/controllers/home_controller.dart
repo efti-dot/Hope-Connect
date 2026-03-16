@@ -40,6 +40,7 @@ class HomeController extends GetxController {
   final BaseApiClient client = BaseApiClient();
   final ApiService baseUrl = ApiService();
   var userProfileResponse = Rxn<UserProfile>();
+  final RxBool aiDataConsent = false.obs; // AI data sharing consent status
   http.Client? _httpClient;
   String userAddress = 'no address found';
   var isLoggedIn = false.obs; // Reactive login state
@@ -66,6 +67,8 @@ class HomeController extends GetxController {
     if (isLoggedIn.value) {
       fetchFavoriteList();
       await profileResponse(); // Fetch profile data if logged in
+      // Load AI data consent from local storage
+      _loadAIConsentFromStorage();
       fetchPreviousSessions(); // Fetch chat sessions
     }
     ever(notificationController.notifications, (_) {
@@ -73,6 +76,13 @@ class HomeController extends GetxController {
     });
   }
 
+
+  // ✅ Load AI consent from local storage
+  void _loadAIConsentFromStorage() {
+    final box = GetStorage();
+    aiDataConsent.value = box.read('ai_data_consent') ?? false;
+    print('Loaded AI consent from storage: ${aiDataConsent.value}');
+  }
 
   void deleteLocation(String id) {
     removeFavorite(id);
@@ -439,6 +449,26 @@ class HomeController extends GetxController {
   void sendMessage() async {
     final messageContent = textController.text.trim();
     if (messageContent.isEmpty) return;
+
+    // ✅ Read consent fresh from storage every time (don't rely on cached value)
+    final box = GetStorage();
+    final freshConsent = box.read('ai_data_consent') ?? false;
+
+    print('📋 DEBUG: isLoggedIn=${isLoggedIn.value}, freshConsent=$freshConsent');
+
+    // ✅ Check AI data consent before sending message
+    if (isLoggedIn.value && !freshConsent) {
+      print('🚫 DEBUG: Consent is OFF - blocking message');
+      Get.snackbar(
+        "AI Data Sharing Not Enabled",
+        "Please enable AI data sharing in your profile settings to use the chatbot.",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
+      return;
+    }
+
+    print('✅ DEBUG: Consent check passed - proceeding to send message');
 
     // 1️⃣ Add user message immediately
     chatMessages.add(ChatMessageModel(content: messageContent, isUser: true));

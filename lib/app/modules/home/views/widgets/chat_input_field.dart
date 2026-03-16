@@ -41,7 +41,7 @@ class ChatInputField extends StatelessWidget {
               onSubmitted: (_) => onSubmitted(),
             ),
           ),
-          SizedBox(width: 10.w),
+          SizedBox(width: 2.w),
           InkWell(
             onTap: onSubmitted,
             child: Container(
@@ -54,8 +54,8 @@ class ChatInputField extends StatelessWidget {
               child: Center(
                 child: Image.asset(
                   ImagePath.sendIcon,
-                  width: 24.sp,
-                  height: 24.sp,
+                  width: 40.sp,
+                  height: 40.sp,
                   fit: BoxFit.contain,
                 ),
               ),

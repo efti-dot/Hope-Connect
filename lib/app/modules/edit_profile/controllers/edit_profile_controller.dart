@@ -257,6 +257,53 @@ class EditProfileController extends GetxController {
     }
   }
 
+  // Delete user account
+  Future<void> deleteAccount() async {
+    final box = GetStorage();
+    isLoading.value = true;
+    try {
+      final response = await client.delete(
+        endPoint: ApiService.deleteAccountEndpoint,
+      );
+      if (kDebugMode) {
+        print('delete account response: $response');
+      }
+
+      // ✅ Check if deletion was successful
+      if (response["success"] == true) {
+        AuthSnackbarUtils.showSuccess(response['message'] ?? "Account deleted successfully");
+
+        // Clear all local data only on success
+        box.remove('refresh');
+        box.remove('access');
+        box.remove('ai_data_consent');
+
+        // Navigate to Welcome/Auth page
+        Get.offAllNamed(Routes.AUTH);
+      } else {
+        // Show error if success is false
+        Get.snackbar(
+          "Error",
+          response['message'] ?? "Failed to delete account. Please try again.",
+          backgroundColor: AppColors.background,
+          snackPosition: SnackPosition.TOP,
+        );
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print("Delete Account Failed: $e");
+      }
+      Get.snackbar(
+        "Error",
+        "Failed to delete account. Please try again.",
+        backgroundColor: AppColors.background,
+        snackPosition: SnackPosition.TOP,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   // ✅ Local storage methods for AI consent
   void _loadAIConsentFromStorage() {
     final box = GetStorage();

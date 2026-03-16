@@ -33,5 +33,5 @@ class ApiService {
   static String fetchFavoriteEndpoint = '/api/search/favorites/';
 
   static String notificationEndpoint = '/api/notifications/';
-  static String deleteAccountEndpoint = '/api/delete-account/';
+  static String deleteAccountEndpoint = '/api/accounts/delete-account/';
 }
